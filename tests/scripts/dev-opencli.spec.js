@@ -61,4 +61,11 @@ describe('buildElectronEnv', () => {
     expect(command.args).toEqual(['electron', '.', '--remote-debugging-port=9222']);
     expect(command.cwd).toBe('E:/temp/bruno/packages/bruno-electron');
   });
+
+  test('extractDevServerPort ignores ANSI escape sequences in rsbuild output', () => {
+    const { extractDevServerPort } = require('../../scripts/dev');
+    const output = '  ➜ \u001b[2mLocal:    \u001b[22m\u001b[36mhttp://localhost:3001/\u001b[39m';
+
+    expect(extractDevServerPort(output)).toBe('3001');
+  });
 });

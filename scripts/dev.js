@@ -31,6 +31,7 @@ let detectedPort = null;
 
 // Regex to match rsbuild's local URL output (e.g., "➜ Local:    http://localhost:3000/")
 const portRegex = /Local:\s+http:\/\/localhost:(\d+)/;
+const ansiRegex = /\u001b\[[0-9;]*m/g;
 
 let webProcess = null;
 
@@ -70,6 +71,12 @@ function buildElectronCommand({ electronDir, env }) {
     args: ['electron', '.', `--remote-debugging-port=${env.BRUNO_CDP_PORT}`],
     cwd: electronDir
   };
+}
+
+function extractDevServerPort(output) {
+  const sanitizedOutput = output.replace(ansiRegex, '');
+  const match = sanitizedOutput.match(portRegex);
+  return match ? match[1] : null;
 }
 
 function startElectron(port) {
@@ -129,9 +136,9 @@ function start() {
 
     // Try to detect the port from rsbuild output
     if (!detectedPort) {
-      const match = output.match(portRegex);
-      if (match) {
-        detectedPort = match[1];
+      const port = extractDevServerPort(output);
+      if (port) {
+        detectedPort = port;
         log.success(`Detected dev server on port ${colors.bright}${detectedPort}${colors.reset}`);
         startElectron(detectedPort);
       }
@@ -150,7 +157,8 @@ function start() {
 
 module.exports = {
   buildElectronCommand,
-  buildElectronEnv
+  buildElectronEnv,
+  extractDevServerPort
 };
 
 if (require.main === module) {
