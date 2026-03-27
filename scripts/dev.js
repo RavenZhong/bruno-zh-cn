@@ -32,50 +32,42 @@ let detectedPort = null;
 // Regex to match rsbuild's local URL output (e.g., "➜ Local:    http://localhost:3000/")
 const portRegex = /Local:\s+http:\/\/localhost:(\d+)/;
 
-console.log(`\n${colors.bright}${colors.yellow}🚀 Starting Bruno development environment...${colors.reset}\n`);
+let webProcess = null;
 
-// Start the rsbuild dev server
-const webProcess = spawn('npm', ['run', 'dev'], {
-  cwd: webDir,
-  stdio: ['inherit', 'pipe', 'pipe'],
-  shell: true
-});
+function buildElectronEnv({ rootDir, detectedPort, baseEnv }) {
+  const openCliMode = process.env.BRUNO_DEV_OPENCLI === 'true';
 
-webProcess.stdout.on('data', (data) => {
-  const output = data.toString();
-  process.stdout.write(output);
-
-  // Try to detect the port from rsbuild output
-  if (!detectedPort) {
-    const match = output.match(portRegex);
-    if (match) {
-      detectedPort = match[1];
-      log.success(`Detected dev server on port ${colors.bright}${detectedPort}${colors.reset}`);
-      startElectron(detectedPort);
-    }
+  if (!openCliMode) {
+    return {
+      ...baseEnv,
+      BRUNO_DEV_PORT: detectedPort
+    };
   }
-});
 
-webProcess.stderr.on('data', (data) => {
-  process.stderr.write(data.toString());
-});
-
-webProcess.on('close', (code) => {
-  log.info(`Web process exited with code ${code}`);
-  cleanup();
-});
+  return {
+    ...baseEnv,
+    BRUNO_DEV_PORT: detectedPort,
+    BRUNO_CDP_PORT: process.env.BRUNO_CDP_PORT || '9222',
+    ELECTRON_USER_DATA_PATH:
+      process.env.ELECTRON_USER_DATA_PATH ||
+      path.join(rootDir, '.codex-user-data', 'bruno-opencli')
+  };
+}
 
 function startElectron(port) {
   log.info(`Starting Electron with ${colors.cyan}BRUNO_DEV_PORT=${port}${colors.reset}`);
+
+  const electronEnv = buildElectronEnv({
+    rootDir,
+    detectedPort: port,
+    baseEnv: process.env
+  });
 
   electronProcess = spawn('npm', ['run', 'dev'], {
     cwd: electronDir,
     stdio: 'inherit',
     shell: true,
-    env: {
-      ...process.env,
-      BRUNO_DEV_PORT: port
-    }
+    env: electronEnv
   });
 
   electronProcess.on('close', (code) => {
@@ -97,3 +89,46 @@ function cleanup() {
 // Handle termination signals
 process.on('SIGINT', cleanup);
 process.on('SIGTERM', cleanup);
+
+function start() {
+  console.log(`\n${colors.bright}${colors.yellow}🚀 Starting Bruno development environment...${colors.reset}\n`);
+
+  // Start the rsbuild dev server
+  webProcess = spawn('npm', ['run', 'dev'], {
+    cwd: webDir,
+    stdio: ['inherit', 'pipe', 'pipe'],
+    shell: true
+  });
+
+  webProcess.stdout.on('data', (data) => {
+    const output = data.toString();
+    process.stdout.write(output);
+
+    // Try to detect the port from rsbuild output
+    if (!detectedPort) {
+      const match = output.match(portRegex);
+      if (match) {
+        detectedPort = match[1];
+        log.success(`Detected dev server on port ${colors.bright}${detectedPort}${colors.reset}`);
+        startElectron(detectedPort);
+      }
+    }
+  });
+
+  webProcess.stderr.on('data', (data) => {
+    process.stderr.write(data.toString());
+  });
+
+  webProcess.on('close', (code) => {
+    log.info(`Web process exited with code ${code}`);
+    cleanup();
+  });
+}
+
+module.exports = {
+  buildElectronEnv
+};
+
+if (require.main === module) {
+  start();
+}
