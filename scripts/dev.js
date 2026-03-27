@@ -54,6 +54,24 @@ function buildElectronEnv({ rootDir, detectedPort, baseEnv }) {
   };
 }
 
+function buildElectronCommand({ electronDir, env }) {
+  const openCliMode = process.env.BRUNO_DEV_OPENCLI === 'true';
+
+  if (!openCliMode) {
+    return {
+      command: 'npm',
+      args: ['run', 'dev'],
+      cwd: electronDir
+    };
+  }
+
+  return {
+    command: 'npx',
+    args: ['electron', '.', `--remote-debugging-port=${env.BRUNO_CDP_PORT}`],
+    cwd: electronDir
+  };
+}
+
 function startElectron(port) {
   log.info(`Starting Electron with ${colors.cyan}BRUNO_DEV_PORT=${port}${colors.reset}`);
 
@@ -63,8 +81,13 @@ function startElectron(port) {
     baseEnv: process.env
   });
 
-  electronProcess = spawn('npm', ['run', 'dev'], {
-    cwd: electronDir,
+  const electronCommand = buildElectronCommand({
+    electronDir,
+    env: electronEnv
+  });
+
+  electronProcess = spawn(electronCommand.command, electronCommand.args, {
+    cwd: electronCommand.cwd,
     stdio: 'inherit',
     shell: true,
     env: electronEnv
@@ -126,6 +149,7 @@ function start() {
 }
 
 module.exports = {
+  buildElectronCommand,
   buildElectronEnv
 };
 

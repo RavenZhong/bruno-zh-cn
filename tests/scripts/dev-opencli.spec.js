@@ -45,4 +45,20 @@ describe('buildElectronEnv', () => {
 
     expect(env.BRUNO_CDP_PORT).toBe('9333');
   });
+
+  test('buildElectronCommand adds a remote debugging port argument in OpenCLI mode', () => {
+    process.env.BRUNO_DEV_OPENCLI = 'true';
+
+    const { buildElectronCommand } = require('../../scripts/dev');
+    const command = buildElectronCommand({
+      electronDir: 'E:/temp/bruno/packages/bruno-electron',
+      env: {
+        BRUNO_CDP_PORT: '9222'
+      }
+    });
+
+    expect(command.command).toBe('npx');
+    expect(command.args).toEqual(['electron', '.', '--remote-debugging-port=9222']);
+    expect(command.cwd).toBe('E:/temp/bruno/packages/bruno-electron');
+  });
 });
