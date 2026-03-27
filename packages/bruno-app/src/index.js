@@ -6,7 +6,7 @@ import { HTML5Backend } from 'react-dnd-html5-backend';
 
 const rootElement = document.getElementById('root');
 
-const Main = () => {
+export const Main = () => {
   useEffect(() => {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -26,11 +26,13 @@ const Main = () => {
   }, []);
 
   return (
-    <React.StrictMode>
-      <DndProvider backend={HTML5Backend}>
-        <App />
-      </DndProvider>
-    </React.StrictMode>
+    <div data-testid="bruno-app-shell">
+      <React.StrictMode>
+        <DndProvider backend={HTML5Backend}>
+          <App />
+        </DndProvider>
+      </React.StrictMode>
+    </div>
   );
 };
 
