@@ -34,7 +34,7 @@ const getOsClass = () => {
 
 // Helper to get display name for workspace
 export const getWorkspaceDisplayName = (name) => {
-  if (!name) return 'Untitled Workspace';
+  if (!name) return '未命名工作区';
   return name;
 };
 
@@ -137,19 +137,21 @@ const AppTitleBar = () => {
     }
   };
 
-  const handleWorkspaceSwitch = (workspaceUid) => {
+  const handleWorkspaceSwitch = useCallback((workspaceUid) => {
     dispatch(switchWorkspace(workspaceUid));
-    toast.success(`Switched to ${getWorkspaceDisplayName(workspaces.find((w) => w.uid === workspaceUid)?.name)}`);
-  };
+    toast.success(`已切换到 ${getWorkspaceDisplayName(workspaces.find((w) => w.uid === workspaceUid)?.name)}`);
+  }, [dispatch, workspaces]);
 
-  const handleOpenWorkspace = async () => {
+  const handleOpenWorkspace = useCallback(async () => {
     try {
-      await dispatch(openWorkspaceDialog());
-      toast.success('Workspace opened successfully');
+      const result = await dispatch(openWorkspaceDialog());
+      if (result) {
+        toast.success('工作区打开成功');
+      }
     } catch (error) {
-      toast.error(error.message || 'Failed to open workspace');
+      toast.error(error.message || '打开工作区失败');
     }
-  };
+  }, [dispatch]);
 
   const handleCreateWorkspace = useCallback(async () => {
     const defaultLocation = get(preferences, 'general.defaultLocation', '');
@@ -161,21 +163,25 @@ const AppTitleBar = () => {
     try {
       await dispatch(createWorkspaceWithUniqueName(defaultLocation));
     } catch (error) {
-      toast.error(error?.message || 'Failed to create workspace');
+      toast.error(error?.message || '创建工作区失败');
     }
   }, [preferences, dispatch]);
 
-  const handleManageWorkspaces = () => {
+  const handleManageWorkspaces = useCallback(() => {
     dispatch(showManageWorkspacePage());
-  };
+  }, [dispatch]);
 
-  const handleImportWorkspace = () => {
+  const handleImportWorkspace = useCallback(() => {
     setImportWorkspaceModalOpen(true);
-  };
+  }, []);
 
   const handlePinWorkspace = useCallback((workspaceUid, e) => {
     e.preventDefault();
     e.stopPropagation();
+    if (!preferences) {
+      return;
+    }
+
     const newPreferences = toggleWorkspacePin(workspaceUid, preferences);
     dispatch(savePreferences(newPreferences));
   }, [dispatch, preferences]);
@@ -209,7 +215,7 @@ const AppTitleBar = () => {
               <ActionIcon
                 className={`pin-btn ${isPinned ? 'pinned' : ''}`}
                 onClick={(e) => handlePinWorkspace(workspace.uid, e)}
-                label={isPinned ? 'Unpin workspace' : 'Pin workspace'}
+                label={isPinned ? '取消固定工作区' : '固定工作区'}
                 size="sm"
               >
                 {isPinned ? <IconPinned size={14} stroke={1.5} /> : <IconPin size={14} stroke={1.5} />}
@@ -223,35 +229,45 @@ const AppTitleBar = () => {
 
     // Add label and action items
     items.push(
-      { type: 'label', label: 'Workspaces' },
+      { type: 'label', label: '工作区' },
       {
         id: 'create-workspace',
         leftSection: IconPlus,
-        label: 'Create workspace',
+        label: '创建工作区',
         onClick: handleCreateWorkspace
       },
       {
         id: 'open-workspace',
         leftSection: IconFolder,
-        label: 'Open workspace',
+        label: '打开工作区',
         onClick: handleOpenWorkspace
       },
       {
         id: 'import-workspace',
         leftSection: IconDownload,
-        label: 'Import workspace',
+        label: '导入工作区',
         onClick: handleImportWorkspace
       },
       {
         id: 'manage-workspaces',
         leftSection: IconSettings,
-        label: 'Manage workspaces',
+        label: '管理工作区',
         onClick: handleManageWorkspaces
       }
     );
 
     return items;
-  }, [sortedWorkspaces, activeWorkspaceUid, preferences, handlePinWorkspace, handleCreateWorkspace]);
+  }, [
+    sortedWorkspaces,
+    activeWorkspaceUid,
+    preferences,
+    handleWorkspaceSwitch,
+    handlePinWorkspace,
+    handleCreateWorkspace,
+    handleOpenWorkspace,
+    handleImportWorkspace,
+    handleManageWorkspaces
+  ]);
 
   return (
     <StyledWrapper className={`app-titlebar ${osClass} ${isFullScreen ? 'fullscreen' : ''}`}>
@@ -266,7 +282,7 @@ const AppTitleBar = () => {
         <div className="titlebar-left">
           {showWindowControls && <AppMenu />}
 
-          <ActionIcon onClick={handleHomeClick} label="Home" size="lg" className="home-button">
+          <ActionIcon onClick={handleHomeClick} label="首页" size="lg" className="home-button">
             <IconHome size={16} stroke={1.5} />
           </ActionIcon>
 
@@ -293,7 +309,7 @@ const AppTitleBar = () => {
             {/* Toggle sidebar */}
             <ActionIcon
               onClick={handleToggleSidebar}
-              label={sidebarCollapsed ? 'Show sidebar' : 'Hide sidebar'}
+              label={sidebarCollapsed ? '显示侧边栏' : '隐藏侧边栏'}
               size="lg"
               data-testid="toggle-sidebar-button"
             >
@@ -303,7 +319,7 @@ const AppTitleBar = () => {
             {/* Toggle devtools */}
             <ActionIcon
               onClick={handleToggleDevtools}
-              label={isConsoleOpen ? 'Hide devtools' : 'Show devtools'}
+              label={isConsoleOpen ? '隐藏开发者工具' : '显示开发者工具'}
               size="lg"
               data-testid="toggle-devtools-button"
             >
@@ -318,21 +334,21 @@ const AppTitleBar = () => {
               <button
                 className="window-control-btn minimize"
                 onClick={handleMinimize}
-                aria-label="Minimize"
+                aria-label="最小化"
               >
                 <IconMinus size={16} stroke={1} />
               </button>
               <button
                 className="window-control-btn maximize"
                 onClick={handleMaximize}
-                aria-label={isMaximized ? 'Restore' : 'Maximize'}
+                aria-label={isMaximized ? '还原' : '最大化'}
               >
                 {isMaximized ? <IconCopy size={14} stroke={1} /> : <IconSquare size={14} stroke={1} />}
               </button>
               <button
                 className="window-control-btn close"
                 onClick={handleClose}
-                aria-label="Close"
+                aria-label="关闭"
               >
                 <IconX size={16} stroke={1} />
               </button>

@@ -17,6 +17,10 @@ const WORKSPACE_TYPE = 'workspace';
 const DEFAULT_WORKSPACE_UID = 'default';
 const MAX_WORKSPACE_CREATION_ATTEMPTS = 20;
 const GLOBAL_ENV_BACKUP_FILE = 'global-environments-backup.json';
+const LEGACY_DEFAULT_WORKSPACE_NAME = 'My Workspace';
+const CHINESE_DEFAULT_WORKSPACE_NAME = '我的工作区';
+const CHINESE_SAMPLE_COLLECTION_PREFIX = '示例 API 集合';
+const CHINESE_API_DOCUMENTATION_PREFIX = 'API 文档';
 
 class DefaultWorkspaceManager {
   constructor() {
@@ -172,6 +176,81 @@ class DefaultWorkspaceManager {
     }
   }
 
+  getMigratedSampleCollectionName(name) {
+    if (typeof name !== 'string') {
+      return null;
+    }
+
+    const match = name.match(/^Sample API Collection(?: - (\d+))?$/);
+    if (!match) {
+      return null;
+    }
+
+    return match[1] ? `${CHINESE_SAMPLE_COLLECTION_PREFIX} - ${match[1]}` : CHINESE_SAMPLE_COLLECTION_PREFIX;
+  }
+
+  getMigratedLegacyCollectionName(name) {
+    const sampleCollectionName = this.getMigratedSampleCollectionName(name);
+    if (sampleCollectionName) {
+      return sampleCollectionName;
+    }
+
+    if (typeof name !== 'string') {
+      return null;
+    }
+
+    const apiDocumentationMatch = name.match(/^Api Documentation(?: - (\d+))?$/);
+    if (!apiDocumentationMatch) {
+      return null;
+    }
+
+    return apiDocumentationMatch[1]
+      ? `${CHINESE_API_DOCUMENTATION_PREFIX} - ${apiDocumentationMatch[1]}`
+      : CHINESE_API_DOCUMENTATION_PREFIX;
+  }
+
+  async migrateLegacyWorkspaceLabels(workspacePath) {
+    if (!this.isValidDefaultWorkspace(workspacePath)) {
+      return false;
+    }
+
+    const config = readWorkspaceConfig(workspacePath);
+    let didChange = false;
+
+    const currentWorkspaceName = config.info?.name ?? config.name;
+    if (currentWorkspaceName === LEGACY_DEFAULT_WORKSPACE_NAME) {
+      if (!config.info) {
+        config.info = {};
+      }
+      config.info.name = CHINESE_DEFAULT_WORKSPACE_NAME;
+      config.name = CHINESE_DEFAULT_WORKSPACE_NAME;
+      didChange = true;
+    }
+
+    config.collections = (config.collections || []).map((collection) => {
+      if (!collection?.path || typeof collection.path !== 'string') {
+        return collection;
+      }
+
+      let nextCollection = { ...collection };
+      const migratedName = this.getMigratedLegacyCollectionName(collection.name);
+      if (migratedName && nextCollection.name !== migratedName) {
+        nextCollection.name = migratedName;
+        didChange = true;
+      }
+
+      return nextCollection;
+    });
+
+    if (!didChange) {
+      return false;
+    }
+
+    const yamlContent = generateYamlContent(config);
+    await writeFile(path.join(workspacePath, 'workspace.yml'), yamlContent);
+    return true;
+  }
+
   async ensureDefaultWorkspaceExists() {
     if (this.initializationPromise) {
       return this.initializationPromise;
@@ -181,6 +260,7 @@ class DefaultWorkspaceManager {
 
     // Case 1: Valid workspace exists at stored path
     if (this.isValidDefaultWorkspace(existingPath)) {
+      await this.migrateLegacyWorkspaceLabels(existingPath);
       this.defaultWorkspacePath = existingPath;
       return {
         workspacePath: existingPath,
@@ -194,6 +274,7 @@ class DefaultWorkspaceManager {
         if (!existingPath) {
           const latestValid = this.findLatestValidWorkspace();
           if (latestValid) {
+            await this.migrateLegacyWorkspaceLabels(latestValid);
             await this.setDefaultWorkspacePath(latestValid);
             return { workspacePath: latestValid, workspaceUid: this.getDefaultWorkspaceUid() };
           }
@@ -249,7 +330,7 @@ class DefaultWorkspaceManager {
     const workspaceConfig = {
       opencollection: OPENCOLLECTION_VERSION,
       info: {
-        name: 'My Workspace',
+        name: '我的工作区',
         type: WORKSPACE_TYPE
       },
       collections: [],

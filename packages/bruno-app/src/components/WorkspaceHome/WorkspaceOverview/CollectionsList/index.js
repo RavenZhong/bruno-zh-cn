@@ -81,9 +81,9 @@ const CollectionsList = ({ workspace }) => {
 
     if (collection.isLoaded === false) {
       if (collection.isGitBacked) {
-        toast.error(`Collection "${collection.name}" needs to be cloned first`);
+        toast.error(`集合“${collection.name}”需要先克隆后才能打开`);
       } else {
-        toast.error(`Collection "${collection.name}" does not exist on disk`);
+        toast.error(`磁盘上不存在集合“${collection.name}”`);
       }
       return;
     }
@@ -108,7 +108,7 @@ const CollectionsList = ({ workspace }) => {
   const handleRenameCollection = (collection) => {
     dropdownRefs.current[collection.uid]?.hide();
     if (collection.isLoaded === false) {
-      toast.error('Cannot rename collections that are not cloned yet');
+      toast.error('尚未克隆的集合无法重命名');
       return;
     }
     setSelectedCollectionUid(collection.uid);
@@ -118,7 +118,7 @@ const CollectionsList = ({ workspace }) => {
   const handleShareCollection = (collection) => {
     dropdownRefs.current[collection.uid]?.hide();
     if (collection.isLoaded === false) {
-      toast.error('Please clone this collection first before sharing it');
+      toast.error('请先克隆此集合，再执行分享');
       return;
     }
 
@@ -137,7 +137,7 @@ const CollectionsList = ({ workspace }) => {
   const handleRemoveCollection = (collection) => {
     dropdownRefs.current[collection.uid]?.hide();
     if (collection.isLoaded === false) {
-      toast.error('Cannot remove collections that are not loaded');
+      toast.error('未加载的集合无法移除');
       return;
     }
     setSelectedCollectionUid(collection.uid);
@@ -147,7 +147,7 @@ const CollectionsList = ({ workspace }) => {
   const handleDeleteCollection = (collection) => {
     dropdownRefs.current[collection.uid]?.hide();
     if (collection.isLoaded === false) {
-      toast.error('Cannot delete collections that are not loaded');
+      toast.error('未加载的集合无法删除');
       return;
     }
     setSelectedCollectionUid(collection.uid);
@@ -157,8 +157,8 @@ const CollectionsList = ({ workspace }) => {
   const handleShowInFolder = (collection) => {
     dropdownRefs.current[collection.uid]?.hide();
     dispatch(showInFolder(collection.pathname)).catch((error) => {
-      console.error('Error opening the folder', error);
-      toast.error('Error opening the folder');
+      console.error('打开文件夹失败', error);
+      toast.error('打开文件夹失败');
     });
   };
 
@@ -209,8 +209,8 @@ const CollectionsList = ({ workspace }) => {
         {workspaceCollections.length === 0 ? (
           <div className="empty-state">
             <IconBox size={32} strokeWidth={1.5} className="empty-icon" />
-            <h3 className="empty-title">No collections yet</h3>
-            <p className="empty-description">Create your first collection or open an existing one to get started.</p>
+            <h3 className="empty-title">还没有集合</h3>
+            <p className="empty-description">创建你的第一个集合，或打开现有集合开始使用。</p>
           </div>
         ) : (
           workspaceCollections.map((collection, index) => (
@@ -244,7 +244,7 @@ const CollectionsList = ({ workspace }) => {
                       }}
                     >
                       <IconEdit size={16} strokeWidth={1.5} />
-                      <span>Rename</span>
+                      <span>重命名</span>
                     </div>
                     <div
                       className="dropdown-item"
@@ -254,7 +254,7 @@ const CollectionsList = ({ workspace }) => {
                       }}
                     >
                       <IconShare size={16} strokeWidth={1.5} />
-                      <span>Share</span>
+                      <span>分享</span>
                     </div>
                     <div
                       className="dropdown-item"
@@ -274,7 +274,7 @@ const CollectionsList = ({ workspace }) => {
                       }}
                     >
                       <IconX size={16} strokeWidth={1.5} />
-                      <span>Remove</span>
+                      <span>移除</span>
                     </div>
                     <div
                       className="dropdown-item delete-item"
@@ -284,7 +284,7 @@ const CollectionsList = ({ workspace }) => {
                       }}
                     >
                       <IconTrash size={16} strokeWidth={1.5} />
-                      <span>Delete</span>
+                      <span>删除</span>
                     </div>
                   </div>
                 </Dropdown>

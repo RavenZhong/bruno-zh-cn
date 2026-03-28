@@ -8,13 +8,13 @@ const Keybindings = ({ close }) => {
 
   return (
     <StyledWrapper className="w-full">
-      <div className="section-header">Keybindings</div>
+      <div className="section-header">快捷键</div>
       <div className="table-container">
         <table>
           <thead>
             <tr>
-              <th>Command</th>
-              <th>Keybinding</th>
+              <th>命令</th>
+              <th>快捷键</th>
             </tr>
           </thead>
           <tbody>
@@ -33,7 +33,7 @@ const Keybindings = ({ close }) => {
               ))
             ) : (
               <tr>
-                <td colSpan="2">No key bindings available</td>
+                <td colSpan="2">暂无可用快捷键</td>
               </tr>
             )}
           </tbody>

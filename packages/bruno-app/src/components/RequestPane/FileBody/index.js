@@ -71,13 +71,13 @@ const FileBody = ({ item, collection }) => {
         <thead>
           <tr>
             <td>
-              <div className="flex items-center justify-center">File</div>
+              <div className="flex items-center justify-center">文件</div>
             </td>
             <td>
-              <div className="flex items-center justify-center">Content-Type</div>
+              <div className="flex items-center justify-center">内容类型</div>
             </td>
             <td>
-              <div className="flex items-center justify-center">Selected</div>
+              <div className="flex items-center justify-center">已选中</div>
             </td>
             <td></td>
           </tr>
@@ -110,7 +110,7 @@ const FileBody = ({ item, collection }) => {
                         className="flex items-center justify-center"
                         onSave={onSave}
                         theme={storedTheme}
-                        placeholder="Auto"
+                        placeholder="自动"
                         value={param.contentType}
                         onChange={(newValue) =>
                           handleParamChange(
@@ -154,7 +154,7 @@ const FileBody = ({ item, collection }) => {
       </table>
       <div>
         <button className="btn-add-param text-link pr-2 pt-3 select-none" onClick={addFile}>
-          + Add File
+          + 添加文件
         </button>
       </div>
     </StyledWrapper>

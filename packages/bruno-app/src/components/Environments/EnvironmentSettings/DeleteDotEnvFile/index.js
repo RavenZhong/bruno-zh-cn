@@ -14,13 +14,14 @@ const DeleteDotEnvFile = ({ onClose, onConfirm, filename = '.env' }) => {
       <StyledWrapper>
         <Modal
           size="sm"
-          title={`Delete ${filename} File`}
-          confirmText="Delete"
+          title={`删除文件 ${filename}`}
+          confirmText="删除"
+          cancelText="取消"
           handleConfirm={handleConfirm}
           handleCancel={onClose}
           confirmButtonColor="danger"
         >
-          Are you sure you want to delete <span className="font-medium">{filename}</span> file?
+          你确定要删除文件 <span className="font-medium">{filename}</span> 吗？
         </Modal>
       </StyledWrapper>
     </Portal>

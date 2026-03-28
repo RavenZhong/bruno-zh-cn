@@ -36,7 +36,7 @@ const GrpcRequestPane = ({ item, collection, handleRun }) => {
         return <GrpcBody item={item} collection={collection} hideModeSelector={true} hidePrettifyButton={true} handleRun={handleRun} />;
       }
       case 'headers': {
-        return <RequestHeaders item={item} collection={collection} addHeaderText="Add Metadata" />;
+        return <RequestHeaders item={item} collection={collection} addHeaderText="添加元数据" />;
       }
       case 'auth': {
         return <GrpcAuth item={item} collection={collection} />;
@@ -45,7 +45,7 @@ const GrpcRequestPane = ({ item, collection, handleRun }) => {
         return <Documentation item={item} collection={collection} />;
       }
       default: {
-        return <div className="mt-4">404 | Not found</div>;
+        return <div className="mt-4">404 | 未找到内容</div>;
       }
     }
   }, [requestPaneTab, item, collection, handleRun]);
@@ -77,22 +77,22 @@ const GrpcRequestPane = ({ item, collection, handleRun }) => {
     return [
       {
         key: 'body',
-        label: 'Message',
+        label: '消息',
         indicator: getMessageIndicator()
       },
       {
         key: 'headers',
-        label: 'Metadata',
+        label: '元数据',
         indicator: activeHeadersLength > 0 ? <sup className="ml-[.125rem] font-medium">{activeHeadersLength}</sup> : null
       },
       {
         key: 'auth',
-        label: 'Auth',
+        label: '认证',
         indicator: auth?.mode && auth.mode !== 'none' ? <StatusDot type="default" /> : null
       },
       {
         key: 'docs',
-        label: 'Docs',
+        label: '文档',
         indicator: docs && docs.length > 0 ? <StatusDot type="default" /> : null
       }
     ];
@@ -107,7 +107,7 @@ const GrpcRequestPane = ({ item, collection, handleRun }) => {
 
   // Return error for truly missing active/focused tabs
   if (!activeTabUid || !focusedTab?.uid) {
-    return <div className="pb-4 px-4">An error occurred!</div>;
+    return <div className="pb-4 px-4">发生错误！</div>;
   }
 
   // Return null during initialization while requestPaneTab is being set by useEffect

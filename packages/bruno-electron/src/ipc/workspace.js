@@ -31,7 +31,7 @@ const {
 
 const { isValidCollectionDirectory } = require('../utils/filesystem');
 
-const DEFAULT_WORKSPACE_NAME = 'My Workspace';
+const DEFAULT_WORKSPACE_NAME = '我的工作区';
 
 const prepareWorkspaceConfigForClient = (workspaceConfig, workspacePath, isDefault) => {
   const collections = workspaceConfig.collections || [];
@@ -143,8 +143,8 @@ const registerWorkspaceIpc = (mainWindow, workspaceWatcher) => {
     try {
       const { canceled, filePaths } = await dialog.showOpenDialog(mainWindow, {
         properties: ['openDirectory'],
-        title: 'Open Workspace',
-        buttonLabel: 'Open Workspace'
+        title: '打开工作区',
+        buttonLabel: '打开工作区'
       });
 
       if (canceled || filePaths.length === 0) {
@@ -182,7 +182,7 @@ const registerWorkspaceIpc = (mainWindow, workspaceWatcher) => {
   ipcMain.handle('renderer:load-workspace-collections', async (event, workspacePath) => {
     try {
       if (!workspacePath) {
-        throw new Error('Workspace path is undefined');
+        throw new Error('工作区路径未定义');
       }
 
       validateWorkspacePath(workspacePath);
@@ -195,7 +195,7 @@ const registerWorkspaceIpc = (mainWindow, workspaceWatcher) => {
   ipcMain.handle('renderer:reorder-workspace-collections', async (event, workspacePath, collectionPaths) => {
     try {
       if (!workspacePath) {
-        throw new Error('Workspace path is undefined');
+        throw new Error('工作区路径未定义');
       }
       validateWorkspacePath(workspacePath);
       await reorderWorkspaceCollections(workspacePath, collectionPaths);
@@ -207,13 +207,13 @@ const registerWorkspaceIpc = (mainWindow, workspaceWatcher) => {
   ipcMain.handle('renderer:load-workspace-apispecs', async (event, workspacePath) => {
     try {
       if (!workspacePath) {
-        throw new Error('Workspace path is undefined');
+        throw new Error('工作区路径未定义');
       }
 
       const workspaceFilePath = path.join(workspacePath, 'workspace.yml');
 
       if (!fs.existsSync(workspaceFilePath)) {
-        throw new Error('Invalid workspace: workspace.yml not found');
+        throw new Error('无效工作区：未找到 workspace.yml');
       }
 
       const yamlContent = fs.readFileSync(workspaceFilePath, 'utf8');
@@ -296,14 +296,14 @@ const registerWorkspaceIpc = (mainWindow, workspaceWatcher) => {
   ipcMain.handle('renderer:export-workspace', async (event, workspacePath, workspaceName) => {
     try {
       if (!workspacePath || !fs.existsSync(workspacePath)) {
-        throw new Error('Workspace path does not exist');
+        throw new Error('工作区路径不存在');
       }
 
       const defaultFileName = `${sanitizeName(workspaceName)}.zip`;
       const { filePath, canceled } = await dialog.showSaveDialog(mainWindow, {
-        title: 'Export Workspace',
+        title: '导出工作区',
         defaultPath: defaultFileName,
-        filters: [{ name: 'Zip Files', extensions: ['zip'] }]
+        filters: [{ name: 'Zip 文件', extensions: ['zip'] }]
       });
 
       if (canceled || !filePath) {
@@ -356,11 +356,11 @@ const registerWorkspaceIpc = (mainWindow, workspaceWatcher) => {
   ipcMain.handle('renderer:import-workspace', async (event, zipFilePath, extractLocation) => {
     try {
       if (!zipFilePath || !fs.existsSync(zipFilePath)) {
-        throw new Error('Zip file does not exist');
+        throw new Error('Zip 文件不存在');
       }
 
       if (!extractLocation || !fs.existsSync(extractLocation)) {
-        throw new Error('Extract location does not exist');
+        throw new Error('解压位置不存在');
       }
 
       const tempDir = path.join(extractLocation, `_bruno_temp_${Date.now()}`);
@@ -381,11 +381,11 @@ const registerWorkspaceIpc = (mainWindow, workspaceWatcher) => {
 
         const workspaceYmlPath = path.join(workspaceDir, 'workspace.yml');
         if (!fs.existsSync(workspaceYmlPath)) {
-          throw new Error('Invalid workspace: workspace.yml not found in the zip file');
+          throw new Error('无效工作区：在 zip 文件中未找到 workspace.yml');
         }
 
         const workspaceConfig = yaml.load(fs.readFileSync(workspaceYmlPath, 'utf8'));
-        const workspaceName = workspaceConfig.info.name || 'Imported Workspace';
+        const workspaceName = workspaceConfig.info.name || '已导入工作区';
         const sanitizedName = sanitizeName(workspaceName);
 
         let finalWorkspacePath = path.join(extractLocation, sanitizedName);
@@ -473,7 +473,7 @@ const registerWorkspaceIpc = (mainWindow, workspaceWatcher) => {
   ipcMain.handle('renderer:import-workspace-environment', async (event, workspacePath, environmentData) => {
     try {
       return await globalEnvironmentsManager.createGlobalEnvironment(workspacePath, {
-        name: environmentData.name || 'Imported Environment',
+        name: environmentData.name || '已导入环境',
         variables: environmentData.variables || []
       });
     } catch (error) {

@@ -56,8 +56,7 @@ const Auth = ({ collection }) => {
   return (
     <StyledWrapper className="w-full h-full">
       <div className="text-xs mb-4 text-muted">
-        Configures authentication for the entire collection. This applies to all requests using the{' '}
-        <span className="font-medium">Inherit</span> option in the <span className="font-medium">Auth</span> tab.
+        为整个集合配置认证。此设置会应用到所有继承集合认证配置的请求。
       </div>
       <div className="flex flex-grow justify-start items-center">
         <AuthMode collection={collection} />
@@ -65,7 +64,7 @@ const Auth = ({ collection }) => {
       {getAuthView()}
       <div className="mt-6">
         <Button type="submit" size="sm" onClick={handleSave}>
-          Save
+          保存
         </Button>
       </div>
     </StyledWrapper>

@@ -46,17 +46,17 @@ const WSResponsePane = ({ item, collection }) => {
     return [
       {
         key: 'response',
-        label: 'Messages',
+        label: '消息',
         indicator: messagesCount > 0 ? <sup className="ml-1 font-medium">{messagesCount}</sup> : null
       },
       {
         key: 'headers',
-        label: 'Headers',
+        label: '响应头',
         indicator: headersCount > 0 ? <sup className="ml-1 font-medium">{headersCount}</sup> : null
       },
       {
         key: 'timeline',
-        label: 'Timeline',
+        label: '时间线',
         indicator: null
       }
     ];
@@ -74,7 +74,7 @@ const WSResponsePane = ({ item, collection }) => {
         return <Timeline collection={collection} item={item} activeTabUid={activeTabUid} />;
       }
       default: {
-        return <div>404 | Not found</div>;
+        return <div>404 | 未找到内容</div>;
       }
     }
   };
@@ -96,12 +96,12 @@ const WSResponsePane = ({ item, collection }) => {
   }
 
   if (!activeTabUid) {
-    return <div>Something went wrong</div>;
+    return <div>发生错误</div>;
   }
 
   const focusedTab = find(tabs, (t) => t.uid === activeTabUid);
   if (!focusedTab || !focusedTab.uid || !focusedTab.responsePaneTab) {
-    return <div className="pb-4 px-4">An error occurred!</div>;
+    return <div className="pb-4 px-4">发生错误！</div>;
   }
 
   const rightContent = !isLoading ? (

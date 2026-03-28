@@ -58,7 +58,7 @@ export const createWorkspaceWithUniqueName = (location) => {
   return async (dispatch) => {
     const { uuid: generateUuid } = await import('utils/common');
     const tempUid = generateUuid();
-    const name = await ipcRenderer?.invoke('renderer:find-unique-folder-name', 'Untitled Workspace', location) || 'Untitled Workspace';
+    const name = await ipcRenderer?.invoke('renderer:find-unique-folder-name', '未命名工作区', location) || '未命名工作区';
 
     dispatch(createWorkspace({
       uid: tempUid,

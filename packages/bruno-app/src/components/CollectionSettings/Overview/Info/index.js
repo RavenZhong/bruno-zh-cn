@@ -37,7 +37,7 @@ const Info = ({ collection }) => {
               <IconFolder className="w-5 h-5" stroke={1.5} />
             </div>
             <div className="ml-4">
-              <div className="font-medium">Location</div>
+              <div className="font-medium">位置</div>
               <div className="mt-1 text-muted break-all">
                 {collection.pathname}
               </div>
@@ -50,7 +50,7 @@ const Info = ({ collection }) => {
               <IconWorld className="w-5 h-5" stroke={1.5} />
             </div>
             <div className="ml-4">
-              <div className="font-medium">Environments</div>
+              <div className="font-medium">环境</div>
               <div className="mt-1 flex flex-col gap-1">
                 <button
                   type="button"
@@ -65,7 +65,7 @@ const Info = ({ collection }) => {
                     );
                   }}
                 >
-                  {collectionEnvironmentCount} collection environment{collectionEnvironmentCount !== 1 ? 's' : ''}
+                  {collectionEnvironmentCount} 个集合环境
                 </button>
                 <button
                   type="button"
@@ -80,7 +80,7 @@ const Info = ({ collection }) => {
                     );
                   }}
                 >
-                  {globalEnvironmentCount} global environment{globalEnvironmentCount !== 1 ? 's' : ''}
+                  {globalEnvironmentCount} 个全局环境
                 </button>
               </div>
             </div>
@@ -92,10 +92,10 @@ const Info = ({ collection }) => {
               <IconApi className="w-5 h-5" stroke={1.5} />
             </div>
             <div className="ml-4">
-              <div className="font-medium">Requests</div>
+              <div className="font-medium">请求</div>
               <div className="mt-1 text-muted">
                 {
-                  isCollectionLoading ? `${totalItems - itemsLoadingCount} out of ${totalItems} requests in the collection loaded` : `${totalRequestsInCollection} request${totalRequestsInCollection !== 1 ? 's' : ''} in collection`
+                  isCollectionLoading ? `集合请求已加载 ${totalItems - itemsLoadingCount}/${totalItems}` : `集合中共有 ${totalRequestsInCollection} 个请求`
                 }
               </div>
             </div>
@@ -106,9 +106,9 @@ const Info = ({ collection }) => {
               <IconShare className="w-5 h-5" stroke={1.5} />
             </div>
             <div className="ml-4 h-full flex flex-col justify-start">
-              <div className="font-medium h-fit my-auto">Share</div>
+              <div className="font-medium h-fit my-auto">分享</div>
               <div className="group-hover:underline text-link">
-                Share Collection
+                分享集合
               </div>
             </div>
           </div>
@@ -119,9 +119,9 @@ const Info = ({ collection }) => {
               <IconBook className="w-5 h-5" stroke={1.5} />
             </div>
             <div className="ml-4 h-full flex flex-col justify-start">
-              <div className="font-medium h-fit my-auto">Documentation</div>
+              <div className="font-medium h-fit my-auto">文档</div>
               <div className="group-hover:underline text-link">
-                Generate Docs
+                生成文档
               </div>
             </div>
           </div>

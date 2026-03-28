@@ -882,14 +882,14 @@ export const isItemAFolder = (item) => {
 };
 
 export const humanizeRequestBodyMode = (mode) => {
-  let label = 'No Body';
+  let label = '无请求体';
   switch (mode) {
     case 'json': {
       label = 'JSON';
       break;
     }
     case 'text': {
-      label = 'TEXT';
+      label = '文本';
       break;
     }
     case 'xml': {
@@ -901,15 +901,15 @@ export const humanizeRequestBodyMode = (mode) => {
       break;
     }
     case 'file': {
-      label = 'File / Binary';
+      label = '文件 / 二进制';
       break;
     }
     case 'formUrlEncoded': {
-      label = 'Form URL Encoded';
+      label = '表单 URL 编码';
       break;
     }
     case 'multipartForm': {
-      label = 'Multipart Form';
+      label = '多部分表单';
       break;
     }
   }
@@ -918,10 +918,10 @@ export const humanizeRequestBodyMode = (mode) => {
 };
 
 export const humanizeRequestAuthMode = (mode) => {
-  let label = 'No Auth';
+  let label = '无认证';
   switch (mode) {
     case 'inherit': {
-      label = 'Inherit';
+      label = '继承';
       break;
     }
     case 'awsv4': {
@@ -929,15 +929,15 @@ export const humanizeRequestAuthMode = (mode) => {
       break;
     }
     case 'basic': {
-      label = 'Basic Auth';
+      label = '基础认证';
       break;
     }
     case 'bearer': {
-      label = 'Bearer Token';
+      label = 'Bearer 令牌';
       break;
     }
     case 'digest': {
-      label = 'Digest Auth';
+      label = '摘要认证';
       break;
     }
     case 'ntlm': {
@@ -953,7 +953,7 @@ export const humanizeRequestAuthMode = (mode) => {
       break;
     }
     case 'wsse': {
-      label = 'WSSE Auth';
+      label = 'WSSE 认证';
       break;
     }
     case 'apikey': {
@@ -966,14 +966,14 @@ export const humanizeRequestAuthMode = (mode) => {
 };
 
 export const humanizeRequestAPIKeyPlacement = (placement) => {
-  let label = 'Header';
+  let label = '请求头';
   switch (placement) {
     case 'header': {
-      label = 'Header';
+      label = '请求头';
       break;
     }
     case 'queryparams': {
-      label = 'Query Params';
+      label = '查询参数';
       break;
     }
   }

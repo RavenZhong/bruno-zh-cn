@@ -87,7 +87,7 @@ const QueryBuilder = ({ schema, onQueryChange, editorValue, onVariablesChange, v
           {schemaError ? (
             <>
               <IconAlertTriangle size={32} strokeWidth={1.5} className="empty-state-icon warning" />
-              <div className="empty-state-title">Failed to Load Schema</div>
+              <div className="empty-state-title">加载 Schema 失败</div>
               <div className="empty-state-description">{schemaError.message}</div>
               <div className="empty-state-actions">
                 <Button
@@ -99,7 +99,7 @@ const QueryBuilder = ({ schema, onQueryChange, editorValue, onVariablesChange, v
                   disabled={isSchemaLoading}
                   onClick={() => loadSchema('introspection')}
                 >
-                  Try Again
+                  重试
                 </Button>
                 <Button
                   variant="outline"
@@ -109,15 +109,15 @@ const QueryBuilder = ({ schema, onQueryChange, editorValue, onVariablesChange, v
                   disabled={isSchemaLoading}
                   onClick={() => loadSchema('file')}
                 >
-                  Upload Schema File
+                  上传 Schema 文件
                 </Button>
               </div>
             </>
           ) : (
             <>
-              <div className="empty-state-title">No Schema Loaded</div>
+              <div className="empty-state-title">未加载 Schema</div>
               <div className="empty-state-description">
-                Load a GraphQL schema to explore operations and build queries visually.
+                加载 GraphQL Schema 以浏览操作并可视化构建查询。
               </div>
               <div className="empty-state-actions">
                 <Button
@@ -129,7 +129,7 @@ const QueryBuilder = ({ schema, onQueryChange, editorValue, onVariablesChange, v
                   disabled={isSchemaLoading}
                   onClick={() => loadSchema('introspection')}
                 >
-                  Load from Introspection
+                  从 Introspection 加载
                 </Button>
                 <Button
                   variant="outline"
@@ -139,7 +139,7 @@ const QueryBuilder = ({ schema, onQueryChange, editorValue, onVariablesChange, v
                   disabled={isSchemaLoading}
                   onClick={() => loadSchema('file')}
                 >
-                  Upload Schema File
+                  上传 Schema 文件
                 </Button>
               </div>
             </>
@@ -157,8 +157,8 @@ const QueryBuilder = ({ schema, onQueryChange, editorValue, onVariablesChange, v
           <div className="sync-error-text">
             {syncError === 'multiple_operations' ? (
               <>
-                <strong>Multiple operations detected</strong>
-                <span>The Query Builder supports a single operation at a time. Combine into one operation to sync.</span>
+                <strong>检测到多个操作</strong>
+                <span>Query Builder 一次仅支持单个操作。请合并为一个操作后再同步。</span>
               </>
             ) : null}
           </div>
@@ -173,7 +173,7 @@ const QueryBuilder = ({ schema, onQueryChange, editorValue, onVariablesChange, v
         <div className="query-builder-search">
           <input
             type="text"
-            placeholder="Search operations..."
+            placeholder="搜索操作..."
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
           />
@@ -222,7 +222,7 @@ const QueryBuilder = ({ schema, onQueryChange, editorValue, onVariablesChange, v
                     />
                   ) : (
                     <div className="empty-state">
-                      {searchText ? 'No matching fields.' : 'No fields available.'}
+                      {searchText ? '没有匹配的字段。' : '没有可用字段。'}
                     </div>
                   )
                 )}

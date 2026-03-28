@@ -6,26 +6,26 @@ import StyledWrapper from './StyledWrapper';
 
 const DEFAULT_MODES = [
   {
-    name: 'Form',
+    name: '表单',
     options: [
-      { id: 'multipartForm', label: 'Multipart Form', leftSection: IconForms },
-      { id: 'formUrlEncoded', label: 'Form URL Encoded', leftSection: IconForms }
+      { id: 'multipartForm', label: '多部分表单', leftSection: IconForms },
+      { id: 'formUrlEncoded', label: '表单 URL 编码', leftSection: IconForms }
     ]
   },
   {
-    name: 'Raw',
+    name: '原始',
     options: [
       { id: 'json', label: 'JSON', leftSection: IconBraces },
       { id: 'xml', label: 'XML', leftSection: IconCode },
-      { id: 'text', label: 'TEXT', leftSection: IconFileText },
+      { id: 'text', label: '文本', leftSection: IconFileText },
       { id: 'sparql', label: 'SPARQL', leftSection: IconDatabase }
     ]
   },
   {
-    name: 'Other',
+    name: '其他',
     options: [
-      { id: 'file', label: 'File / Binary', leftSection: IconFile },
-      { id: 'none', label: 'No Body', leftSection: IconX }
+      { id: 'file', label: '文件 / 二进制', leftSection: IconFile },
+      { id: 'none', label: '无请求体', leftSection: IconX }
     ]
   }
 ];

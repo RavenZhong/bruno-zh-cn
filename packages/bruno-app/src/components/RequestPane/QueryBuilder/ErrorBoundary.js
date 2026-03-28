@@ -28,12 +28,12 @@ class QueryBuilderErrorBoundary extends React.Component {
         <StyledWrapper>
           <div className="schema-empty-state">
             <IconAlertTriangle size={32} strokeWidth={1.5} className="empty-state-icon warning" />
-            <div className="empty-state-title">Something went wrong</div>
+            <div className="empty-state-title">发生错误</div>
             <div className="empty-state-description">
-              The Query Builder encountered an unexpected error. Try reloading the schema or manually using the editor.
+              Query Builder 遇到了意外错误。请尝试重新加载 Schema，或手动使用编辑器。
             </div>
             <Button color="secondary" onClick={this.reset}>
-              Try Again
+              重试
             </Button>
           </div>
         </StyledWrapper>
