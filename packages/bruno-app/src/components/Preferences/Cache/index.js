@@ -28,7 +28,7 @@ const Cache = () => {
           ...preferences,
           cache: newCachePreferences
         })
-      ).catch(() => toast.error('Failed to update cache preferences'));
+      ).catch(() => toast.error('更新缓存偏好设置失败'));
     },
     [dispatch, preferences]
   );
@@ -82,14 +82,14 @@ const Cache = () => {
 
   const handleResetCache = () => {
     dispatch(clearHttpHttpsAgentCache())
-      .then(() => toast.success('ssl session cache cleared'))
-      .catch(() => toast.error('Failed to clear ssl session cache'));
+      .then(() => toast.success('SSL 会话缓存已清除'))
+      .catch(() => toast.error('清除 SSL 会话缓存失败'));
   };
 
   return (
     <StyledWrapper className="w-full">
       <form className="bruno-form" onSubmit={formik.handleSubmit}>
-        <div className="section-title mt-6 mb-3">Cache SSL Session</div>
+        <div className="section-title mt-6 mb-3">SSL 会话缓存</div>
 
         <div className="flex items-center my-2">
           <input
@@ -101,17 +101,16 @@ const Cache = () => {
             className="mousetrap mr-0"
           />
           <label className="block ml-2 select-none" htmlFor="sslSession.enabled">
-            Enable SSL session caching
+            启用 SSL 会话缓存
           </label>
         </div>
         <div className="text-xs mt-1 ml-6 opacity-70">
-          Reuses TLS sessions and connections across requests for faster handshakes. Disable to create a fresh connection for every
-          request.
+          在请求之间复用 TLS 会话和连接以加快握手速度。禁用后每个请求都会创建全新连接。
         </div>
 
         <div className="mt-6">
           <button type="button" className="text-link cursor-pointer hover:underline" onClick={handleResetCache}>
-            Clear
+            清除
           </button>
         </div>
       </form>

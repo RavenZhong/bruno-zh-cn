@@ -199,16 +199,16 @@ const EnvironmentList = ({
     e.stopPropagation();
     dispatch(selectEnvironment(env.uid, collection.uid))
       .then(() => {
-        toast.success(`Environment "${env.name}" activated`);
+        toast.success(`环境“${env.name}”已启用`);
       })
       .catch(() => {
-        toast.error('Failed to activate environment');
+        toast.error('启用环境失败');
       });
   }, [dispatch, collection.uid]);
 
   const validateEnvironmentName = (name, excludeUid = null) => {
     if (!name || name.trim() === '') {
-      return 'Name is required';
+      return '名称不能为空';
     }
 
     if (!validateName(name)) {
@@ -220,7 +220,7 @@ const EnvironmentList = ({
       (env) => env?.uid !== excludeUid && env?.name?.toLowerCase().trim() === trimmedName
     );
     if (isDuplicate) {
-      return 'Environment already exists';
+      return '环境已存在';
     }
 
     return null;
@@ -256,13 +256,13 @@ const EnvironmentList = ({
 
     dispatch(addEnvironment(newEnvName, collection.uid))
       .then(() => {
-        toast.success('Environment created!');
+        toast.success('环境已创建');
         setIsCreatingInline(false);
         setNewEnvName('');
         setEnvNameError('');
       })
       .catch(() => {
-        toast.error('An error occurred while creating the environment');
+        toast.error('创建环境时发生错误');
       });
   };
 
@@ -302,13 +302,13 @@ const EnvironmentList = ({
 
     dispatch(renameEnvironment(newEnvName, renamingEnvUid, collection.uid))
       .then(() => {
-        toast.success('Environment renamed!');
+        toast.success('环境已重命名');
         setRenamingEnvUid(null);
         setNewEnvName('');
         setEnvNameError('');
       })
       .catch(() => {
-        toast.error('An error occurred while renaming the environment');
+        toast.error('重命名环境时发生错误');
       });
   };
 
@@ -341,12 +341,12 @@ const EnvironmentList = ({
   };
 
   const handleSaveDotEnv = (variables) => {
-    if (!selectedDotEnvFile) return Promise.reject(new Error('No file selected'));
+    if (!selectedDotEnvFile) return Promise.reject(new Error('未选择文件'));
     return dispatch(saveDotEnvVariables(collection.uid, variables, selectedDotEnvFile));
   };
 
   const handleSaveDotEnvRaw = (content) => {
-    if (!selectedDotEnvFile) return Promise.reject(new Error('No file selected'));
+    if (!selectedDotEnvFile) return Promise.reject(new Error('未选择文件'));
     return dispatch(saveDotEnvRaw(collection.uid, content, selectedDotEnvFile));
   };
 
@@ -377,21 +377,21 @@ const EnvironmentList = ({
 
   const validateDotEnvName = (name) => {
     if (!name || name.trim() === '') {
-      return 'Name is required';
+      return '名称不能为空';
     }
 
     if (!name.startsWith('.env')) {
-      return 'File name must start with .env';
+      return '文件名必须以 .env 开头';
     }
 
     const validPattern = /^\.env[a-zA-Z0-9._-]*$/;
     if (!validPattern.test(name)) {
-      return 'Invalid file name';
+      return '文件名无效';
     }
 
     const exists = dotEnvFiles.some((f) => f.filename === name);
     if (exists) {
-      return 'File already exists';
+      return '文件已存在';
     }
 
     return null;
@@ -406,7 +406,7 @@ const EnvironmentList = ({
 
     dispatch(createDotEnvFile(collection.uid, newDotEnvName))
       .then(() => {
-        toast.success(`${newDotEnvName} file created!`);
+        toast.success(`文件 ${newDotEnvName} 已创建`);
         setIsCreatingDotEnvInline(false);
         setNewDotEnvName('.env');
         setDotEnvNameError('');
@@ -415,7 +415,7 @@ const EnvironmentList = ({
         setDotEnvExpanded(true);
       })
       .catch((error) => {
-        toast.error(error.message || 'Failed to create .env file');
+        toast.error(error.message || '创建 .env 文件失败');
       });
   };
 
@@ -449,7 +449,7 @@ const EnvironmentList = ({
   const handleDeleteDotEnvFile = (filename) => {
     dispatch(deleteDotEnvFile(collection.uid, filename))
       .then(() => {
-        toast.success(`${filename} file deleted!`);
+        toast.success(`文件 ${filename} 已删除`);
         handleDotEnvModifiedChange(false);
         if (selectedDotEnvFile === filename) {
           const remainingFiles = dotEnvFiles.filter((f) => f.filename !== filename);
@@ -465,7 +465,7 @@ const EnvironmentList = ({
         }
       })
       .catch((error) => {
-        toast.error(error.message || 'Failed to delete .env file');
+        toast.error(error.message || '删除 .env 文件失败');
       });
   };
 
@@ -522,13 +522,13 @@ const EnvironmentList = ({
     return (
       <div className="empty-state">
         <IconFileAlert size={48} strokeWidth={1.5} />
-        <div className="title">No Environments</div>
+        <div className="title">没有环境</div>
         <div className="actions">
           <Button size="sm" color="secondary" onClick={() => handleCreateEnvClick()}>
-            Create Environment
+            创建环境
           </Button>
           <Button size="sm" color="secondary" onClick={() => handleImportClick()}>
-            Import Environment
+            导入环境
           </Button>
         </div>
       </div>
@@ -552,7 +552,7 @@ const EnvironmentList = ({
 
           <div className="sections-container">
             <CollapsibleSection
-              title="Environments"
+              title="环境"
               expanded={environmentsExpanded}
               onToggle={() => setEnvironmentsExpanded(!environmentsExpanded)}
               actions={(
@@ -564,7 +564,7 @@ const EnvironmentList = ({
                       if (!environmentsExpanded) setEnvironmentsExpanded(true);
                       handleCreateEnvClick();
                     }}
-                    title="Create environment"
+                    title="创建环境"
                   >
                     <IconPlus size={14} strokeWidth={1.5} />
                   </button>
@@ -575,7 +575,7 @@ const EnvironmentList = ({
                       if (!environmentsExpanded) setEnvironmentsExpanded(true);
                       handleImportClick();
                     }}
-                    title="Import environment"
+                    title="导入环境"
                   >
                     <IconDownload size={14} strokeWidth={1.5} />
                   </button>
@@ -586,7 +586,7 @@ const EnvironmentList = ({
                       if (!environmentsExpanded) setEnvironmentsExpanded(true);
                       handleExportClick();
                     }}
-                    title="Export environment"
+                    title="导出环境"
                   >
                     <IconUpload size={14} strokeWidth={1.5} />
                   </button>
@@ -598,7 +598,7 @@ const EnvironmentList = ({
                 <input
                   ref={envListSearchInputRef}
                   type="text"
-                  placeholder="Search environments..."
+                  placeholder="搜索环境..."
                   value={searchText}
                   onChange={(e) => setSearchText(e.target.value)}
                   className="env-list-search-input"
@@ -610,7 +610,7 @@ const EnvironmentList = ({
                 {searchText && (
                   <button
                     className="env-list-search-clear"
-                    title="Clear search"
+                    title="清除搜索"
                     onClick={() => setSearchText('')}
                     onMouseDown={(e) => e.preventDefault()}
                   >
@@ -650,7 +650,7 @@ const EnvironmentList = ({
                             className="inline-action-btn save"
                             onClick={handleSaveRename}
                             onMouseDown={(e) => e.preventDefault()}
-                            title="Save"
+                            title="保存"
                           >
                             <IconCheck size={14} strokeWidth={2} />
                           </button>
@@ -658,7 +658,7 @@ const EnvironmentList = ({
                             className="inline-action-btn cancel"
                             onClick={handleCancelRename}
                             onMouseDown={(e) => e.preventDefault()}
-                            title="Cancel"
+                            title="取消"
                           >
                             <IconX size={14} strokeWidth={2} />
                           </button>
@@ -670,14 +670,14 @@ const EnvironmentList = ({
                         <span className="environment-name">{env.name}</span>
                         <div className="environment-actions">
                           {activeEnvironmentUid === env.uid ? (
-                            <div className="activated-checkmark" title="Active environment">
+                            <div className="activated-checkmark" title="当前环境">
                               <IconCheck size={16} strokeWidth={2} />
                             </div>
                           ) : (
                             <button
                               className="activate-btn"
                               onClick={(e) => handleActivateEnvironment(e, env)}
-                              title="Activate environment"
+                              title="启用环境"
                             >
                               <IconCheck size={16} strokeWidth={2} />
                             </button>
@@ -697,7 +697,7 @@ const EnvironmentList = ({
                       value={newEnvName}
                       onChange={handleEnvNameChange}
                       onKeyDown={handleEnvNameKeyDown}
-                      placeholder="Environment name..."
+                      placeholder="环境名称..."
                       autoComplete="off"
                       autoCorrect="off"
                       autoCapitalize="off"
@@ -708,7 +708,7 @@ const EnvironmentList = ({
                         className="inline-action-btn save"
                         onClick={handleSaveNewEnv}
                         onMouseDown={(e) => e.preventDefault()}
-                        title="Save"
+                        title="保存"
                       >
                         <IconCheck size={14} strokeWidth={2} />
                       </button>
@@ -716,7 +716,7 @@ const EnvironmentList = ({
                         className="inline-action-btn cancel"
                         onClick={handleCancelCreate}
                         onMouseDown={(e) => e.preventDefault()}
-                        title="Cancel"
+                        title="取消"
                       >
                         <IconX size={14} strokeWidth={2} />
                       </button>
@@ -728,14 +728,14 @@ const EnvironmentList = ({
 
                 {filteredEnvironments.length === 0 && !isCreatingInline && (
                   <div className="no-env-file">
-                    <span>No environments</span>
+                    <span>没有环境</span>
                   </div>
                 )}
               </div>
             </CollapsibleSection>
 
             <CollapsibleSection
-              title=".env Files"
+              title=".env 文件"
               expanded={dotEnvExpanded}
               onToggle={() => setDotEnvExpanded(!dotEnvExpanded)}
               badge={dotEnvFiles.length}
@@ -743,7 +743,7 @@ const EnvironmentList = ({
                 <button
                   className="btn-action"
                   onClick={handleCreateDotEnvInlineClick}
-                  title="Create .env file"
+                  title="创建 .env 文件"
                 >
                   <IconPlus size={14} strokeWidth={1.5} />
                 </button>
@@ -781,7 +781,7 @@ const EnvironmentList = ({
                         className="inline-action-btn save"
                         onClick={handleSaveNewDotEnv}
                         onMouseDown={(e) => e.preventDefault()}
-                        title="Create"
+                        title="创建"
                       >
                         <IconCheck size={14} strokeWidth={2} />
                       </button>
@@ -789,7 +789,7 @@ const EnvironmentList = ({
                         className="inline-action-btn cancel"
                         onClick={handleCancelDotEnvCreate}
                         onMouseDown={(e) => e.preventDefault()}
-                        title="Cancel"
+                        title="取消"
                       >
                         <IconX size={14} strokeWidth={2} />
                       </button>
@@ -801,7 +801,7 @@ const EnvironmentList = ({
 
                 {dotEnvFiles.length === 0 && !isCreatingDotEnvInline && (
                   <div className="no-env-file">
-                    <span>No .env files</span>
+                    <span>没有 .env 文件</span>
                   </div>
                 )}
               </div>

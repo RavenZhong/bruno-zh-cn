@@ -13,10 +13,10 @@ const StopWatch = ({ startTime }) => {
     return () => clearInterval(intervalId);
   }, [startTime]);
 
-  if (!startTime) return <span>Loading...</span>;
+  if (!startTime) return <span>加载中...</span>;
 
   const elapsedTime = currentTime - startTime;
-  if (elapsedTime < 250) return <span>Loading...</span>;
+  if (elapsedTime < 250) return <span>加载中...</span>;
 
   const seconds = elapsedTime / 1000;
   return <span>{seconds.toFixed(1)}s</span>;

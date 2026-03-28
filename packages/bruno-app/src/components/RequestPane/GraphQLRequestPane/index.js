@@ -23,16 +23,16 @@ import ResponsiveTabs from 'ui/ResponsiveTabs';
 import AuthMode from '../Auth/AuthMode/index';
 
 const TAB_CONFIG = [
-  { key: 'query', label: 'Query' },
-  { key: 'variables', label: 'Variables' },
-  { key: 'headers', label: 'Headers' },
-  { key: 'auth', label: 'Auth' },
-  { key: 'vars', label: 'Vars' },
-  { key: 'script', label: 'Script' },
-  { key: 'assert', label: 'Assert' },
-  { key: 'tests', label: 'Tests' },
-  { key: 'docs', label: 'Docs' },
-  { key: 'settings', label: 'Settings' }
+  { key: 'query', label: '查询' },
+  { key: 'variables', label: '变量' },
+  { key: 'headers', label: '请求头' },
+  { key: 'auth', label: '认证' },
+  { key: 'vars', label: '变量' },
+  { key: 'script', label: '脚本' },
+  { key: 'assert', label: '断言' },
+  { key: 'tests', label: '测试' },
+  { key: 'docs', label: '文档' },
+  { key: 'settings', label: '设置' }
 ];
 
 const GraphQLRequestPane = ({ item, collection, onSchemaLoad, toggleDocs, handleGqlClickReference }) => {
@@ -127,12 +127,12 @@ const GraphQLRequestPane = ({ item, collection, onSchemaLoad, toggleDocs, handle
       case 'settings':
         return <Settings item={item} collection={collection} />;
       default:
-        return <div className="mt-4">404 | Not found</div>;
+        return <div className="mt-4">404 | 未找到</div>;
     }
   }, [requestPaneTab, item, collection, displayedTheme, schema, onSave, query, onRun, onQueryChange, handleGqlClickReference, preferences, variables]);
 
   if (!activeTabUid || !focusedTab?.uid || !requestPaneTab) {
-    return <div className="pb-4 px-4">An error occurred!</div>;
+    return <div className="pb-4 px-4">发生错误。</div>;
   }
 
   const rightContent = requestPaneTab === 'auth' ? (

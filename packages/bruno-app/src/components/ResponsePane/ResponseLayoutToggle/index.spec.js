@@ -86,7 +86,7 @@ describe('ResponseLayoutToggle', () => {
       renderWithProviders(<ResponseLayoutToggle />);
       const button = screen.getByTestId('response-layout-toggle-btn');
       expect(button).toBeInTheDocument();
-      expect(button).toHaveAttribute('title', 'Switch to vertical layout');
+      expect(button).toHaveAttribute('title', '切换为垂直布局');
     });
 
     it('should render with vertical orientation when specified', () => {
@@ -102,7 +102,7 @@ describe('ResponseLayoutToggle', () => {
       renderWithProviders(<ResponseLayoutToggle />, customState);
       const button = screen.getByTestId('response-layout-toggle-btn');
       expect(button).toBeInTheDocument();
-      expect(button).toHaveAttribute('title', 'Switch to horizontal layout');
+      expect(button).toHaveAttribute('title', '切换为水平布局');
     });
   });
 
@@ -112,7 +112,7 @@ describe('ResponseLayoutToggle', () => {
       const button = screen.getByTestId('response-layout-toggle-btn');
 
       // Initial state check
-      expect(button).toHaveAttribute('title', 'Switch to vertical layout');
+      expect(button).toHaveAttribute('title', '切换为垂直布局');
 
       fireEvent.click(button);
 
@@ -131,7 +131,7 @@ describe('ResponseLayoutToggle', () => {
       }));
 
       // Check if button title was updated
-      expect(button).toHaveAttribute('title', 'Switch to horizontal layout');
+      expect(button).toHaveAttribute('title', '切换为水平布局');
     });
 
     it('should switch to horizontal layout when clicked in vertical mode', () => {
@@ -148,7 +148,7 @@ describe('ResponseLayoutToggle', () => {
       const button = screen.getByTestId('response-layout-toggle-btn');
 
       // Initial state check
-      expect(button).toHaveAttribute('title', 'Switch to horizontal layout');
+      expect(button).toHaveAttribute('title', '切换为水平布局');
 
       fireEvent.click(button);
 
@@ -167,7 +167,7 @@ describe('ResponseLayoutToggle', () => {
       }));
 
       // Check if button title was updated
-      expect(button).toHaveAttribute('title', 'Switch to vertical layout');
+      expect(button).toHaveAttribute('title', '切换为垂直布局');
     });
   });
 });

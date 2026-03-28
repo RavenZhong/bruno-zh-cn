@@ -19,23 +19,24 @@ const REQUEST_TYPE = {
 };
 
 /**
- * Generate a request name for transient requests in the pattern "Untitled {Count}"
+ * Generate a request name for transient requests while remaining compatible
+ * with legacy English names already present in the collection.
  * @param {Object} collection - The collection object
- * @returns {string} A request name like "Untitled 1", "Untitled 2", etc.
+ * @returns {string} A request name like "未命名 1", "未命名 2", etc.
  */
 const generateTransientRequestName = (collection) => {
   if (!collection || !collection.items) {
-    return 'Untitled 1';
+    return '未命名 1';
   }
   const allItems = flattenItems(collection.items);
   const transientRequests = filter(allItems, (item) => {
     return isItemTransientRequest(item);
   });
 
-  // Find the highest "Untitled X" number among transient requests
+  // Recognize both legacy English names and new Chinese names to keep numbering monotonic.
   let maxNumber = 0;
   transientRequests.forEach((item) => {
-    const match = item.name?.match(/^Untitled (\d+)$/);
+    const match = item.name?.match(/^(?:Untitled|未命名) (\d+)$/);
     if (match) {
       const number = parseInt(match[1], 10);
       if (number > maxNumber) {
@@ -47,7 +48,7 @@ const generateTransientRequestName = (collection) => {
   // Increment from the highest number found, or start at 1 if none found
   const count = maxNumber + 1;
 
-  return `Untitled ${count}`;
+  return `未命名 ${count}`;
 };
 
 const CreateTransientRequest = ({ collectionUid }) => {
@@ -104,7 +105,7 @@ const CreateTransientRequest = ({ collectionUid }) => {
         itemUid: null,
         isTransient: true
       })
-    ).catch((err) => toast.error(formatIpcError(err) || 'An error occurred while adding the request'));
+    ).catch((err) => toast.error(formatIpcError(err) || '添加请求时发生错误'));
   }, [dispatch, collection, collectionPresets.requestUrl]);
 
   const handleCreateGraphQLRequest = useCallback(() => {
@@ -131,7 +132,7 @@ const CreateTransientRequest = ({ collectionUid }) => {
           }
         }
       })
-    ).catch((err) => toast.error(formatIpcError(err) || 'An error occurred while adding the request'));
+    ).catch((err) => toast.error(formatIpcError(err) || '添加请求时发生错误'));
   }, [dispatch, collection, collectionPresets.requestUrl]);
 
   const handleCreateWebSocketRequest = useCallback(() => {
@@ -150,7 +151,7 @@ const CreateTransientRequest = ({ collectionUid }) => {
         itemUid: null,
         isTransient: true
       })
-    ).catch((err) => toast.error(formatIpcError(err) || 'An error occurred while adding the request'));
+    ).catch((err) => toast.error(formatIpcError(err) || '添加请求时发生错误'));
   }, [dispatch, collection, collectionPresets.requestUrl]);
 
   const handleCreateGrpcRequest = useCallback(() => {
@@ -168,7 +169,7 @@ const CreateTransientRequest = ({ collectionUid }) => {
         itemUid: null,
         isTransient: true
       })
-    ).catch((err) => toast.error(formatIpcError(err) || 'An error occurred while adding the request'));
+    ).catch((err) => toast.error(formatIpcError(err) || '添加请求时发生错误'));
   }, [dispatch, collection, collectionPresets.requestUrl]);
 
   const handleItemClick = (type) => {
@@ -199,7 +200,7 @@ const CreateTransientRequest = ({ collectionUid }) => {
     <ActionIcon
       onClick={handleLeftClick}
       onContextMenu={handleRightClick}
-      aria-label="New Transient Request"
+      aria-label="新建临时请求"
       size="lg"
       style={{ marginBottom: '3px' }}
     >

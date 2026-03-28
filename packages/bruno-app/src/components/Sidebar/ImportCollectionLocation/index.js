@@ -141,7 +141,7 @@ const ImportCollectionLocation = ({ onClose, handleSubmit, rawData, format, sour
         const syncSourceUrl = sourceUrl || filePath; // URL or absolute path (backend converts to relative)
         const baseBrunoConfig = {
           version: convertedCollection.version || '1',
-          name: convertedCollection.name || 'Untitled Collection',
+            name: convertedCollection.name || '未命名集合',
           type: 'collection',
           ignore: ['node_modules', '.git']
         };

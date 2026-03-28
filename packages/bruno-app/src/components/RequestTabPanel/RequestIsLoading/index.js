@@ -9,26 +9,26 @@ const RequestIsLoading = ({ item }) => {
           <div>
             <div className="font-medium flex items-center gap-2 pb-4">
               <IconFile size={16} strokeWidth={1.5} className="text-gray-400" />
-              File Info
+              文件信息
             </div>
             <div className="hr" />
 
             <div className="flex items-center mt-2">
-              <span className="w-12 mr-2 text-muted">Name:</span>
+              <span className="w-12 mr-2 text-muted">名称：</span>
               <div>
                 {item?.name}
               </div>
             </div>
 
             <div className="flex items-center mt-1">
-              <span className="w-12 mr-2 text-muted">Path:</span>
+              <span className="w-12 mr-2 text-muted">路径：</span>
               <div className="break-all">
                 {item?.pathname}
               </div>
             </div>
 
             <div className="flex items-center mt-1 pb-4">
-              <span className="w-12 mr-2 text-muted">Size:</span>
+              <span className="w-12 mr-2 text-muted">大小：</span>
               <div>
                 {item?.size?.toFixed?.(2)} MB
               </div>
@@ -37,7 +37,7 @@ const RequestIsLoading = ({ item }) => {
             <div className="hr" />
             <div className="flex items-center gap-2 mt-4">
               <IconLoader2 className="animate-spin" size={16} strokeWidth={2} />
-              <span>Loading...</span>
+              <span>加载中...</span>
             </div>
           </div>
         </div>

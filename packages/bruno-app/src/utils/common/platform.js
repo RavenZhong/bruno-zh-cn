@@ -41,9 +41,9 @@ export const isLinuxOS = () => {
 };
 
 export const getRevealInFolderLabel = () => {
-  if (isMacOS()) return 'Reveal in Finder';
-  if (isWindowsOS()) return 'Reveal in File Explorer';
-  return 'Reveal in File Manager';
+  if (isMacOS()) return '在访达中显示';
+  if (isWindowsOS()) return '在文件资源管理器中显示';
+  return '在文件管理器中显示';
 };
 
 export const getAppInstallDate = () => {

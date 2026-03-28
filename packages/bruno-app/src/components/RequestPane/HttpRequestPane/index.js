@@ -20,16 +20,16 @@ import HeightBoundContainer from 'ui/HeightBoundContainer';
 import AuthMode from '../Auth/AuthMode/index';
 
 const TAB_CONFIG = [
-  { key: 'params', label: 'Params' },
-  { key: 'body', label: 'Body' },
-  { key: 'headers', label: 'Headers' },
-  { key: 'auth', label: 'Auth' },
-  { key: 'vars', label: 'Vars' },
-  { key: 'script', label: 'Script' },
-  { key: 'assert', label: 'Assert' },
-  { key: 'tests', label: 'Tests' },
-  { key: 'docs', label: 'Docs' },
-  { key: 'settings', label: 'Settings' }
+  { key: 'params', label: '参数' },
+  { key: 'body', label: '请求体' },
+  { key: 'headers', label: '请求头' },
+  { key: 'auth', label: '认证' },
+  { key: 'vars', label: '变量' },
+  { key: 'script', label: '脚本' },
+  { key: 'assert', label: '断言' },
+  { key: 'tests', label: '测试' },
+  { key: 'docs', label: '文档' },
+  { key: 'settings', label: '设置' }
 ];
 
 const TAB_PANELS = {
@@ -111,11 +111,11 @@ const HttpRequestPane = ({ item, collection }) => {
 
   const tabPanel = useMemo(() => {
     const Component = TAB_PANELS[requestPaneTab];
-    return Component ? <Component item={item} collection={collection} /> : <div className="mt-4">404 | Not found</div>;
+    return Component ? <Component item={item} collection={collection} /> : <div className="mt-4">404 | 未找到内容</div>;
   }, [requestPaneTab, item, collection]);
 
   if (!activeTabUid || !focusedTab?.uid || !requestPaneTab) {
-    return <div className="pb-4 px-4">An error occurred!</div>;
+    return <div className="pb-4 px-4">发生错误！</div>;
   }
 
   const rightContent = requestPaneTab === 'body' ? (

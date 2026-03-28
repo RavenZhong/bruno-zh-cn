@@ -52,16 +52,16 @@ const Docs = ({ collection }) => {
       <div className="flex flex-row w-full justify-between items-center mb-4">
         <div className="text-lg font-medium flex items-center gap-2">
           <IconFileText size={20} strokeWidth={1.5} />
-          Documentation
+          集合文档
         </div>
         <div className="flex flex-row gap-2 items-center justify-center">
           {isEditing ? (
             <>
               <Button type="button" color="secondary" onClick={handleDiscardChanges}>
-                Cancel
+                取消
               </Button>
               <Button type="button" onClick={onSave}>
-                Save
+                保存
               </Button>
             </>
           ) : (
@@ -100,25 +100,25 @@ const Docs = ({ collection }) => {
 export default Docs;
 
 const documentationPlaceholder = `
-Welcome to your collection documentation! This space is designed to help you document your API collection effectively.
+欢迎使用集合文档！你可以在这里高效地记录 API 集合信息。
 
-## Overview
-Use this section to provide a high-level overview of your collection. You can describe:
-- The purpose of these API endpoints
-- Key features and functionalities
-- Target audience or users
+## 概览
+在这里补充集合的高层说明，例如：
+- 这些 API 接口的用途
+- 关键功能与特性
+- 面向的目标用户
 
-## Best Practices
-- Keep documentation up to date
-- Include request/response examples
-- Document error scenarios
-- Add relevant links and references
+## 最佳实践
+- 保持文档及时更新
+- 添加请求/响应示例
+- 说明常见错误场景
+- 补充相关链接与参考资料
 
-## Markdown Support
-This documentation supports Markdown formatting! You can use:
-- **Bold** and *italic* text
-- \`code blocks\` and syntax highlighting
-- Tables and lists
-- [Links](https://usebruno.com)
-- And more!
+## Markdown 支持
+此处支持 Markdown 格式，你可以使用：
+- **粗体** 和 *斜体*
+- \`代码块\` 与语法高亮
+- 表格和列表
+- [链接](https://usebruno.com)
+- 以及更多语法
 `;

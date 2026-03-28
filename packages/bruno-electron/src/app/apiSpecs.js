@@ -9,7 +9,7 @@ const {
   getWorkspaceUid
 } = require('../utils/workspace-config');
 
-const DEFAULT_WORKSPACE_NAME = 'My Workspace';
+const DEFAULT_WORKSPACE_NAME = '我的工作区';
 
 const normalizeWorkspaceConfig = (config) => {
   return {

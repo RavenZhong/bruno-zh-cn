@@ -14,7 +14,7 @@ const CreateUntitledRequest = ({ collectionUid, itemUid = null, onRequestCreated
   const collection = collections?.find((c) => c.uid === collectionUid);
 
   const handleCreateHttpRequest = useCallback(async () => {
-    const uniqueName = await generateUniqueRequestName(collection, 'Untitled', itemUid);
+    const uniqueName = await generateUniqueRequestName(collection, '未命名请求', itemUid);
     const filename = sanitizeName(uniqueName);
 
     dispatch(
@@ -29,14 +29,14 @@ const CreateUntitledRequest = ({ collectionUid, itemUid = null, onRequestCreated
       })
     )
       .then(() => {
-        toast.success('New request created!');
+        toast.success('新请求已创建！');
         onRequestCreated?.();
       })
-      .catch((err) => toast.error(err ? err.message : 'An error occurred while adding the request'));
+      .catch((err) => toast.error(err ? err.message : '添加请求时发生错误'));
   }, [dispatch, collection, itemUid, onRequestCreated]);
 
   const handleCreateGraphQLRequest = useCallback(async () => {
-    const uniqueName = await generateUniqueRequestName(collection, 'Untitled', itemUid);
+    const uniqueName = await generateUniqueRequestName(collection, '未命名请求', itemUid);
     const filename = sanitizeName(uniqueName);
 
     dispatch(
@@ -58,14 +58,14 @@ const CreateUntitledRequest = ({ collectionUid, itemUid = null, onRequestCreated
       })
     )
       .then(() => {
-        toast.success('New request created!');
+        toast.success('新请求已创建！');
         onRequestCreated?.();
       })
-      .catch((err) => toast.error(err ? err.message : 'An error occurred while adding the request'));
+      .catch((err) => toast.error(err ? err.message : '添加请求时发生错误'));
   }, [dispatch, collection, itemUid, onRequestCreated]);
 
   const handleCreateWebSocketRequest = useCallback(async () => {
-    const uniqueName = await generateUniqueRequestName(collection, 'Untitled', itemUid);
+    const uniqueName = await generateUniqueRequestName(collection, '未命名请求', itemUid);
     const filename = sanitizeName(uniqueName);
 
     dispatch(
@@ -79,14 +79,14 @@ const CreateUntitledRequest = ({ collectionUid, itemUid = null, onRequestCreated
       })
     )
       .then(() => {
-        toast.success('New request created!');
+        toast.success('新请求已创建！');
         onRequestCreated?.();
       })
-      .catch((err) => toast.error(err ? err.message : 'An error occurred while adding the request'));
+      .catch((err) => toast.error(err ? err.message : '添加请求时发生错误'));
   }, [dispatch, collection, itemUid, onRequestCreated]);
 
   const handleCreateGrpcRequest = useCallback(async () => {
-    const uniqueName = await generateUniqueRequestName(collection, 'Untitled', itemUid);
+    const uniqueName = await generateUniqueRequestName(collection, '未命名请求', itemUid);
     const filename = sanitizeName(uniqueName);
 
     dispatch(
@@ -99,10 +99,10 @@ const CreateUntitledRequest = ({ collectionUid, itemUid = null, onRequestCreated
       })
     )
       .then(() => {
-        toast.success('New request created!');
+        toast.success('新请求已创建！');
         onRequestCreated?.();
       })
-      .catch((err) => toast.error(err ? err.message : 'An error occurred while adding the request'));
+      .catch((err) => toast.error(err ? err.message : '添加请求时发生错误'));
   }, [dispatch, collection, itemUid, onRequestCreated]);
 
   const menuItems = useMemo(() => [

@@ -5,9 +5,9 @@ const DotEnvEmptyState = () => {
   return (
     <div className="empty-state">
       <IconFileOff size={48} strokeWidth={1.5} />
-      <div className="title">No .env File</div>
+      <div className="title">没有 .env 文件</div>
       <div className="description">
-        Add a variable below to create a .env file in this location.
+        在下方添加变量，即可在此位置创建一个 .env 文件。
       </div>
     </div>
   );

@@ -34,7 +34,7 @@ async function importSampleCollection(collectionLocation, mainWindow) {
   const sampleCollectionData = fs.readFileSync(sampleCollectionPath, 'utf8');
   const sampleCollection = JSON.parse(sampleCollectionData);
 
-  const collectionName = await findUniqueFolderName('Sample API Collection', collectionLocation);
+  const collectionName = await findUniqueFolderName('示例 API 集合', collectionLocation);
 
   const collectionToImport = {
     ...sampleCollection,

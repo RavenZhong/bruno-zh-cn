@@ -63,7 +63,7 @@ const GrpcQueryUrl = ({ item, collection, handleRun }) => {
     if (isConnectionActive) {
       cancelGrpcConnection(item.uid)
         .then(() => {
-          toast.success('gRPC connection cancelled');
+          toast.success('gRPC 连接已取消');
         })
         .catch((err) => {
           console.error('Failed to cancel gRPC connection:', err);
@@ -121,7 +121,7 @@ const GrpcQueryUrl = ({ item, collection, handleRun }) => {
     const { methods, error, fromCache } = await reflectionManagement.loadMethodsFromReflection(url, isManualRefresh);
 
     if (error) {
-      toast.error(`Failed to load gRPC methods: ${error.message || 'Unknown error'}`);
+      toast.error(`加载 gRPC 方法失败：${error.message || '未知错误'}`);
       return;
     }
 
@@ -140,7 +140,7 @@ const GrpcQueryUrl = ({ item, collection, handleRun }) => {
     }
 
     if (!fromCache && methods && methods.length > 0) {
-      toast.success(`Loaded ${methods.length} gRPC methods from reflection`);
+      toast.success(`已从反射加载 ${methods.length} 个 gRPC 方法`);
     }
 
     if (methods && methods.length > 0) {
@@ -164,8 +164,8 @@ const GrpcQueryUrl = ({ item, collection, handleRun }) => {
     const { methods, error, fromCache } = await protoFileManagement.loadMethodsFromProtoFile(filePath, isManualRefresh);
 
     if (error) {
-      console.error('Failed to load gRPC methods:', error);
-      toast.error('Failed to load gRPC methods');
+      console.error('加载 gRPC 方法失败:', error);
+      toast.error('加载 gRPC 方法失败');
       setGrpcMethods([]);
       return;
     }
@@ -175,7 +175,7 @@ const GrpcQueryUrl = ({ item, collection, handleRun }) => {
     setIsReflectionMode(false);
 
     if (!fromCache) {
-      toast.success(`Loaded ${methods.length} gRPC methods from proto file`);
+      toast.success(`已从 proto 文件加载 ${methods.length} 个 gRPC 方法`);
     }
 
     if (methods && methods.length > 0) {
@@ -197,12 +197,12 @@ const GrpcQueryUrl = ({ item, collection, handleRun }) => {
 
   const handleGrpcurl = async (url) => {
     if (!url) {
-      toast.error('Please enter a valid gRPC server URL');
+      toast.error('请输入有效的 gRPC 服务器 URL');
       return;
     }
 
     if (!selectedGrpcMethod?.path) {
-      toast.error('Please select a gRPC method');
+      toast.error('请选择一个 gRPC 方法');
       return;
     }
 
@@ -213,11 +213,11 @@ const GrpcQueryUrl = ({ item, collection, handleRun }) => {
         setGrpcurlCommand(result.command);
         setShowGrpcurlModal(true);
       } else {
-        toast.error(result.error || 'Failed to generate grpcurl command');
+        toast.error(result.error || '生成 grpcurl 命令失败');
       }
     } catch (error) {
-      console.error('Error generating grpcurl command:', error);
-      toast.error('Failed to generate grpcurl command');
+      console.error('生成 grpcurl 命令时出错:', error);
+      toast.error('生成 grpcurl 命令失败');
     }
   };
 
@@ -235,11 +235,11 @@ const GrpcQueryUrl = ({ item, collection, handleRun }) => {
 
     cancelGrpcConnection(item.uid)
       .then(() => {
-        toast.success('gRPC connection cancelled');
+        toast.success('gRPC 连接已取消');
       })
       .catch((err) => {
-        console.error('Failed to cancel gRPC connection:', err);
-        toast.error('Failed to cancel gRPC connection');
+        console.error('取消 gRPC 连接失败:', err);
+        toast.error('取消 gRPC 连接失败');
       });
   };
 
@@ -248,11 +248,11 @@ const GrpcQueryUrl = ({ item, collection, handleRun }) => {
 
     endGrpcConnection(item.uid)
       .then(() => {
-        toast.success('gRPC stream ended');
+        toast.success('gRPC 流已结束');
       })
       .catch((err) => {
-        console.error('Failed to end gRPC stream:', err);
-        toast.error('Failed to end gRPC stream');
+        console.error('结束 gRPC 流失败:', err);
+        toast.error('结束 gRPC 流失败');
       });
   };
 
@@ -345,7 +345,7 @@ const GrpcQueryUrl = ({ item, collection, handleRun }) => {
             } else if (protoFilePath) {
               handleProtoFileLoad(protoFilePath, true);
             } else {
-              toast.error('No proto file selected');
+              toast.error('尚未选择 proto 文件');
             }
           }}
         >
@@ -357,7 +357,7 @@ const GrpcQueryUrl = ({ item, collection, handleRun }) => {
             data-testid="refresh-methods-icon"
           />
           <span className="infotip-text text-xs">
-            {isReflectionMode ? 'Refresh server reflection' : 'Refresh proto file methods'}
+            {isReflectionMode ? '刷新服务反射' : '刷新 proto 文件方法'}
           </span>
         </div>
 
@@ -373,7 +373,7 @@ const GrpcQueryUrl = ({ item, collection, handleRun }) => {
             strokeWidth={1.5}
             size={20}
           />
-          <span className="infotip-text text-xs">Generate grpcurl command</span>
+          <span className="infotip-text text-xs">生成 grpcurl 命令</span>
         </div>
 
         <div
@@ -391,7 +391,7 @@ const GrpcQueryUrl = ({ item, collection, handleRun }) => {
             className={`${item.draft ? 'cursor-pointer' : 'cursor-default'}`}
           />
           <span className="infotip-text text-xs">
-            Save <span className="shortcut">({saveShortcut})</span>
+            保存 <span className="shortcut">({saveShortcut})</span>
           </span>
         </div>
 
@@ -399,7 +399,7 @@ const GrpcQueryUrl = ({ item, collection, handleRun }) => {
           <div className="connection-controls relative flex items-center h-full gap-3">
             <div className="infotip" onClick={handleCancelConnection} data-testid="grpc-cancel-connection-button">
               <IconX color={theme.requestTabs.icon.color} strokeWidth={1.5} size={20} className="cursor-pointer" />
-              <span className="infotip-text text-xs">Cancel</span>
+              <span className="infotip-text text-xs">取消</span>
             </div>
 
             {isClientStreamingMethod && (

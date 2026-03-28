@@ -61,15 +61,15 @@ const QueryParams = ({ item, collection }) => {
   const queryColumns = [
     {
       key: 'name',
-      name: 'Name',
+      name: '名称',
       isKeyField: true,
-      placeholder: 'Name',
+      placeholder: '名称',
       width: '30%'
     },
     {
       key: 'value',
-      name: 'Value',
-      placeholder: 'Value',
+      name: '值',
+      placeholder: '值',
       render: ({ value, onChange }) => (
         <MultiLineEditor
           value={value || ''}
@@ -80,7 +80,7 @@ const QueryParams = ({ item, collection }) => {
           collection={collection}
           item={item}
           variablesAutocomplete={true}
-          placeholder={!value ? 'Value' : ''}
+          placeholder={!value ? '值' : ''}
         />
       )
     }
@@ -89,15 +89,15 @@ const QueryParams = ({ item, collection }) => {
   const pathColumns = [
     {
       key: 'name',
-      name: 'Name',
+      name: '名称',
       isKeyField: true,
       width: '30%',
       readOnly: true
     },
     {
       key: 'value',
-      name: 'Value',
-      placeholder: 'Value',
+      name: '值',
+      placeholder: '值',
       render: ({ row, value, onChange }) => (
         <MultiLineEditor
           value={value || ''}
@@ -136,7 +136,7 @@ const QueryParams = ({ item, collection }) => {
   return (
     <StyledWrapper className="w-full flex flex-col">
       <div className="flex-1">
-        <div className="mb-3 title text-xs">Query</div>
+        <div className="mb-3 title text-xs">查询参数</div>
         <EditableTable
           columns={queryColumns}
           rows={queryParams || []}
@@ -147,17 +147,17 @@ const QueryParams = ({ item, collection }) => {
         />
         <div className="flex justify-end mt-2">
           <button className="btn-action text-link select-none" onClick={toggleBulkEditMode}>
-            Bulk Edit
+            批量编辑
           </button>
         </div>
 
         <div className="mb-3 title text-xs flex items-stretch">
-          <span>Path</span>
-          <InfoTip infotipId="path-param-InfoTip">
+          <span>路径参数</span>
+          <InfoTip className="tooltip-mod" infotipId="path-param-InfoTip">
             <div>
-              Path variables are automatically added whenever the
+              当 URL 中使用
               <code className="font-mono mx-2">:name</code>
-              template is used in the URL. <br /> For example:
+              模板时，会自动添加路径变量。<br /> 例如：
               <code className="font-mono mx-2">
                 https://example.com/v1/users/<span>:id</span>
               </code>
