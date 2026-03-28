@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import Modal from 'components/Modal';
 import Portal from 'components/Portal';
 
-const CreateExampleModal = ({ isOpen, onClose, onSave, title = 'Create Response Example', initialName = '' }) => {
+const CreateExampleModal = ({ isOpen, onClose, onSave, title = '创建响应示例', initialName = '' }) => {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [nameError, setNameError] = useState('');
@@ -23,7 +23,7 @@ const CreateExampleModal = ({ isOpen, onClose, onSave, title = 'Create Response 
       setDescription('');
       setNameError('');
     } else {
-      setNameError('Example name is required');
+      setNameError('示例名称不能为空');
     }
   };
 
@@ -54,14 +54,14 @@ const CreateExampleModal = ({ isOpen, onClose, onSave, title = 'Create Response 
         title={title}
         handleCancel={handleClose}
         handleConfirm={handleConfirm}
-        confirmText="Create Example"
-        cancelText="Cancel"
+        confirmText="创建示例"
+        cancelText="取消"
         isOpen={isOpen}
       >
         <div className="space-y-4">
           <div>
             <label htmlFor="exampleName" className="block font-medium">
-              Example Name<span className="text-red-600">*</span>
+              示例名称<span className="text-red-600">*</span>
             </label>
             <input
               id="exampleName"
@@ -82,7 +82,7 @@ const CreateExampleModal = ({ isOpen, onClose, onSave, title = 'Create Response 
 
           <div>
             <label htmlFor="exampleDescription" className="block font-medium">
-              Description
+              描述
             </label>
             <textarea
               id="exampleDescription"

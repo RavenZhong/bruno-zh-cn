@@ -1,42 +1,42 @@
 const KeyMapping = {
-  save: { mac: 'command+s', windows: 'ctrl+s', name: 'Save' },
-  sendRequest: { mac: 'command+enter', windows: 'ctrl+enter', name: 'Send Request' },
-  editEnvironment: { mac: 'command+e', windows: 'ctrl+e', name: 'Edit Environment' },
-  newRequest: { mac: 'command+b', windows: 'ctrl+b', name: 'New Request' },
-  globalSearch: { mac: 'command+k', windows: 'ctrl+k', name: 'Global Search' },
-  closeTab: { mac: 'command+w', windows: 'ctrl+w', name: 'Close Tab' },
-  openPreferences: { mac: 'command+,', windows: 'ctrl+,', name: 'Open Preferences' },
+  save: { mac: 'command+s', windows: 'ctrl+s', name: '保存' },
+  sendRequest: { mac: 'command+enter', windows: 'ctrl+enter', name: '发送请求' },
+  editEnvironment: { mac: 'command+e', windows: 'ctrl+e', name: '编辑环境' },
+  newRequest: { mac: 'command+b', windows: 'ctrl+b', name: '新建请求' },
+  globalSearch: { mac: 'command+k', windows: 'ctrl+k', name: '全局搜索' },
+  closeTab: { mac: 'command+w', windows: 'ctrl+w', name: '关闭标签页' },
+  openPreferences: { mac: 'command+,', windows: 'ctrl+,', name: '打开偏好设置' },
   closeBruno: {
     mac: 'command+Q',
     windows: 'ctrl+shift+q',
-    name: 'Close Bruno'
+    name: '关闭 Bruno'
   },
   switchToPreviousTab: {
     mac: 'command+pageup',
     windows: 'ctrl+pageup',
-    name: 'Switch to Previous Tab'
+    name: '切换到上一个标签页'
   },
   switchToNextTab: {
     mac: 'command+pagedown',
     windows: 'ctrl+pagedown',
-    name: 'Switch to Next Tab'
+    name: '切换到下一个标签页'
   },
   moveTabLeft: {
     mac: 'command+shift+pageup',
     windows: 'ctrl+shift+pageup',
-    name: 'Move Tab Left'
+    name: '向左移动标签页'
   },
   moveTabRight: {
     mac: 'command+shift+pagedown',
     windows: 'ctrl+shift+pagedown',
-    name: 'Move Tab Right'
+    name: '向右移动标签页'
   },
-  closeAllTabs: { mac: 'command+shift+w', windows: 'ctrl+shift+w', name: 'Close All Tabs' },
-  collapseSidebar: { mac: 'command+\\', windows: 'ctrl+\\', name: 'Collapse Sidebar' },
-  zoomIn: { mac: 'command+=', windows: 'ctrl+=', name: 'Zoom In' },
-  zoomOut: { mac: 'command+-', windows: 'ctrl+-', name: 'Zoom Out' },
-  resetZoom: { mac: 'command+0', windows: 'ctrl+0', name: 'Reset Zoom' },
-  renameItem: { mac: 'enter', windows: 'f2', name: 'Rename Collection Item' }
+  closeAllTabs: { mac: 'command+shift+w', windows: 'ctrl+shift+w', name: '关闭所有标签页' },
+  collapseSidebar: { mac: 'command+\\', windows: 'ctrl+\\', name: '折叠侧边栏' },
+  zoomIn: { mac: 'command+=', windows: 'ctrl+=', name: '放大界面' },
+  zoomOut: { mac: 'command+-', windows: 'ctrl+-', name: '缩小界面' },
+  resetZoom: { mac: 'command+0', windows: 'ctrl+0', name: '重置缩放' },
+  renameItem: { mac: 'enter', windows: 'f2', name: '重命名集合项' }
 };
 
 /**

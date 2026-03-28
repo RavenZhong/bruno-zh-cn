@@ -206,7 +206,7 @@ const ProxySettings = ({ collection }) => {
             <InfoTip infotipId="request-var">
               <div>
                 <ul>
-                  <li><span style={{ width: '50px', display: 'inline-block' }}>继承</span> - 继承全局偏好设置</li>
+                  <li><span style={{ width: '50px', display: 'inline-block' }}>inherit</span> - 继承全局偏好设置</li>
                   <li><span style={{ width: '50px', display: 'inline-block' }}>enabled</span> - 使用集合专属代理配置</li>
                   <li><span style={{ width: '50px', display: 'inline-block' }}>disabled</span> - 禁用此集合的代理</li>
                 </ul>
@@ -253,7 +253,7 @@ const ProxySettings = ({ collection }) => {
           <>
             <div className="mb-3 flex items-center">
               <label className="settings-label" htmlFor="protocol">
-                Protocol
+                协议
               </label>
               <div className="flex items-center">
                 <label className="flex items-center">

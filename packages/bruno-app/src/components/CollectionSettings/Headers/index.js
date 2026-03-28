@@ -37,13 +37,13 @@ const Headers = ({ collection }) => {
     if (key === 'name') {
       if (!row.name || row.name.trim() === '') return null;
       if (!headerNameRegex.test(row.name)) {
-        return 'Header name cannot contain spaces or newlines';
+        return '请求头名称不能包含空格或换行';
       }
     }
     if (key === 'value') {
       if (!row.value) return null;
       if (!headerValueRegex.test(row.value)) {
-        return 'Header value cannot contain newlines';
+        return '请求头值不能包含换行';
       }
     }
     return null;
@@ -52,9 +52,9 @@ const Headers = ({ collection }) => {
   const columns = [
     {
       key: 'name',
-      name: 'Name',
+      name: '名称',
       isKeyField: true,
-      placeholder: 'Name',
+      placeholder: '名称',
       width: '30%',
       render: ({ value, onChange }) => (
         <SingleLineEditor
@@ -64,14 +64,14 @@ const Headers = ({ collection }) => {
           onChange={(newValue) => onChange(newValue.replace(/[\r\n]/g, ''))}
           autocomplete={headerAutoCompleteList}
           collection={collection}
-          placeholder={!value ? 'Name' : ''}
+          placeholder={!value ? '名称' : ''}
         />
       )
     },
     {
       key: 'value',
-      name: 'Value',
-      placeholder: 'Value',
+      name: '值',
+      placeholder: '值',
       render: ({ value, onChange }) => (
         <SingleLineEditor
           value={value || ''}
@@ -80,7 +80,7 @@ const Headers = ({ collection }) => {
           onChange={onChange}
           collection={collection}
           autocomplete={MimeTypes}
-          placeholder={!value ? 'Value' : ''}
+          placeholder={!value ? '值' : ''}
         />
       )
     }
@@ -96,7 +96,7 @@ const Headers = ({ collection }) => {
     return (
       <StyledWrapper className="h-full w-full">
         <div className="text-xs mb-4 text-muted">
-          Add request headers that will be sent with every request in this collection.
+          为此集合中的每个请求添加默认会发送的请求头。
         </div>
         <BulkEditor
           params={headers}
@@ -111,7 +111,7 @@ const Headers = ({ collection }) => {
   return (
     <StyledWrapper className="h-full w-full">
       <div className="text-xs mb-4 text-muted">
-        Add request headers that will be sent with every request in this collection.
+        为此集合中的每个请求添加默认会发送的请求头。
       </div>
       <EditableTable
         columns={columns}
@@ -122,12 +122,12 @@ const Headers = ({ collection }) => {
       />
       <div className="flex justify-end mt-2">
         <button className="text-link select-none" onClick={toggleBulkEditMode}>
-          Bulk Edit
+          批量编辑
         </button>
       </div>
       <div className="mt-6">
         <Button type="submit" size="sm" onClick={handleSave}>
-          Save
+          保存
         </Button>
       </div>
     </StyledWrapper>

@@ -43,13 +43,13 @@ const RequestHeaders = ({ item, collection, addHeaderText }) => {
     if (key === 'name') {
       if (!row.name || row.name.trim() === '') return null;
       if (!headerNameRegex.test(row.name)) {
-        return 'Header name cannot contain spaces or newlines';
+        return '请求头名称不能包含空格或换行';
       }
     }
     if (key === 'value') {
       if (!row.value) return null;
       if (!headerValueRegex.test(row.value)) {
-        return 'Header value cannot contain newlines';
+        return '请求头值不能包含换行';
       }
     }
     return null;
@@ -62,9 +62,9 @@ const RequestHeaders = ({ item, collection, addHeaderText }) => {
   const columns = [
     {
       key: 'name',
-      name: 'Name',
+      name: '名称',
       isKeyField: true,
-      placeholder: 'Name',
+      placeholder: '名称',
       width: '30%',
       render: ({ value, onChange }) => (
         <SingleLineEditor
@@ -76,14 +76,14 @@ const RequestHeaders = ({ item, collection, addHeaderText }) => {
           onRun={handleRun}
           collection={collection}
           item={item}
-          placeholder={!value ? 'Name' : ''}
+          placeholder={!value ? '名称' : ''}
         />
       )
     },
     {
       key: 'value',
-      name: 'Value',
-      placeholder: 'Value',
+      name: '值',
+      placeholder: '值',
       render: ({ value, onChange }) => (
         <SingleLineEditor
           value={value || ''}
@@ -94,7 +94,7 @@ const RequestHeaders = ({ item, collection, addHeaderText }) => {
           autocomplete={MimeTypes}
           collection={collection}
           item={item}
-          placeholder={!value ? 'Value' : ''}
+          placeholder={!value ? '值' : ''}
         />
       )
     }
@@ -133,7 +133,7 @@ const RequestHeaders = ({ item, collection, addHeaderText }) => {
       />
       <div className="flex justify-end mt-2">
         <button className="btn-action text-link select-none" onClick={toggleBulkEditMode}>
-          Bulk Edit
+          批量编辑
         </button>
       </div>
     </StyledWrapper>
