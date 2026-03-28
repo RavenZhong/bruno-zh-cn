@@ -72,9 +72,61 @@ const AssertionOperator = ({ operator, onChange }) => {
   const getLabel = (operator) => {
     switch (operator) {
       case 'eq':
-        return 'equals';
+        return '等于';
       case 'neq':
-        return 'notEquals';
+        return '不等于';
+      case 'gt':
+        return '大于';
+      case 'gte':
+        return '大于等于';
+      case 'lt':
+        return '小于';
+      case 'lte':
+        return '小于等于';
+      case 'in':
+        return '包含于';
+      case 'notIn':
+        return '不包含于';
+      case 'contains':
+        return '包含';
+      case 'notContains':
+        return '不包含';
+      case 'length':
+        return '长度';
+      case 'matches':
+        return '匹配';
+      case 'notMatches':
+        return '不匹配';
+      case 'startsWith':
+        return '以此开头';
+      case 'endsWith':
+        return '以此结尾';
+      case 'between':
+        return '介于之间';
+      case 'isEmpty':
+        return '为空';
+      case 'isNotEmpty':
+        return '不为空';
+      case 'isNull':
+        return '为 null';
+      case 'isUndefined':
+        return '为 undefined';
+      case 'isDefined':
+        return '已定义';
+      case 'isTruthy':
+        return '为真值';
+      case 'isFalsy':
+        return '为假值';
+      case 'isJson':
+        return '为 JSON';
+      case 'isNumber':
+        return '为数字';
+      case 'isString':
+        return '为字符串';
+      case 'isBoolean':
+        return '为布尔值';
+      case 'isArray':
+        return '为数组';
       default:
         return operator;
     }

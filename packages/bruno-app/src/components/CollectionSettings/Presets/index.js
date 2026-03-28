@@ -37,12 +37,12 @@ const PresetsSettings = ({ collection }) => {
   return (
     <StyledWrapper className="h-full w-full">
       <div className="text-xs mb-4 text-muted">
-        These presets will be used as the default values for new requests in this collection.
+        这些预设会作为此集合中新建请求的默认值。
       </div>
       <div className="bruno-form">
         <div className="mb-3 flex items-center">
           <label className="settings-label flex items-center" htmlFor="http">
-            Request Type
+            请求类型
           </label>
           <div className="flex items-center">
             <input
@@ -100,7 +100,7 @@ const PresetsSettings = ({ collection }) => {
         </div>
         <div className="mb-3 flex items-center">
           <label className="settings-label" htmlFor="request-url">
-            Base URL
+            基础 URL
           </label>
           <div className="flex items-center w-full">
             <div className="flex items-center flex-grow input-container h-full">
@@ -108,7 +108,7 @@ const PresetsSettings = ({ collection }) => {
                 id="request-url"
                 type="text"
                 name="requestUrl"
-                placeholder="Request URL"
+                placeholder="请求 URL"
                 className="block textbox"
                 autoComplete="off"
                 autoCorrect="off"
@@ -124,7 +124,7 @@ const PresetsSettings = ({ collection }) => {
 
         <div className="mt-6">
           <Button type="button" size="sm" onClick={handleSave}>
-            Save
+            保存
           </Button>
         </div>
       </div>
