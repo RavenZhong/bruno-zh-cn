@@ -123,9 +123,19 @@ async function main() {
       osArg = 'linux';
     }
 
-    await execCommandWithOutput(`npm run dist:${osArg} --workspace=packages/bruno-electron`);
+    let distCommand = `npm run dist:${osArg} --workspace=packages/bruno-electron`;
+
+    // electron-builder's rcedit path downloads winCodeSign and can fail on
+    // Windows machines without symlink privileges. For local unsigned builds,
+    // skip executable resource editing so packaging can still complete.
+    if (osArg === 'win') {
+      distCommand += ' -- --config.win.signAndEditExecutable=false';
+    }
+
+    await execCommandWithOutput(distCommand);
   } catch (error) {
     console.error('An error occurred:', error);
+    process.exitCode = 1;
   }
 }
 
