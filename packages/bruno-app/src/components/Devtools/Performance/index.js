@@ -100,7 +100,7 @@ const Performance = () => {
   // Get selected process data
   const selectedProcess = useMemo(() => {
     if (selectedPid === 'cumulative') {
-      return null; // Show cumulative view
+      return null;
     }
     const processes = systemResources.processes || [];
     return processes.find((p) => String(p.pid) === selectedPid) || null;
@@ -115,37 +115,37 @@ const Performance = () => {
 
   const renderCumulativeView = () => (
     <div className="system-resources">
-      <h2>System Resources</h2>
+      <h2>系统资源</h2>
       <div className="resource-cards">
         <SystemResourceCard
           icon={IconCpu}
-          title="CPU Usage"
+          title="CPU 使用率"
           value={`${systemResources.cpu.toFixed(1)}%`}
-          subtitle="Total CPU usage"
+          subtitle="总 CPU 使用率"
           color={systemResources.cpu > 80 ? 'danger' : systemResources.cpu > 60 ? 'warning' : 'success'}
         />
 
         <SystemResourceCard
           icon={IconDatabase}
-          title="Memory Usage"
+          title="内存使用"
           value={formatBytes(systemResources.memory)}
-          subtitle="Total memory usage"
+          subtitle="总内存使用量"
           color={systemResources.memory > (500 * 1024 * 1024) ? 'danger' : 'default'}
         />
 
         <SystemResourceCard
           icon={IconClock}
-          title="Uptime"
+          title="运行时长"
           value={formatUptime(systemResources.uptime)}
-          subtitle="Process runtime"
+          subtitle="进程运行时间"
           color="info"
         />
 
         <SystemResourceCard
           icon={IconServer}
-          title="Process ID"
+          title="进程 ID"
           value={systemResources.pid || 'N/A'}
-          subtitle="Main process PID"
+          subtitle="主进程 PID"
           color="default"
         />
       </div>
@@ -162,37 +162,37 @@ const Performance = () => {
 
     return (
       <div className="system-resources">
-        <h2>System Resources</h2>
+      <h2>系统资源</h2>
         <div className="resource-cards">
           <SystemResourceCard
             icon={IconCpu}
-            title="CPU Usage"
+          title="CPU 使用率"
             value={`${process.cpu.toFixed(1)}%`}
-            subtitle="Current CPU usage"
+          subtitle="当前 CPU 使用率"
             color={process.cpu > 80 ? 'danger' : process.cpu > 60 ? 'warning' : 'success'}
           />
 
           <SystemResourceCard
             icon={IconDatabase}
-            title="Memory Usage"
+          title="内存使用"
             value={formatBytes(process.memory)}
-            subtitle="Current memory usage"
+          subtitle="当前内存使用量"
             color={process.memory > (500 * 1024 * 1024) ? 'danger' : 'default'}
           />
 
           <SystemResourceCard
             icon={IconClock}
-            title="Uptime"
+          title="运行时长"
             value={formatUptime(processUptime)}
-            subtitle="Process runtime"
+          subtitle="进程运行时间"
             color="info"
           />
 
           <SystemResourceCard
             icon={IconServer}
-            title="Process ID"
+          title="进程 ID"
             value={process.pid}
-            subtitle="Process PID"
+          subtitle="进程 PID"
             color="default"
           />
         </div>
@@ -206,7 +206,7 @@ const Performance = () => {
         <div className="performance-header">
           <div className="performance-selector-wrapper">
             <label htmlFor="process-selector" className="performance-selector-label">
-              View:
+              查看：
             </label>
             <div className="performance-selector">
               <select

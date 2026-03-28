@@ -20,7 +20,7 @@ const ErrorRow = ({ error, isSelected, onClick }) => {
   };
 
   const getShortMessage = (message, maxLength = 80) => {
-    if (!message) return 'Unknown error';
+    if (!message) return '未知错误';
     return message.length > maxLength ? message.substring(0, maxLength) + '...' : message;
   };
 
@@ -75,15 +75,15 @@ const DebugTab = () => {
         {debugErrors.length === 0 ? (
           <div className="debug-empty">
             <IconBug size={48} strokeWidth={1} />
-            <p>No errors</p>
-            <span>console.error() calls will appear here</span>
+            <p>暂无错误</p>
+            <span>`console.error()` 调用会显示在这里</span>
           </div>
         ) : (
           <div className="errors-container">
             <div className="errors-header">
-              <div>Message</div>
-              <div>Location</div>
-              <div className="text-right">Time</div>
+              <div>消息</div>
+              <div>位置</div>
+              <div className="text-right">时间</div>
             </div>
 
             <div className="errors-list">

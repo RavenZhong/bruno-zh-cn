@@ -17,14 +17,14 @@ import { usePersistedState } from 'hooks/usePersistedState/index';
 
 // Event type display names
 const EventTypeNames = {
-  metadata: 'Metadata',
-  response: 'Response Message',
-  request: 'Request',
-  message: 'Message',
-  status: 'Status',
-  error: 'Error',
-  end: 'Stream Ended',
-  cancel: 'Cancelled'
+  metadata: '元数据',
+  response: '响应消息',
+  request: '请求',
+  message: '消息',
+  status: '状态',
+  error: '错误',
+  end: '流已结束',
+  cancel: '已取消'
 };
 
 const GrpcTimelineItem = ({ timestamp, request, response, eventType, collection, eventData, item }) => {
@@ -67,7 +67,7 @@ const GrpcTimelineItem = ({ timestamp, request, response, eventType, collection,
   };
 
   const eventIcon = getEventIcon();
-  const eventName = EventTypeNames[eventType] || 'Event';
+  const eventName = EventTypeNames[eventType] || '事件';
   const eventClass = `event-${eventType}`;
 
   // Render appropriate content based on event type
@@ -80,7 +80,7 @@ const GrpcTimelineItem = ({ timestamp, request, response, eventType, collection,
           <div className="content-request">
             {effectiveRequest.headers && Object.keys(effectiveRequest.headers).length > 0 && (
               <div>
-                <div className="content-request-label mb-1">Metadata</div>
+                <div className="content-request-label mb-1">元数据</div>
                 <div className="content-box grid grid-cols-2 gap-1">
                   {Object.entries(effectiveRequest.headers).map(([key, value], idx) => (
                     <div key={idx} className="contents">
@@ -95,7 +95,7 @@ const GrpcTimelineItem = ({ timestamp, request, response, eventType, collection,
             {/* gRPC Messages section */}
             {!isClientStreaming && effectiveRequest.body?.mode === 'grpc' && effectiveRequest.body?.grpc?.length > 0 && (
               <div>
-                <div className="content-request-label mb-1">Message</div>
+                <div className="content-request-label mb-1">消息</div>
                 <div className="space-y-1">
                   {effectiveRequest.body.grpc.filter((_, index) => index === 0).map((message, idx) => (
                     <div key={idx} className="content-box">
@@ -116,7 +116,7 @@ const GrpcTimelineItem = ({ timestamp, request, response, eventType, collection,
         return (
           <div className="content-message">
             <div>
-              <div className="content-message-label mb-1">Message</div>
+              <div className="content-message-label mb-1">消息</div>
               <pre className="content-box overflow-auto max-h-[200px]">
                 {typeof eventData === 'string'
                   ? eventData
@@ -130,7 +130,7 @@ const GrpcTimelineItem = ({ timestamp, request, response, eventType, collection,
         return (
           <div className="content-metadata">
             <div>
-              <div className="content-metadata-label mb-1">Metadata Headers</div>
+              <div className="content-metadata-label mb-1">元数据请求头</div>
               {response.metadata && response.metadata.length > 0 ? (
                 <div className="content-box grid grid-cols-2 gap-1">
                   {response.metadata.map((header, idx) => (
@@ -141,7 +141,7 @@ const GrpcTimelineItem = ({ timestamp, request, response, eventType, collection,
                   ))}
                 </div>
               ) : (
-                <div className="empty-text">No metadata headers</div>
+                <div className="empty-text">没有元数据请求头</div>
               )}
             </div>
           </div>
@@ -153,14 +153,14 @@ const GrpcTimelineItem = ({ timestamp, request, response, eventType, collection,
           <div className="content-response">
             <div>
               <div className="content-response-label mb-1">
-                Response Message #{(response?.responses?.length) || 0}
+                响应消息 #{(response?.responses?.length) || 0}
               </div>
               {response?.responses && response.responses.length > 0 ? (
                 <pre className="content-box overflow-auto max-h-[200px]">
                   {JSON.stringify(response.responses[response.responses.length - 1], null, 2)}
                 </pre>
               ) : (
-                <div className="empty-text">Empty message</div>
+                <div className="empty-text">空消息</div>
               )}
             </div>
           </div>
@@ -180,7 +180,7 @@ const GrpcTimelineItem = ({ timestamp, request, response, eventType, collection,
 
             {response.trailers && response.trailers.length > 0 && (
               <div>
-                <div className="content-status-label mb-1">Trailers</div>
+                <div className="content-status-label mb-1">尾部元数据</div>
                 <div className="content-box grid grid-cols-2 gap-1">
                   {response.trailers.map((trailer, idx) => (
                     <div key={idx} className="contents">
@@ -199,8 +199,8 @@ const GrpcTimelineItem = ({ timestamp, request, response, eventType, collection,
         return (
           <div className="content-error">
             <div>
-              <div className="content-error-label mb-1">Error</div>
-              <div>{response.error || 'Unknown error'}</div>
+              <div className="content-error-label mb-1">错误</div>
+              <div>{response.error || '未知错误'}</div>
             </div>
 
             <div className="flex items-center gap-2">
@@ -209,7 +209,7 @@ const GrpcTimelineItem = ({ timestamp, request, response, eventType, collection,
 
             {response.trailers && response.trailers.length > 0 && (
               <div>
-                <div className="content-error-label mb-1">Error Metadata</div>
+                <div className="content-error-label mb-1">错误元数据</div>
                 <div className="content-box grid grid-cols-2 gap-1">
                   {response.trailers.map((trailer, idx) => (
                     <div key={idx} className="contents">
@@ -227,9 +227,9 @@ const GrpcTimelineItem = ({ timestamp, request, response, eventType, collection,
         // For end events, show summary
         return (
           <div className="content-end">
-            <div>Stream Ended</div>
+            <div>流已结束</div>
             <div>
-              Total messages: {(response?.responses?.length) || 0}
+              总消息数：{(response?.responses?.length) || 0}
             </div>
           </div>
         );
@@ -238,8 +238,8 @@ const GrpcTimelineItem = ({ timestamp, request, response, eventType, collection,
         // For cancel events, show cancellation info
         return (
           <div className="content-cancel">
-            <div className="content-cancel-label mb-1">Stream Cancelled</div>
-            <div>{response.statusDescription || 'The gRPC stream was cancelled'}</div>
+            <div className="content-cancel-label mb-1">流已取消</div>
+            <div>{response.statusDescription || 'gRPC 流已被取消'}</div>
           </div>
         );
 

@@ -11,10 +11,10 @@ const DeleteEnvironment = ({ onClose, environment, collection }) => {
   const onConfirm = () => {
     dispatch(deleteEnvironment(environment.uid, collection.uid))
       .then(() => {
-        toast.success('Environment deleted successfully');
+        toast.success('环境已删除');
         onClose();
       })
-      .catch(() => toast.error('An error occurred while deleting the environment'));
+      .catch(() => toast.error('删除环境时发生错误'));
   };
 
   return (
@@ -22,13 +22,13 @@ const DeleteEnvironment = ({ onClose, environment, collection }) => {
       <StyledWrapper>
         <Modal
           size="sm"
-          title="Delete Environment"
-          confirmText="Delete"
+          title="删除环境"
+          confirmText="删除"
           handleConfirm={onConfirm}
           handleCancel={onClose}
           confirmButtonColor="danger"
         >
-          Are you sure you want to delete <span className="font-medium">{environment.name}</span> ?
+          确定要删除 <span className="font-medium">{environment.name}</span> 吗？
         </Modal>
       </StyledWrapper>
     </Portal>

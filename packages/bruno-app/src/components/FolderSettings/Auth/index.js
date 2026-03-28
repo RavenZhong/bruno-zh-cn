@@ -42,7 +42,7 @@ const GrantTypeComponentMap = ({ collection, folder, updateFolderAuth }) => {
     case 'implicit':
       return <OAuth2Implicit save={save} item={folder} request={request} updateAuth={updateFolderAuth} collection={collection} folder={folder} />;
     default:
-      return <div>TBD</div>;
+      return <div>待补充</div>;
   }
 };
 
@@ -57,11 +57,11 @@ const Auth = ({ collection, folder }) => {
 
     const collectionRoot = collection?.draft?.root || collection?.root || {};
     const collectionAuth = get(collectionRoot, 'request.auth');
-    let effectiveSource = {
-      type: 'collection',
-      name: 'Collection',
-      auth: collectionAuth
-    };
+      let effectiveSource = {
+        type: 'collection',
+        name: '集合',
+        auth: collectionAuth
+      };
 
     // Get path from collection to current folder
     const folderTreePath = getTreePathFromCollectionToItem(collection, folder);
@@ -206,7 +206,7 @@ const Auth = ({ collection, folder }) => {
         return (
           <>
             <div className="flex flex-row w-full mt-2 gap-2">
-              <div>Auth inherited from {source.name}: </div>
+              <div>认证继承自 {source.name}：</div>
               <div className="inherit-mode-text">{humanizeRequestAuthMode(source.auth?.mode)}</div>
             </div>
           </>
@@ -223,8 +223,8 @@ const Auth = ({ collection, folder }) => {
   return (
     <StyledWrapper className="w-full">
       <div className="text-xs mb-4 text-muted">
-        Configures authentication for the entire folder. This applies to all requests using the{' '}
-        <span className="font-medium">Inherit</span> option in the <span className="font-medium">Auth</span> tab.
+        配置整个文件夹的认证方式。它会应用到所有在 <span className="font-medium">认证</span> 页签中使用
+        <span className="font-medium">继承</span> 选项的请求。
       </div>
       <div className="flex flex-grow justify-start items-center">
         <AuthMode collection={collection} folder={folder} />
@@ -232,7 +232,7 @@ const Auth = ({ collection, folder }) => {
       {getAuthView()}
       <div className="mt-6">
         <Button type="submit" size="sm" onClick={handleSave}>
-          Save
+          保存
         </Button>
       </div>
     </StyledWrapper>

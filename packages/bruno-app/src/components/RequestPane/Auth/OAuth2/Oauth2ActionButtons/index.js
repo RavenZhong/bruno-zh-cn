@@ -56,7 +56,7 @@ const Oauth2ActionButtons = ({ item, request, collection, url: accessTokenUrl, c
 
       // Check if the result contains error or if access_token is missing
       if (!result || !result.access_token) {
-        const errorMessage = result?.error || '授权服务器未返回 Access Token';
+        const errorMessage = result?.error || '授权服务器未返回访问令牌';
         console.error(errorMessage);
         toast.error(errorMessage);
         return;
@@ -94,7 +94,7 @@ const Oauth2ActionButtons = ({ item, request, collection, url: accessTokenUrl, c
 
       // Check if the result contains error or if access_token is missing
       if (!result || !result.access_token) {
-        const errorMessage = result?.error || '授权服务器未返回 Access Token';
+        const errorMessage = result?.error || '授权服务器未返回访问令牌';
         console.error(errorMessage);
         toast.error(errorMessage);
         return;
@@ -141,7 +141,7 @@ const Oauth2ActionButtons = ({ item, request, collection, url: accessTokenUrl, c
         disabled={fetchingToken || refreshingToken}
         loading={fetchingToken}
       >
-        获取 Access Token
+        获取访问令牌
       </Button>
       {creds?.refresh_token
         ? (

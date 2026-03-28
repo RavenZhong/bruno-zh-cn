@@ -29,22 +29,22 @@ const MessageToolbar = ({
 }) => {
   return (
     <div className="message-toolbar">
-      <span className="message-label">Message {index + 1}</span>
+      <span className="message-label">消息 {index + 1}</span>
       <div className="toolbar-actions mr-2">
-        <ToolHint text="Format JSON" toolhintId={`prettify-msg-${index}`}>
+        <ToolHint text="格式化 JSON" toolhintId={`prettify-msg-${index}`}>
           <button onClick={onPrettify} className="toolbar-btn">
             <IconWand size={16} strokeWidth={1.5} />
           </button>
         </ToolHint>
 
-        <ToolHint text="Generate sample" toolhintId={`regenerate-msg-${index}`}>
+        <ToolHint text="生成示例" toolhintId={`regenerate-msg-${index}`}>
           <button onClick={onRegenerateMessage} className="toolbar-btn">
             <IconRefresh size={16} strokeWidth={1.5} />
           </button>
         </ToolHint>
 
         {canClientStream && (
-          <ToolHint text={isConnectionActive ? 'Send message' : 'Connection not active'} toolhintId={`send-msg-${index}`}>
+          <ToolHint text={isConnectionActive ? '发送消息' : '连接未激活'} toolhintId={`send-msg-${index}`}>
             <button
               onClick={onSend}
               disabled={!isConnectionActive}
@@ -57,7 +57,7 @@ const MessageToolbar = ({
         )}
 
         {showDelete && (
-          <ToolHint text="Delete message" toolhintId={`delete-msg-${index}`}>
+          <ToolHint text="删除消息" toolhintId={`delete-msg-${index}`}>
             <button onClick={onDeleteMessage} className="toolbar-btn delete">
               <IconTrash size={16} strokeWidth={1.5} />
             </button>
@@ -108,7 +108,7 @@ const SingleGrpcMessage = ({ message, item, collection, index, methodType, handl
     try {
       const methodPath = item.draft?.request?.method || item.request?.method;
       if (!methodPath) {
-        toastError(new Error('Method path not found in request'));
+        toastError(new Error('请求中未找到方法路径'));
         return;
       }
 
@@ -145,9 +145,9 @@ const SingleGrpcMessage = ({ message, item, collection, index, methodType, handl
           itemUid: item.uid,
           collectionUid: collection.uid
         }));
-        toast.success('Sample message generated');
+        toast.success('示例消息已生成');
       } else {
-        toastError(new Error(result.error || 'Failed to generate sample message'));
+        toastError(new Error(result.error || '生成示例消息失败'));
       }
     } catch (error) {
       console.error('Error generating sample message:', error);
@@ -179,7 +179,7 @@ const SingleGrpcMessage = ({ message, item, collection, index, methodType, handl
         collectionUid: collection.uid
       }));
     } catch (e) {
-      toastError(new Error('Unable to prettify. Invalid JSON format.'));
+      toastError(new Error('无法格式化，JSON 格式无效。'));
     }
   };
 
@@ -246,7 +246,7 @@ const GrpcBody = ({ item, collection, handleRun }) => {
     return (
       <StyledWrapper>
         <div className="empty-state">
-          <p>No gRPC messages available</p>
+          <p>没有可用的 gRPC 消息</p>
           <Button
             onClick={addNewMessage}
             variant="filled"
@@ -254,7 +254,7 @@ const GrpcBody = ({ item, collection, handleRun }) => {
             size="sm"
             icon={<IconPlus size={14} strokeWidth={1.5} />}
           >
-            Add Message
+            添加消息
           </Button>
         </div>
       </StyledWrapper>
@@ -296,7 +296,7 @@ const GrpcBody = ({ item, collection, handleRun }) => {
             icon={<IconPlus size={14} strokeWidth={1.5} />}
             data-testid="grpc-add-message-button"
           >
-            Add Message
+            添加消息
           </Button>
         </div>
       )}

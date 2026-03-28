@@ -1,20 +1,20 @@
 const inputsConfig = [
   {
     key: 'accessTokenUrl',
-    label: 'Access Token URL'
+    label: '访问令牌 URL'
   },
   {
     key: 'clientId',
-    label: 'Client ID'
+    label: '客户端 ID'
   },
   {
     key: 'clientSecret',
-    label: 'Client Secret',
+    label: '客户端密钥',
     isSecret: true
   },
   {
     key: 'scope',
-    label: 'Scope'
+    label: '作用域'
   }
 ];
 

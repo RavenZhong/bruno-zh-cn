@@ -21,10 +21,10 @@ const getPropertyFromDraftOrRequest = (propertyKey, item) =>
 
 const ERRORS = {
   timeout: {
-    invalid: `Timeout needs to be a valid number`
+    invalid: '超时时间必须是有效数字'
   },
   keepAliveInterval: {
-    invalid: `Timeout needs to be a valid number`
+    invalid: '保活间隔必须是有效数字'
   }
 };
 
@@ -56,14 +56,14 @@ const WSSettingsPane = ({ item, collection }) => {
     <StyledWrapper className="flex flex-col gap-4 w-full">
       <section className="grid gap-4 items-center grid-cols-2">
         <div>
-          <label className="font-medium mb-2">Timeout</label>
+          <label className="font-medium mb-2">超时</label>
           <InfoTip
             infotipId="setting-connection-timeout"
             className="tooltip-mod max-w-lg"
             content={(
               <div>
                 <p>
-                  <span>Timeout in milliseconds</span>
+                  <span>超时时间（毫秒）</span>
                 </p>
               </div>
             )}
@@ -91,7 +91,7 @@ const WSSettingsPane = ({ item, collection }) => {
         </div>
 
         <div>
-          <label className="font-medium mb-2">Keep Alive Interval</label>
+          <label className="font-medium mb-2">保活间隔</label>
           <InfoTip
             infotipId="setting-keep-alive"
             className="tooltip-mod max-w-lg"
@@ -99,10 +99,10 @@ const WSSettingsPane = ({ item, collection }) => {
               <div>
                 <p>
                   <span>
-                    Keep the websocket alive by sending ping requests to the server at every interval (in millseconds)
+                    通过按固定间隔向服务器发送 ping 请求来保持 WebSocket 连接活跃（单位：毫秒）
                   </span>
                 </p>
-                <p className="mt-2">0 (zero) = off</p>
+                <p className="mt-2">0 = 关闭</p>
               </div>
             )}
           />

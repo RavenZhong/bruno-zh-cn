@@ -71,7 +71,7 @@ const ArgValueInput = ({ value, onChange, field }) => {
   if (field.isEnum && field.enumValues) {
     return (
       <select value={value} onChange={(e) => onChange(e.target.value)} onClick={(e) => e.stopPropagation()}>
-        <option value="">Select option</option>
+            <option value="">请选择</option>
         {field.enumValues.map((v) => (
           <option key={v} value={v}>{v}</option>
         ))}
@@ -81,7 +81,7 @@ const ArgValueInput = ({ value, onChange, field }) => {
   if (field.isBoolean) {
     return (
       <select value={value} onChange={(e) => onChange(e.target.value)} onClick={(e) => e.stopPropagation()}>
-        <option value="">Select option</option>
+            <option value="">请选择</option>
         <option value="true">true</option>
         <option value="false">false</option>
       </select>

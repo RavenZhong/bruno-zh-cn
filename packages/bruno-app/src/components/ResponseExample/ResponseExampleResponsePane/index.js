@@ -57,7 +57,7 @@ const ResponseExampleResponsePane = ({ item, collection, editMode, exampleUid, o
         );
       }
       default: {
-        return <div>404 | Not found</div>;
+        return <div>404 | 未找到</div>;
       }
     }
   };
@@ -65,11 +65,11 @@ const ResponseExampleResponsePane = ({ item, collection, editMode, exampleUid, o
   const tabConfig = [
     {
       name: 'response',
-      label: 'Response'
+      label: '响应'
     },
     {
       name: 'headers',
-      label: 'Headers',
+      label: '响应头',
       count: (exampleData?.response?.headers || []).length
     }
   ];

@@ -41,22 +41,22 @@ const SpecDiffModal = ({ specDrift, onClose }) => {
   return (
     <Modal
       size="xl"
-      title="Spec Diff"
+      title="规范差异"
       hideFooter
       handleCancel={onClose}
     >
       <div className="spec-diff-modal">
         <div className="spec-diff-badges">
-          {modifiedCount > 0 && <StatusBadge status="warning">Updated: {modifiedCount}</StatusBadge>}
-          {addedCount > 0 && <StatusBadge status="success">Added: {addedCount}</StatusBadge>}
-          {removedCount > 0 && <StatusBadge status="danger">Removed: {removedCount}</StatusBadge>}
+          {modifiedCount > 0 && <StatusBadge status="warning">已更新：{modifiedCount}</StatusBadge>}
+          {addedCount > 0 && <StatusBadge status="success">已新增：{addedCount}</StatusBadge>}
+          {removedCount > 0 && <StatusBadge status="danger">已移除：{removedCount}</StatusBadge>}
           {versionLabel && <StatusBadge>{versionLabel}</StatusBadge>}
         </div>
 
         <p className="spec-diff-subtitle">
           {specDrift?.storedSpecMissing
-            ? 'The current spec file is missing. The full remote spec is shown below.'
-            : 'Side-by-side diff of your current spec vs the updated spec from the spec URL.'}
+            ? '当前规范文件缺失。下方显示的是完整远程规范。'
+            : '这里展示当前规范与来自规范 URL 的更新版规范的并排差异。'}
         </p>
 
         <div className="spec-diff-body">
@@ -64,19 +64,19 @@ const SpecDiffModal = ({ specDrift, onClose }) => {
             {specDrift?.unifiedDiff ? (
               <>
                 <div className="diff-column-headers">
-                  <span className="diff-column-label">{specDrift?.storedSpecMissing ? 'Current Spec (missing)' : 'Current Spec'}</span>
-                  <span className="diff-column-label">Updated Spec</span>
+                  <span className="diff-column-label">{specDrift?.storedSpecMissing ? '当前规范（缺失）' : '当前规范'}</span>
+                  <span className="diff-column-label">更新后的规范</span>
                 </div>
                 {isRendering && (
                   <div className="text-diff-loading">
                     <IconLoader2 className="animate-spin" size={20} strokeWidth={1.5} />
-                    <span>Loading diff...</span>
+                    <span>正在加载差异...</span>
                   </div>
                 )}
                 <div ref={diffRef} style={{ display: isRendering ? 'none' : 'block' }}></div>
               </>
             ) : (
-              <div className="text-diff-empty">No text diff available.</div>
+              <div className="text-diff-empty">没有可用的文本差异。</div>
             )}
           </div>
         </div>

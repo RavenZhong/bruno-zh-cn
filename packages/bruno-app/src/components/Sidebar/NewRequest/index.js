@@ -117,31 +117,31 @@ const NewRequest = ({ collectionUid, item, isEphemeral, onClose }) => {
     validationSchema: Yup.object({
       requestName: Yup.string()
         .trim()
-        .min(1, 'must be at least 1 character')
-        .max(255, 'must be 255 characters or less')
-        .required('name is required'),
+        .min(1, '至少需要 1 个字符')
+        .max(255, '不能超过 255 个字符')
+        .required('名称不能为空'),
       filename: Yup.string()
         .trim()
-        .min(1, 'must be at least 1 character')
-        .max(255, 'must be 255 characters or less')
-        .required('filename is required')
+        .min(1, '至少需要 1 个字符')
+        .max(255, '不能超过 255 个字符')
+        .required('文件名不能为空')
         .test('is-valid-filename', function (value) {
           const isValid = validateName(value);
           return isValid ? true : this.createError({ message: validateNameError(value) });
         })
         .test(
           'not-reserved',
-          `The file names "collection" and "folder" are reserved in bruno`,
+          '文件名 “collection” 和 “folder” 在 Bruno 中为保留名称',
           (value) => !['collection', 'folder'].includes(value)
         ),
       curlCommand: Yup.string().when('requestType', {
         is: (requestType) => requestType === 'from-curl',
         then: Yup.string()
-          .min(1, 'must be at least 1 character')
-          .required('curlCommand is required')
+          .min(1, '至少需要 1 个字符')
+          .required('cURL 命令不能为空')
           .test({
             name: 'curlCommand',
-            message: `Invalid cURL Command`,
+            message: '无效的 cURL 命令',
             test: (value) => getRequestFromCurlCommand(value) !== null
           })
       })
@@ -163,10 +163,10 @@ const NewRequest = ({ collectionUid, item, isEphemeral, onClose }) => {
           })
         )
           .then(() => {
-            toast.success('New request created!');
+            toast.success('新请求已创建！');
             onClose();
           })
-          .catch((err) => toast.error(err ? err.message : 'An error occurred while adding the request'));
+          .catch((err) => toast.error(err ? err.message : '创建请求时发生错误'));
 
         // will need to handle import from grpcurl command when we support it, now it is just for creating new requests
       } else if (isWsRequest) {
@@ -180,10 +180,10 @@ const NewRequest = ({ collectionUid, item, isEphemeral, onClose }) => {
           itemUid: item ? item.uid : null
         }))
           .then(() => {
-            toast.success('New request created!');
+            toast.success('新请求已创建！');
             onClose();
           })
-          .catch((err) => toast.error(err ? err.message : 'An error occurred while adding the request'));
+          .catch((err) => toast.error(err ? err.message : '创建请求时发生错误'));
       } else if (isEphemeral) {
         const uid = uuid();
         dispatch(
@@ -207,7 +207,7 @@ const NewRequest = ({ collectionUid, item, isEphemeral, onClose }) => {
             );
             onClose();
           })
-          .catch((err) => toast.error(err ? err.message : 'An error occurred while adding the request'));
+          .catch((err) => toast.error(err ? err.message : '创建请求时发生错误'));
       } else if (values.requestType === 'from-curl') {
         const request = getRequestFromCurlCommand(values.curlCommand, curlRequestTypeDetected);
         const settings = { encodeUrl: false };
@@ -228,10 +228,10 @@ const NewRequest = ({ collectionUid, item, isEphemeral, onClose }) => {
           })
         )
           .then(() => {
-            toast.success('New request created!');
+            toast.success('新请求已创建！');
             onClose();
           })
-          .catch((err) => toast.error(err ? err.message : 'An error occurred while adding the request'));
+          .catch((err) => toast.error(err ? err.message : '创建请求时发生错误'));
       } else {
         dispatch(
           newHttpRequest({
@@ -245,10 +245,10 @@ const NewRequest = ({ collectionUid, item, isEphemeral, onClose }) => {
           })
         )
           .then(() => {
-            toast.success('New request created!');
+            toast.success('新请求已创建！');
             onClose();
           })
-          .catch((err) => toast.error(err ? err.message : 'An error occurred while adding the request'));
+          .catch((err) => toast.error(err ? err.message : '创建请求时发生错误'));
       }
     }
   });
@@ -302,7 +302,7 @@ const NewRequest = ({ collectionUid, item, isEphemeral, onClose }) => {
     return (
       <div ref={ref} className="flex mr-2 text-link cursor-pointer items-center">
         <button className="btn-advanced" type="button">
-          Options
+          选项
         </button>
         <IconCaretDown className="caret ml-1" size={14} strokeWidth={2} />
       </div>
@@ -312,7 +312,7 @@ const NewRequest = ({ collectionUid, item, isEphemeral, onClose }) => {
   return (
     <Portal>
       <StyledWrapper>
-        <Modal size="md" title="New Request" hideFooter handleCancel={onClose}>
+    <Modal size="md" title="新建请求" hideFooter handleCancel={onClose}>
           <form
             className="bruno-form"
             onSubmit={formik.handleSubmit}
@@ -331,7 +331,7 @@ const NewRequest = ({ collectionUid, item, isEphemeral, onClose }) => {
           >
             <div>
               <label htmlFor="requestName" className="block font-medium">
-                Type
+                类型
               </label>
 
               <div className="mt-2 grid grid-cols-3 gap-2">
@@ -410,7 +410,7 @@ const NewRequest = ({ collectionUid, item, isEphemeral, onClose }) => {
                       data-testid="from-curl"
                     />
                     <label htmlFor="from-curl" className="ml-1 cursor-pointer select-none">
-                      From cURL
+                      从 cURL 导入
                     </label>
                   </div>
                 </div>
@@ -418,13 +418,13 @@ const NewRequest = ({ collectionUid, item, isEphemeral, onClose }) => {
             </div>
             <div className="mt-4">
               <label htmlFor="requestName" className="block font-medium">
-                Request Name
+                请求名称
               </label>
               <input
                 id="request-name"
                 type="text"
                 name="requestName"
-                placeholder="Request Name"
+                placeholder="请求名称"
                 ref={inputRef}
                 className="block textbox mt-2 w-full"
                 autoComplete="off"
@@ -446,12 +446,11 @@ const NewRequest = ({ collectionUid, item, isEphemeral, onClose }) => {
               <div className="mt-4">
                 <div className="flex items-center justify-between">
                   <label htmlFor="filename" className="flex items-center font-medium">
-                    File Name <small className="font-normal text-muted ml-1">(on filesystem)</small>
+                    文件名 <small className="font-normal text-muted ml-1">（文件系统中）</small>
                     <Help width="300">
-                      <p>Bruno saves each request as a file in your collection's folder.</p>
+                      <p>Bruno 会将每个请求保存为集合目录中的一个文件。</p>
                       <p className="mt-2">
-                        You can choose a file name different from your request's name or one compatible with filesystem
-                        rules.
+                        你可以选择一个与请求名称不同、或更符合文件系统规则的文件名。
                       </p>
                     </Help>
                   </label>
@@ -477,7 +476,7 @@ const NewRequest = ({ collectionUid, item, isEphemeral, onClose }) => {
                       id="file-name"
                       type="text"
                       name="filename"
-                      placeholder="File Name"
+                      placeholder="文件名"
                       className="!pr-10 block textbox mt-2 w-full"
                       autoComplete="off"
                       autoCorrect="off"
@@ -524,7 +523,7 @@ const NewRequest = ({ collectionUid, item, isEphemeral, onClose }) => {
                     >
                       <SingleLineEditor
                         onPaste={handlePaste}
-                        placeholder="Request URL"
+                        placeholder="请求 URL"
                         value={formik.values.requestUrl || ''}
                         theme={storedTheme}
                         onChange={(value) => {
@@ -549,7 +548,7 @@ const NewRequest = ({ collectionUid, item, isEphemeral, onClose }) => {
               <div className="mt-4">
                 <div className="flex justify-between">
                   <label htmlFor="request-url" className="block font-medium">
-                    cURL Command
+                    cURL 命令
                   </label>
                   <Dropdown className="dropdown" onCreate={onDropdownCreate} icon={<Icon />} placement="bottom-end">
                     <div
@@ -574,7 +573,7 @@ const NewRequest = ({ collectionUid, item, isEphemeral, onClose }) => {
                 </div>
                 <textarea
                   name="curlCommand"
-                  placeholder="Enter cURL request here.."
+                  placeholder="在此输入 cURL 请求.."
                   className="block textbox w-full mt-4 curl-command"
                   value={formik.values.curlCommand}
                   onChange={handleCurlCommandChange}
@@ -597,16 +596,16 @@ const NewRequest = ({ collectionUid, item, isEphemeral, onClose }) => {
                       toggleShowFilesystemName(!showFilesystemName);
                     }}
                   >
-                    {showFilesystemName ? 'Hide Filesystem Name' : 'Show Filesystem Name'}
+                    {showFilesystemName ? '隐藏文件系统名称' : '显示文件系统名称'}
                   </div>
                 </Dropdown>
               </div>
               <div className="flex justify-end">
                 <Button type="button" color="secondary" variant="ghost" onClick={onClose} className="mr-2">
-                  Cancel
+                  取消
                 </Button>
                 <Button type="submit">
-                  Create
+                  创建
                 </Button>
               </div>
             </div>

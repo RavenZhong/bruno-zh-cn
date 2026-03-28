@@ -43,7 +43,7 @@ const GraphQLSchemaActions = ({ item, collection, onSchemaLoad, toggleDocs }) =>
     <div className="flex flex-grow justify-end items-center">
       <div className="flex items-center cursor-pointer hover:underline" onClick={toggleDocs}>
         <IconBook size={18} strokeWidth={1.5} />
-        <span className="ml-1">Docs</span>
+        <span className="ml-1">文档</span>
       </div>
       <Dropdown onCreate={onSchemaDropdownCreate} icon={<MenuIcon />} placement="bottom-start">
         <div
@@ -53,7 +53,7 @@ const GraphQLSchemaActions = ({ item, collection, onSchemaLoad, toggleDocs }) =>
             loadSchema('introspection');
           }}
         >
-          {schema && schemaSource === 'introspection' ? 'Refresh from Introspection' : 'Load from Introspection'}
+          {schema && schemaSource === 'introspection' ? '从内省刷新' : '从内省加载'}
         </div>
         <div
           className="dropdown-item"
@@ -62,7 +62,7 @@ const GraphQLSchemaActions = ({ item, collection, onSchemaLoad, toggleDocs }) =>
             loadSchema('file');
           }}
         >
-          Load from File
+          从文件加载
         </div>
       </Dropdown>
     </div>

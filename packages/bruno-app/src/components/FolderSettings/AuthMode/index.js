@@ -29,22 +29,22 @@ const AuthMode = ({ collection, folder }) => {
     },
     {
       id: 'basic',
-      label: 'Basic Auth',
+      label: '基础认证',
       onClick: () => onModeChange('basic')
     },
     {
       id: 'bearer',
-      label: 'Bearer Token',
+      label: 'Bearer 令牌',
       onClick: () => onModeChange('bearer')
     },
     {
       id: 'digest',
-      label: 'Digest Auth',
+      label: 'Digest 认证',
       onClick: () => onModeChange('digest')
     },
     {
       id: 'ntlm',
-      label: 'NTLM Auth',
+      label: 'NTLM 认证',
       onClick: () => onModeChange('ntlm')
     },
     {
@@ -59,7 +59,7 @@ const AuthMode = ({ collection, folder }) => {
     },
     {
       id: 'wsse',
-      label: 'WSSE Auth',
+      label: 'WSSE 认证',
       onClick: () => onModeChange('wsse')
     },
     {
@@ -69,12 +69,12 @@ const AuthMode = ({ collection, folder }) => {
     },
     {
       id: 'inherit',
-      label: 'Inherit',
+      label: '继承',
       onClick: () => onModeChange('inherit')
     },
     {
       id: 'none',
-      label: 'No Auth',
+      label: '无认证',
       onClick: () => onModeChange('none')
     }
   ], [onModeChange]);

@@ -380,7 +380,7 @@ const QueryUrl = ({ item, collection, handleRun }) => {
         <SingleLineEditor
           ref={editorRef}
           value={url}
-          placeholder="Enter URL or paste a cURL request"
+          placeholder="输入 URL 或粘贴 cURL 请求"
           onSave={(finalValue) => onSave(finalValue)}
           theme={storedTheme}
           onChange={(newValue) => onUrlChange(newValue)}
@@ -395,17 +395,17 @@ const QueryUrl = ({ item, collection, handleRun }) => {
       </div>
       <div className="flex items-center h-full mx-2 gap-3 cursor-pointer" id="send-request" onClick={handleRun}>
         <div
-          title="Generate Code"
+          title="生成代码"
           className="infotip"
           onClick={(e) => {
             handleGenerateCode(e);
           }}
         >
           <IconCode color={theme.requestTabs.icon.color} strokeWidth={1.5} size={20} className="cursor-pointer" />
-          <span className="infotiptext text-xs">Generate Code</span>
+                  <span className="infotiptext text-xs">生成代码</span>
         </div>
         <div
-          title="Save Request"
+          title="保存请求"
           className="infotip"
           onClick={(e) => {
             e.stopPropagation();
@@ -420,7 +420,7 @@ const QueryUrl = ({ item, collection, handleRun }) => {
             className={`${hasChanges ? 'cursor-pointer' : 'cursor-default'}`}
           />
           <span className="infotiptext text-xs">
-            Save <span className="shortcut">({saveShortcut})</span>
+            保存 <span className="shortcut">({saveShortcut})</span>
           </span>
         </div>
         {isLoading || item.response?.stream?.running ? (

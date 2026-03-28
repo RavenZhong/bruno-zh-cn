@@ -391,7 +391,7 @@ const RunConfigurationPanel = ({ collection, selectedItems, setSelectedItems, ta
     <StyledWrapper data-testid="runner-config-panel">
       <div className="header">
         <div className="counter" data-testid="runner-config-counter">
-          {selectedItems.length} of {enabledCount} selected
+          已选择 {selectedItems.length} / {enabledCount}
         </div>
         <div className="actions">
           <Button
@@ -399,24 +399,24 @@ const RunConfigurationPanel = ({ collection, selectedItems, setSelectedItems, ta
             onClick={handleSelectAll}
             data-testid="runner-select-all"
           >
-            {selectedItems.length === enabledCount ? 'Deselect All' : 'Select All'}
+            {selectedItems.length === enabledCount ? '取消全选' : '全选'}
           </Button>
           <Button
             variant="ghost"
             onClick={handleReset}
-            title="Reset selection and order"
+            title="重置选择和顺序"
             data-testid="runner-config-reset"
           >
-            Reset
+            重置
           </Button>
         </div>
       </div>
 
       <div className="request-list">
         {isLoading ? (
-          <div className="loading-message">Loading requests...</div>
+          <div className="loading-message">正在加载请求...</div>
         ) : flattenedRequests.length === 0 ? (
-          <div className="empty-message">No requests found in this collection</div>
+          <div className="empty-message">此集合中未找到请求</div>
         ) : (
           <div className="requests-container">
             {flattenedRequests.map((item, idx) => {

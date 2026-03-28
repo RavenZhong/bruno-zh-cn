@@ -20,13 +20,13 @@ const RunnerTags = ({ collectionUid, className = '' }) => {
   const handleValidation = (tag) => {
     const trimmedTag = tag.trim();
     if (!availableTags.includes(trimmedTag)) {
-      return 'tag does not exist!';
+      return '标签不存在！';
     }
     if (tags.include.includes(trimmedTag)) {
-      return 'tag already present in the include list!';
+      return '标签已存在于包含列表中！';
     }
     if (tags.exclude.includes(trimmedTag)) {
-      return 'tag is present in the exclude list!';
+      return '标签已存在于排除列表中！';
     }
   };
 
@@ -75,7 +75,7 @@ const RunnerTags = ({ collectionUid, className = '' }) => {
     <div className={`flex flex-col ${className}`}>
       <div className="flex flex-row gap-4 w-full">
         <div className="flex-1 flex flex-col gap-2 min-w-0">
-          <span>Include tags</span>
+          <span>包含标签</span>
           <TagList
             tags={tags.include}
             handleAddTag={(tag) => handleAddTag({ tag, to: 'include' })}
@@ -85,7 +85,7 @@ const RunnerTags = ({ collectionUid, className = '' }) => {
           />
         </div>
         <div className="flex-1 flex flex-col gap-2 min-w-0">
-          <span>Exclude tags</span>
+          <span>排除标签</span>
           <TagList
             tags={tags.exclude}
             handleAddTag={(tag) => handleAddTag({ tag, to: 'exclude' })}
