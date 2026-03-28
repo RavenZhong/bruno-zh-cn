@@ -140,9 +140,9 @@ const Oauth2TokenViewer = ({ collection, item, url, credentialsId, handleRun }) 
           <pre className="text-red-600 dark:text-red-400">获取令牌失败。请检查网络日志了解详情。</pre>
         ) : (
           <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-4 shadow-sm">
-            <TokenSection title="Access Token" token={creds.access_token} />
-            <TokenSection title="Refresh Token" token={creds.refresh_token} />
-            <TokenSection title="ID Token" token={creds.id_token} />
+            <TokenSection title="访问令牌" token={creds.access_token} />
+            <TokenSection title="刷新令牌" token={creds.refresh_token} />
+            <TokenSection title="ID 令牌" token={creds.id_token} />
             {(creds.token_type || creds.scope) ? (
               <div className="mt-3 p-2 bg-gray-50 dark:bg-gray-800 rounded-lg text-xs">
                 <div className="grid grid-cols-2 gap-2">
@@ -154,7 +154,7 @@ const Oauth2TokenViewer = ({ collection, item, url, credentialsId, handleRun }) 
                   ) : null}
                   {creds?.scope ? (
                     <div className="flex items-center space-x-1 min-w-0">
-                      <span className="font-medium flex-shrink-0">Scope：</span>
+                      <span className="font-medium flex-shrink-0">作用域：</span>
                       <span className="text-gray-600 dark:text-gray-300 truncate" title={creds.scope}>
                         {creds.scope}
                       </span>

@@ -40,7 +40,7 @@ const GrpcQueryResult = ({ item, collection }) => {
   if (!hasResponses && !hasError) {
     return (
       <StyledWrapper className="w-full h-full relative flex flex-col">
-        <div className="empty-state">No messages received</div>
+        <div className="empty-state">未收到消息</div>
       </StyledWrapper>
     );
   }
@@ -79,8 +79,8 @@ const GrpcQueryResult = ({ item, collection }) => {
                       onClick={() => setExpandedIndex(isExpanded ? -1 : index)}
                     >
                       <span className="message-label">
-                        Response {originalIndex + 1}
-                        {index === 0 && <span className="latest-badge">Latest</span>}
+                        响应 {originalIndex + 1}
+                        {index === 0 && <span className="latest-badge">最新</span>}
                       </span>
                       <button className="toggle-btn">
                         {isExpanded ? (
@@ -112,7 +112,7 @@ const GrpcQueryResult = ({ item, collection }) => {
       )}
       {hasError && !hasResponses && !showErrorMessage && (
         <div className="empty-state">
-          No messages received. A server error occurred but has been dismissed.
+          未收到消息。服务器错误已被关闭。
         </div>
       )}
     </StyledWrapper>

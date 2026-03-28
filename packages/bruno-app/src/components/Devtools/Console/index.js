@@ -227,11 +227,11 @@ const FilterDropdown = ({ filters, logCounts, onFilterToggle, onToggleAll }) => 
       <button
         className="filter-dropdown-trigger"
         onClick={() => setIsOpen(!isOpen)}
-        title="Filter logs by type"
+        title="按类型筛选日志"
       >
         <IconFilter size={16} strokeWidth={1.5} />
         <span className="filter-summary">
-          {activeFilters.length === Object.keys(filters).length ? 'All' : `${activeFilters.length}/${Object.keys(filters).length}`}
+          {activeFilters.length === Object.keys(filters).length ? '全部' : `${activeFilters.length}/${Object.keys(filters).length}`}
         </span>
         <IconChevronDown size={14} strokeWidth={1.5} />
       </button>
@@ -239,12 +239,12 @@ const FilterDropdown = ({ filters, logCounts, onFilterToggle, onToggleAll }) => 
       {isOpen && (
         <div className="filter-dropdown-menu right">
           <div className="filter-dropdown-header">
-            <span>Filter by Type</span>
+            <span>按类型筛选</span>
             <button
               className="filter-toggle-all"
               onClick={() => onToggleAll(!allFiltersEnabled)}
             >
-              {allFiltersEnabled ? 'Hide All' : 'Show All'}
+              {allFiltersEnabled ? '全部隐藏' : '全部显示'}
             </button>
           </div>
 
@@ -293,11 +293,11 @@ const NetworkFilterDropdown = ({ filters, requestCounts, onFilterToggle, onToggl
       <button
         className="filter-dropdown-trigger"
         onClick={() => setIsOpen(!isOpen)}
-        title="Filter requests by method"
+        title="按方法筛选请求"
       >
         <IconFilter size={16} strokeWidth={1.5} />
         <span className="filter-summary">
-          {activeFilters.length === Object.keys(filters).length ? 'All' : `${activeFilters.length}/${Object.keys(filters).length}`}
+          {activeFilters.length === Object.keys(filters).length ? '全部' : `${activeFilters.length}/${Object.keys(filters).length}`}
         </span>
         <IconChevronDown size={14} strokeWidth={1.5} />
       </button>
@@ -305,12 +305,12 @@ const NetworkFilterDropdown = ({ filters, requestCounts, onFilterToggle, onToggl
       {isOpen && (
         <div className="filter-dropdown-menu right">
           <div className="filter-dropdown-header">
-            <span>Filter by Method</span>
+            <span>按方法筛选</span>
             <button
               className="filter-toggle-all"
               onClick={() => onToggleAll(!allFiltersEnabled)}
             >
-              {allFiltersEnabled ? 'Hide All' : 'Show All'}
+              {allFiltersEnabled ? '全部隐藏' : '全部显示'}
             </button>
           </div>
 
@@ -355,8 +355,8 @@ const ConsoleTab = ({ logs, filters, logCounts, onFilterToggle, onToggleAll, onC
         {filteredLogs.length === 0 ? (
           <div className="console-empty">
             <IconTerminal2 size={48} strokeWidth={1} />
-            <p>No logs to display</p>
-            <span>Logs will appear here as your application runs</span>
+            <p>暂无日志</p>
+            <span>应用运行后，日志会显示在这里</span>
           </div>
         ) : (
           <div className="logs-container">
@@ -504,7 +504,7 @@ const Console = () => {
               <button
                 className="control-button"
                 onClick={handleClearLogs}
-                title="Clear all logs"
+                title="清空所有日志"
               >
                 <IconTrash size={16} strokeWidth={1.5} />
               </button>
@@ -560,7 +560,7 @@ const Console = () => {
             onClick={() => handleTabChange('console')}
           >
             <IconTerminal2 size={16} strokeWidth={1.5} />
-            <span>Console</span>
+            <span>控制台</span>
           </button>
 
           <button
@@ -568,7 +568,7 @@ const Console = () => {
             onClick={() => handleTabChange('network')}
           >
             <IconNetwork size={16} strokeWidth={1.5} />
-            <span>Network</span>
+            <span>网络</span>
           </button>
 
           <button
@@ -576,7 +576,7 @@ const Console = () => {
             onClick={() => handleTabChange('performance')}
           >
             <IconDashboard size={16} strokeWidth={1.5} />
-            <span>Performance</span>
+            <span>性能</span>
           </button>
 
           <button
@@ -584,7 +584,7 @@ const Console = () => {
             onClick={() => handleTabChange('terminal')}
           >
             <IconTerminal2 size={16} strokeWidth={1.5} />
-            <span>Terminal</span>
+            <span>终端</span>
           </button>
 
           {/* <button
@@ -592,7 +592,7 @@ const Console = () => {
             onClick={() => handleTabChange('debug')}
           >
             <IconBug size={16} strokeWidth={1.5} />
-            <span>Debug</span>
+                    <span>调试</span>
           </button> */}
         </div>
 
@@ -601,7 +601,7 @@ const Console = () => {
           <button
             className="control-button close-button"
             onClick={handlecloseConsole}
-            title="Close console"
+            title="关闭控制台"
           >
             <IconX size={16} strokeWidth={1.5} />
           </button>

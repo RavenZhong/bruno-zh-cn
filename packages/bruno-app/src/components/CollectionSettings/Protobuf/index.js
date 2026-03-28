@@ -123,7 +123,7 @@ const ProtobufSettings = ({ collection }) => {
               <Tooltip
                 anchorId="proto-files-tooltip"
                 className="tooltip-mod font-normal"
-                html="Keep your proto files within the collection folder or the corresponding git repository to ensure paths remain valid when sharing the collection."
+                html="请将 proto 文件保存在集合文件夹或对应的 Git 仓库中，以确保分享集合时路径仍然有效。"
               />
             </label>
           </div>
@@ -133,7 +133,7 @@ const ProtobufSettings = ({ collection }) => {
           {protoFiles.some((file) => !file.exists) && (
             <div className="error-message text-xs mb-2 flex items-center p-2" data-testid="protobuf-invalid-files-message">
               <IconAlertCircle size={14} className="mr-1" />
-              Some proto files cannot be found. Use the replace option to update their locations.
+              部分 proto 文件未找到。请使用替换功能更新它们的位置。
             </div>
           )}
 
@@ -141,13 +141,13 @@ const ProtobufSettings = ({ collection }) => {
             <thead>
               <tr>
                 <th>
-                  File
+                  文件
                 </th>
                 <th>
-                  Path
+                  路径
                 </th>
                 <th className="text-right">
-                  Actions
+                  操作
                 </th>
               </tr>
             </thead>
@@ -157,7 +157,7 @@ const ProtobufSettings = ({ collection }) => {
                   <td colSpan="3" className="text-center">
                     <div className="empty-state flex flex-col items-center">
                       <IconFile size={24} className="empty-icon mb-2" />
-                      <span className="empty-text">No proto files added</span>
+                      <span className="empty-text">尚未添加 proto 文件</span>
                     </div>
                   </td>
                 </tr>
@@ -188,7 +188,7 @@ const ProtobufSettings = ({ collection }) => {
                               type="button"
                               onClick={() => handleReplaceProtoFile(index)}
                               className="action-button replace-button"
-                              title="Replace file"
+                              title="替换文件"
                             >
                               <IconFileImport size={14} />
                             </button>
@@ -197,7 +197,7 @@ const ProtobufSettings = ({ collection }) => {
                             type="button"
                             onClick={() => handleRemoveProtoFile(index)}
                             className="action-button remove-button"
-                            title="Remove file"
+                            title="移除文件"
                             data-testid="protobuf-remove-file-button"
                           >
                             <IconTrash size={14} />
@@ -211,7 +211,7 @@ const ProtobufSettings = ({ collection }) => {
             </tbody>
           </table>
           <button type="button" className="btn-add-param text-link pr-2 py-3 mt-2 select-none" onClick={handleBrowseClick} data-testid="protobuf-add-file-button">
-            + Add Proto File
+            + 添加 Proto 文件
           </button>
         </div>
       </div>
@@ -230,7 +230,7 @@ const ProtobufSettings = ({ collection }) => {
               <Tooltip
                 anchorId="import-paths-tooltip"
                 className="tooltip-mod font-normal"
-                html="Add directories that contain proto files to be imported. These paths help resolve import statements in your proto files."
+                html="添加包含待导入 proto 文件的目录。这些路径可帮助解析 proto 文件中的 import 语句。"
               />
             </label>
           </div>
@@ -240,7 +240,7 @@ const ProtobufSettings = ({ collection }) => {
           {importPaths.some((path) => !path.exists) && (
             <div className="error-message text-xs mb-2 flex items-center p-2" data-testid="protobuf-invalid-import-paths-message">
               <IconAlertCircle size={14} className="mr-1" />
-              Some import paths cannot be found at their specified locations.
+              部分导入路径在指定位置未找到。
             </div>
           )}
 
@@ -250,13 +250,13 @@ const ProtobufSettings = ({ collection }) => {
                 <th>
                 </th>
                 <th>
-                  Directory
+                  目录
                 </th>
                 <th>
-                  Path
+                  路径
                 </th>
                 <th className="text-right">
-                  Actions
+                  操作
                 </th>
               </tr>
             </thead>
@@ -266,7 +266,7 @@ const ProtobufSettings = ({ collection }) => {
                   <td colSpan="4" className="text-center">
                     <div className="empty-state flex flex-col items-center">
                       <IconFolder size={24} className="empty-icon mb-2" />
-                      <span className="empty-text">No import paths added</span>
+                      <span className="empty-text">尚未添加导入路径</span>
                     </div>
                   </td>
                 </tr>
@@ -282,7 +282,7 @@ const ProtobufSettings = ({ collection }) => {
                           checked={importPath.enabled}
                           onChange={() => handleToggleImportPath(index)}
                           className="h-4 w-4"
-                          title={importPath.enabled ? 'Disable this import path' : 'Enable this import path'}
+                          title={importPath.enabled ? '禁用此导入路径' : '启用此导入路径'}
                           data-testid="protobuf-import-path-checkbox"
                         />
                       </td>
@@ -307,7 +307,7 @@ const ProtobufSettings = ({ collection }) => {
                               type="button"
                               onClick={() => handleReplaceImportPath(index)}
                               className="action-button replace-button"
-                              title="Replace directory"
+                              title="替换目录"
                             >
                               <IconFileImport size={14} />
                             </button>
@@ -316,7 +316,7 @@ const ProtobufSettings = ({ collection }) => {
                             type="button"
                             onClick={() => handleRemoveImportPath(index)}
                             className="action-button remove-button"
-                            title="Remove import path"
+                            title="移除导入路径"
                             data-testid="protobuf-remove-import-path-button"
                           >
                             <IconTrash size={14} />
@@ -330,14 +330,14 @@ const ProtobufSettings = ({ collection }) => {
             </tbody>
           </table>
           <button type="button" className="btn-add-param text-link pr-2 py-3 mt-2 select-none" onClick={handleBrowseImportPathClick} data-testid="protobuf-add-import-path-button">
-            + Add Import Path
+            + 添加导入路径
           </button>
         </div>
       </div>
 
       <div className="mt-6">
         <Button type="button" size="sm" onClick={handleSave}>
-          Save
+          保存
         </Button>
       </div>
 

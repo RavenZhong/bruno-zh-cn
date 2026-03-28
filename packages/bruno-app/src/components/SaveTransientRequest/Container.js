@@ -30,7 +30,7 @@ const SaveTransientRequestContainer = () => {
     dispatch(clearAllSaveTransientRequestModals());
 
     // Show success message
-    toast.success(`Discarded ${modals.length} ${pluralizeWord('request', modals.length)}`);
+    toast.success(`已丢弃 ${modals.length} 个${pluralizeWord('请求', modals.length)}`);
   };
 
   const handleCancel = () => {
@@ -60,27 +60,27 @@ const SaveTransientRequestContainer = () => {
   return (
     <Modal
       size="md"
-      title="Unsaved Transient Requests"
+      title="未保存的临时请求"
       hideFooter={true}
       disableEscapeKey={true}
       disableCloseOnOutsideClick={true}
       handleCancel={handleCancel}
     >
-      <div className="flex items-center">
-        <IconAlertTriangle size={32} strokeWidth={1.5} className="text-yellow-600" />
-        <h1 className="ml-2 text-lg font-medium">You have unsaved transient requests</h1>
+        <div className="flex items-center">
+          <IconAlertTriangle size={32} strokeWidth={1.5} className="text-yellow-600" />
+        <h1 className="ml-2 text-lg font-medium">你有未保存的临时请求</h1>
       </div>
       <p className="mt-4">
-        You have <span className="font-medium">{modals.length}</span>{' '}
-        {pluralizeWord('request', modals.length)} that need to be saved.
+        你有 <span className="font-medium">{modals.length}</span>{' '}
+        个{pluralizeWord('请求', modals.length)}需要保存。
       </p>
 
       <div className="mt-4">
         <p className="text-sm font-medium mb-2">
-          Transient {pluralizeWord('Request', modals.length)} ({modals.length})
+          临时{pluralizeWord('请求', modals.length)}（{modals.length}）
         </p>
         <p className="text-xs text-orange-600 mb-3">
-          These requests need to be saved before you can proceed.
+          这些请求需要先保存，你才能继续操作。
         </p>
         <div className="space-y-2 max-h-96 overflow-y-auto pr-1">
           {modals.map((modal) => {
@@ -103,7 +103,7 @@ const SaveTransientRequestContainer = () => {
                   onClick={() => handleOpenSpecificModal(item.uid)}
                   icon={<IconDeviceFloppy size={14} strokeWidth={1.5} />}
                 >
-                  Save
+                  保存
                 </Button>
               </div>
             );
@@ -113,7 +113,7 @@ const SaveTransientRequestContainer = () => {
 
       <div className="flex justify-end mt-6 pt-4 border-t">
         <Button color="danger" onClick={handleDiscardAll}>
-          Discard All
+          全部丢弃
         </Button>
       </div>
     </Modal>

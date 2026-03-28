@@ -29,7 +29,7 @@ const Tests = ({ collection, folder }) => {
 
   return (
     <StyledWrapper className="w-full flex flex-col h-full">
-      <div className="text-xs mb-4 text-muted">These tests will run any time a request in this collection is sent.</div>
+      <div className="text-xs mb-4 text-muted">此处测试会在发送该集合中的任意请求时执行。</div>
       <CodeEditor
         collection={collection}
         value={tests || ''}
@@ -44,7 +44,7 @@ const Tests = ({ collection, folder }) => {
 
       <div className="mt-6">
         <Button type="submit" size="sm" onClick={handleSave}>
-          Save
+          保存
         </Button>
       </div>
     </StyledWrapper>

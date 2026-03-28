@@ -14,7 +14,7 @@ const VideoPreview = React.memo(({ contentType, dataBuffer }) => {
     return () => URL.revokeObjectURL(url);
   }, [contentType, dataBuffer]);
 
-  if (!videoUrl) return <div>Loading video...</div>;
+  if (!videoUrl) return <div>正在加载视频...</div>;
 
   return (
     <ReactPlayer

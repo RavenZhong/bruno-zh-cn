@@ -220,7 +220,7 @@ const CloneGitRepository = ({ onClose, onFinish, collectionRepositoryUrl = null 
     <Portal id="clone-repository-portal">
       <Modal
         size="md"
-        title="Clone Git Repository"
+      title="克隆 Git 仓库"
         confirmText={getConfirmText()}
         handleConfirm={handleConfirm}
         handleCancel={onClose}

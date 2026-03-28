@@ -230,7 +230,7 @@ const CodeMirrorSearch = forwardRef(({ visible, editor, onClose }, ref) => {
           type="text"
           value={searchText}
           onChange={(e) => handleSearchTextChange(e.target.value)}
-          placeholder="Search..."
+          placeholder="搜索..."
           spellCheck={false}
           onKeyDown={(e) => {
             if (e.key === 'Enter' && !e.shiftKey) handleNext();
@@ -238,19 +238,19 @@ const CodeMirrorSearch = forwardRef(({ visible, editor, onClose }, ref) => {
             if (e.key === 'Escape') handleSearchBarClose();
           }}
         />
-        <span className="searchbar-result-count">{matchCount > 0 ? `${matchIndex + 1} / ${matchCount}` : '0 results'}</span>
-        <ToolHint text="Regex search" toolhintId="searchbar-regex-toolhint" place="top">
+        <span className="searchbar-result-count">{matchCount > 0 ? `${matchIndex + 1} / ${matchCount}` : '0 个结果'}</span>
+        <ToolHint text="正则搜索" toolhintId="searchbar-regex-toolhint" place="top">
           <button className={`searchbar-icon-btn ${regex ? 'active' : ''}`} onClick={handleToggleRegex}><IconRegex size={16} /></button>
         </ToolHint>
-        <ToolHint text="Case sensitive" toolhintId="searchbar-case-toolhint" place="top">
+        <ToolHint text="区分大小写" toolhintId="searchbar-case-toolhint" place="top">
           <button className={`searchbar-icon-btn ${caseSensitive ? 'active' : ''}`} onClick={handleToggleCase}><IconLetterCase size={14} /></button>
         </ToolHint>
-        <ToolHint text="Whole word" toolhintId="searchbar-wholeword-toolhint" place="top">
+        <ToolHint text="全词匹配" toolhintId="searchbar-wholeword-toolhint" place="top">
           <button className={`searchbar-icon-btn ${wholeWord ? 'active' : ''}`} onClick={handleToggleWholeWord}><IconLetterW size={14} /></button>
         </ToolHint>
-        <button className="searchbar-icon-btn" title="Previous" onClick={handlePrev}><IconArrowUp size={14} /></button>
-        <button className="searchbar-icon-btn" title="Next" onClick={handleNext}><IconArrowDown size={14} /></button>
-        <button className="searchbar-icon-btn" title="Close" onClick={handleSearchBarClose}><IconX size={14} /></button>
+        <button className="searchbar-icon-btn" title="上一个" onClick={handlePrev}><IconArrowUp size={14} /></button>
+        <button className="searchbar-icon-btn" title="下一个" onClick={handleNext}><IconArrowDown size={14} /></button>
+        <button className="searchbar-icon-btn" title="关闭" onClick={handleSearchBarClose}><IconX size={14} /></button>
       </div>
     </StyledWrapper>
   );

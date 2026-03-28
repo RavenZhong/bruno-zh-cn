@@ -131,7 +131,7 @@ const ImportCollectionLocation = ({ onClose, handleSubmit, rawData, format, sour
       collectionLocation: Yup.string()
         .min(1, 'must be at least 1 character')
         .max(500, 'must be 500 characters or less')
-        .required('Location is required')
+        .required('位置不能为空')
     }),
     onSubmit: async (values) => {
       const convertedCollection = await convertCollection(format, rawData, groupingType, collectionFormat);
@@ -218,7 +218,7 @@ const ImportCollectionLocation = ({ onClose, handleSubmit, rawData, format, sour
     <StyledWrapper>
       <Modal
         size="md"
-        title="Import Collection"
+      title="导入集合"
         confirmText="Import"
         handleConfirm={onSubmit}
         handleCancel={onClose}
@@ -233,10 +233,10 @@ const ImportCollectionLocation = ({ onClose, handleSubmit, rawData, format, sour
 
             <>
               <label htmlFor="collectionLocation" className="font-medium mt-4 flex items-center">
-                Location
+                位置
                 <Help>
-                  <p>Bruno stores your collections on your computer's filesystem.</p>
-                  <p className="mt-2">Choose the location where you want to store this collection.</p>
+                  <p>Bruno 会将你的集合存储在电脑的文件系统中。</p>
+                  <p className="mt-2">请选择要保存该集合的位置。</p>
                 </Help>
               </label>
               <input
@@ -261,21 +261,21 @@ const ImportCollectionLocation = ({ onClose, handleSubmit, rawData, format, sour
 
             <div className="mt-1">
               <span className="text-link cursor-pointer hover:underline" onClick={browse}>
-                Browse
+                浏览
               </span>
             </div>
 
             {!isZipImport && (
               <div className="mt-4">
                 <label htmlFor="format" className="flex items-center font-medium">
-                  File Format
+                  文件格式
                   <Help width="300">
-                    <p>Choose the file format for storing requests in this collection.</p>
+                    <p>选择在该集合中存储请求所使用的文件格式。</p>
                     <p className="mt-2">
-                      <strong>OpenCollection (YAML):</strong> Industry-standard YAML format (.yml files)
+                      <strong>OpenCollection (YAML)：</strong> 行业标准的 YAML 格式（`.yml` 文件）
                     </p>
                     <p className="mt-1">
-                      <strong>BRU:</strong> Bruno's native file format (.bru files)
+                      <strong>BRU：</strong> Bruno 原生文件格式（`.bru` 文件）
                     </p>
                   </Help>
                 </label>
@@ -287,7 +287,7 @@ const ImportCollectionLocation = ({ onClose, handleSubmit, rawData, format, sour
                   onChange={(e) => setCollectionFormat(e.target.value)}
                 >
                   <option value="yml">OpenCollection (YAML)</option>
-                  <option value="bru">BRU Format (.bru)</option>
+                  <option value="bru">BRU 格式（.bru）</option>
                 </select>
               </div>
             )}
@@ -297,10 +297,10 @@ const ImportCollectionLocation = ({ onClose, handleSubmit, rawData, format, sour
             <div className="mt-4 flex gap-4 items-center justify-between">
               <div>
                 <label htmlFor="groupingType" className="block font-medium">
-                  Folder arrangement
+                  文件夹排列方式
                 </label>
                 <p className="text-muted text-xs mt-1 mb-2">
-                  Select whether to create folders according to the spec's paths or tags.
+                  选择按规范中的路径还是标签来创建文件夹。
                 </p>
               </div>
               <div className="relative">
@@ -332,10 +332,10 @@ const ImportCollectionLocation = ({ onClose, handleSubmit, rawData, format, sour
                   onChange={(e) => setEnableCheckForSpecUpdates(e.target.checked)}
                   className="cursor-pointer checkbox"
                 />
-                <span className="font-medium">Check for Spec Updates</span>
+                <span className="font-medium">检查规范更新</span>
               </label>
               <p className="text-muted text-xs mt-1">
-                Stay notified of spec changes and sync your collection with the spec.
+                持续获知规范变化，并将你的集合与规范保持同步。
               </p>
             </div>
           )}

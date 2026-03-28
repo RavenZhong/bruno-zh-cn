@@ -246,21 +246,21 @@ const OAuth2AuthorizationCode = ({ save, item = {}, request, handleRun, updateAu
         <div className="inline-flex items-center cursor-pointer token-placement-selector">
           <MenuDropdown
             items={[
-              { id: 'access_token', label: 'Access Token', onClick: () => handleChange('tokenSource', 'access_token') },
-              { id: 'id_token', label: 'ID Token', onClick: () => handleChange('tokenSource', 'id_token') }
+              { id: 'access_token', label: '访问令牌', onClick: () => handleChange('tokenSource', 'access_token') },
+              { id: 'id_token', label: 'ID 令牌', onClick: () => handleChange('tokenSource', 'id_token') }
             ]}
             selectedItemId={tokenSource}
             placement="bottom-end"
           >
             <div className="flex items-center justify-end token-placement-label select-none">
-              {tokenSource === 'id_token' ? 'ID Token' : 'Access Token'}
+              {tokenSource === 'id_token' ? 'ID 令牌' : '访问令牌'}
               <IconCaretDown className="caret ml-1 mr-1" size={14} strokeWidth={2} />
             </div>
           </MenuDropdown>
         </div>
       </div>
       <div className="flex items-center gap-4 w-full" key="input-token-name">
-        <label className="block min-w-[140px]">Token ID</label>
+        <label className="block min-w-[140px]">令牌 ID</label>
         <div className="single-line-editor-wrapper flex-1">
           <SingleLineEditor
             value={oAuth['credentialsId'] || ''}
@@ -296,7 +296,7 @@ const OAuth2AuthorizationCode = ({ save, item = {}, request, handleRun, updateAu
         tokenPlacement === 'header'
           ? (
               <div className="flex items-center gap-4 w-full" key="input-token-prefix">
-                <label className="block min-w-[140px]">Header Prefix</label>
+                <label className="block min-w-[140px]">请求头前缀</label>
                 <div className="single-line-editor-wrapper flex-1">
                   <SingleLineEditor
                     value={oAuth['tokenHeaderPrefix'] || ''}
@@ -312,7 +312,7 @@ const OAuth2AuthorizationCode = ({ save, item = {}, request, handleRun, updateAu
             )
           : (
               <div className="flex items-center gap-4 w-full" key="input-token-query-param-key">
-                <label className="block min-w-[140px]">Query Param Key</label>
+                <label className="block min-w-[140px]">查询参数键</label>
                 <div className="single-line-editor-wrapper flex-1">
                   <SingleLineEditor
                     value={oAuth['tokenQueryKey'] || ''}
@@ -337,7 +337,7 @@ const OAuth2AuthorizationCode = ({ save, item = {}, request, handleRun, updateAu
       </div>
 
       <div className="flex items-center gap-4 w-full mb-4">
-        <label className="block min-w-[140px]">Refresh Token URL</label>
+        <label className="block min-w-[140px]">刷新令牌 URL</label>
         <div className="single-line-editor-wrapper flex-1">
           <SingleLineEditor
             value={get(request, 'auth.oauth2.refreshTokenUrl', '')}

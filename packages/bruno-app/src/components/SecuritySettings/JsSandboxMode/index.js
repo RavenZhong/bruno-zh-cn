@@ -10,17 +10,17 @@ import ToolHint from 'components/ToolHint';
 const SANDBOX_OPTIONS = [
   {
     key: 'safe',
-    label: 'Safe Mode',
-    description: 'JavaScript code is executed in a secure sandbox and cannot access your filesystem or execute system commands.',
+    label: '安全模式',
+    description: 'JavaScript 代码会在安全沙箱中执行，无法访问你的文件系统或执行系统命令。',
     icon: IconShieldCheck,
     recommended: true
   },
   {
     key: 'developer',
-    label: 'Developer Mode',
-    description: 'JavaScript code has access to the filesystem, can execute system commands and access sensitive information.',
+    label: '开发者模式',
+    description: 'JavaScript 代码可访问文件系统、执行系统命令并读取敏感信息。',
     icon: IconCode,
-    warning: 'Use only if you trust the authors of the collection',
+    warning: '仅在你信任该集合作者时使用',
     recommended: false
   }
 ];
@@ -63,7 +63,7 @@ const JsSandboxMode = ({ collection }) => {
       })
       .catch((err) => {
         console.error(err);
-        toast.error('Failed to update sandbox mode');
+        toast.error('更新沙箱模式失败');
       });
   };
 
@@ -94,7 +94,7 @@ const JsSandboxMode = ({ collection }) => {
             </div>
             <OptionIcon size={24} strokeWidth={1.5} />
             {option.label}
-            {option.recommended && <span className="recommended-badge">Recommended</span>}
+            {option.recommended && <span className="recommended-badge">推荐</span>}
           </div>
           {option.warning && (<div><span className="developer-mode-warning">{option.warning}</span></div>)}
           <div className="sandbox-option-description">{option.description}</div>
@@ -105,7 +105,7 @@ const JsSandboxMode = ({ collection }) => {
 
   const triggerIcon = (
     <div>
-      <ToolHint text={`${selectedMode === 'developer' ? 'Developer Mode' : 'Safe Mode'}`} toolhintId="JavascriptSandboxToolhintId" place="bottom">
+      <ToolHint text={`${selectedMode === 'developer' ? '开发者模式' : '安全模式'}`} toolhintId="JavascriptSandboxToolhintId" place="bottom">
         <div className={`sandbox-icon ${selectedMode === 'developer' ? 'developer-mode' : 'safe-mode'}`} data-testid="sandbox-mode-selector">
           {selectedMode === 'developer' ? <IconCode size={14} strokeWidth={2} /> : <IconShieldCheck size={14} strokeWidth={2} />}
         </div>
@@ -117,7 +117,7 @@ const JsSandboxMode = ({ collection }) => {
     <StyledWrapper className="flex" onKeyDown={handleKeyDown}>
       <Dropdown onCreate={onDropdownCreate} icon={triggerIcon} placement="bottom-start">
         <div className="sandbox-dropdown">
-          <div className="sandbox-header">JavaScript Sandbox</div>
+          <div className="sandbox-header">JavaScript 沙箱</div>
           {SANDBOX_OPTIONS.map(renderOption)}
         </div>
       </Dropdown>

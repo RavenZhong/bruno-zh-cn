@@ -269,7 +269,7 @@ export const BulkImportCollectionLocation = ({
       collectionLocation: Yup.string()
         .min(1, 'must be at least 1 character')
         .max(500, 'must be 500 characters or less')
-        .required('Location is required')
+        .required('位置不能为空')
     }),
     onSubmit: async (values) => {
       let filteredCollections = [];
@@ -523,7 +523,7 @@ export const BulkImportCollectionLocation = ({
     <StyledWrapper>
       <Modal
         size="md"
-        title="Bulk Import"
+      title="批量导入"
         confirmText={importStarted ? 'Close' : 'Import'}
         confirmDisabled={Boolean(!selectedCollections?.length)}
         handleConfirm={onSubmit}
@@ -539,10 +539,10 @@ export const BulkImportCollectionLocation = ({
               <>
                 <div className="mb-6">
                   <div className="flex items-center justify-between relative mb-5 w-full">
-                    <div className="font-semibold">Location</div>
+                    <div className="font-semibold">位置</div>
                     <div className="text-sm border border-slate-600 rounded px-3 py-1.5 ml-4 flex-1">
                       {formik.values.collectionLocation
-                        || 'No location selected'}
+                        || '未选择位置'}
                     </div>
                   </div>
 
@@ -676,7 +676,7 @@ export const BulkImportCollectionLocation = ({
                         onChange={handleSelectAllCollections}
                         className="mr-2"
                       />
-                      Select All
+                      全选
                     </label>
                   </div>
                   <div className="max-h-[180px] overflow-y-scroll border border-slate-600 rounded-md py-2">
@@ -716,7 +716,7 @@ export const BulkImportCollectionLocation = ({
                             onChange={handleSelectAllEnvironments}
                             className="mr-2"
                           />
-                          Select All
+                          全选
                         </label>
                       </div>
                       <div className="max-h-[180px] overflow-y-scroll border border-slate-600 rounded-md py-2 scrollbar-visible">
@@ -784,11 +784,11 @@ export const BulkImportCollectionLocation = ({
                 )}
 
                 <div className="flex items-start flex-col relative">
-                  <div className="font-semibold mb-2">Location</div>
+                  <div className="font-semibold mb-2">位置</div>
                   <input
                     id="collection-location"
                     type="text"
-                    placeholder="Select a location to save the collection"
+                    placeholder="选择保存集合的位置"
                     name="collectionLocation"
                     className="block textbox w-full cursor-pointer"
                     autoComplete="off"
@@ -808,21 +808,21 @@ export const BulkImportCollectionLocation = ({
                   ) : null}
                   <div className="mt-1">
                     <span className="text-link cursor-pointer hover:underline" onClick={browse}>
-                      Browse
+                      浏览
                     </span>
                   </div>
                 </div>
 
                 <div className="mt-4">
                   <label htmlFor="format" className="flex items-center font-semibold">
-                    File Format
+                    文件格式
                     <Help width="300">
-                      <p>Choose the file format for storing requests in this collection.</p>
+                      <p>选择在该集合中存储请求所使用的文件格式。</p>
                       <p className="mt-2">
-                        <strong>OpenCollection (YAML):</strong> Industry-standard YAML format (.yml files)
+                        <strong>OpenCollection (YAML)：</strong> 行业标准的 YAML 格式（`.yml` 文件）
                       </p>
                       <p className="mt-1">
-                        <strong>BRU:</strong> Bruno's native file format (.bru files)
+                        <strong>BRU：</strong> Bruno 原生文件格式（`.bru` 文件）
                       </p>
                     </Help>
                   </label>
@@ -834,7 +834,7 @@ export const BulkImportCollectionLocation = ({
                     onChange={(e) => setCollectionFormat(e.target.value)}
                   >
                     <option value="yml">OpenCollection (YAML)</option>
-                    <option value="bru">BRU Format (.bru)</option>
+                    <option value="bru">BRU 格式（.bru）</option>
                   </select>
                 </div>
 
@@ -843,10 +843,10 @@ export const BulkImportCollectionLocation = ({
                     <div className="flex gap-4 items-center mt-4">
                       <div>
                         <label htmlFor="groupingType" className="block font-semibold">
-                          Folder arrangement
+                          文件夹排列方式
                         </label>
                         <p className="text-sm text-gray-600 dark:text-gray-400 mt-1 mb-2">
-                          Select whether to create folders according to the spec's paths or tags.
+                          选择按规范中的路径还是标签来创建文件夹。
                         </p>
                       </div>
                       <div className="relative">

@@ -66,11 +66,11 @@ const DotEnvFileEditor = ({
 
         if (!variable.name || variable.name.trim() === '') {
           if (!errors[index]) errors[index] = {};
-          errors[index].name = 'Name cannot be empty';
+          errors[index].name = '名称不能为空';
         } else if (!variableNameRegex.test(variable.name)) {
           if (!errors[index]) errors[index] = {};
           errors[index].name
-            = 'Name contains invalid characters. Must only contain alphanumeric characters, "-", "_", "." and cannot start with a digit.';
+            = '名称包含无效字符。只能包含字母数字、"-"、"_"、"."，且不能以数字开头。';
         }
       });
       return Object.keys(errors).length > 0 ? errors : {};
@@ -205,14 +205,14 @@ const DotEnvFileEditor = ({
     });
 
     if (hasValidationErrors) {
-      toast.error('Please fix validation errors before saving');
+      toast.error('请先修复校验错误后再保存');
       return;
     }
 
     setIsSaving(true);
     onSave(variablesToSave)
       .then(() => {
-        toast.success('Changes saved successfully');
+        toast.success('更改已成功保存');
         const newValues = [
           ...variablesToSave,
           { uid: uuid(), name: '', value: '' }
@@ -223,7 +223,7 @@ const DotEnvFileEditor = ({
       })
       .catch((error) => {
         console.error(error);
-        toast.error('An error occurred while saving the changes');
+        toast.error('保存更改时发生错误');
         window.dispatchEvent(new Event('dotenv-save-failed'));
       })
       .finally(() => {
@@ -235,20 +235,20 @@ const DotEnvFileEditor = ({
     if (isSaving) return;
 
     if (!onSaveRaw) {
-      toast.error('Raw save is not supported');
+      toast.error('不支持原始模式保存');
       return;
     }
 
     setIsSaving(true);
     onSaveRaw(rawValue)
       .then(() => {
-        toast.success('Changes saved successfully');
+        toast.success('更改已成功保存');
         setIsModified(false);
         window.dispatchEvent(new Event('dotenv-save-complete'));
       })
       .catch((error) => {
         console.error(error);
-        toast.error('An error occurred while saving the changes');
+        toast.error('保存更改时发生错误');
         window.dispatchEvent(new Event('dotenv-save-failed'));
       })
       .finally(() => {

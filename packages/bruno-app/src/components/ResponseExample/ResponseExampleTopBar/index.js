@@ -112,7 +112,7 @@ const ResponseExampleTopBar = ({
                     value={example?.name || ''}
                     onChange={handleNameChange}
                     className="example-input example-input-name"
-                    placeholder="Enter example name"
+                    placeholder="输入示例名称"
                     autoFocus
                     data-testid="response-example-name-input"
                   />
@@ -122,7 +122,7 @@ const ResponseExampleTopBar = ({
                     value={example?.description || ''}
                     onChange={handleDescriptionChange}
                     className="example-input example-input-description"
-                    placeholder="Enter example description"
+                    placeholder="输入示例说明"
                     rows={3}
                     data-testid="response-example-description-input"
                   />
@@ -136,7 +136,7 @@ const ResponseExampleTopBar = ({
                 onClick={handleCancel}
                 data-testid="response-example-cancel-btn"
               >
-                Cancel
+                取消
               </Button>
               <Button
                 color="primary"
@@ -145,7 +145,7 @@ const ResponseExampleTopBar = ({
                 onClick={handleSave}
                 data-testid="response-example-save-btn"
               >
-                Save
+                保存
               </Button>
             </div>
           </div>
@@ -172,8 +172,8 @@ const ResponseExampleTopBar = ({
                 className="response-example-description-container"
                 textClassName="response-example-description leading-relaxed max-w-fit"
                 buttonClassName="text-blue-600 hover:text-blue-800 font-medium"
-                viewMoreText="View More"
-                viewLessText="View Less"
+                viewMoreText="查看更多"
+                viewLessText="收起"
                 dataTestId="response-example-description"
               />
             )}
@@ -185,7 +185,7 @@ const ResponseExampleTopBar = ({
               size="sm"
               icon={<IconCode size={16} color={theme.examples.buttonIconColor} />}
               onClick={handleGenerateCode}
-              title="Generate Code"
+              title="生成代码"
               data-testid="response-example-generate-code-btn"
             />
             <Button
@@ -195,7 +195,7 @@ const ResponseExampleTopBar = ({
               onClick={onEditToggle}
               data-testid="response-example-edit-btn"
             >
-              Edit Example
+              编辑示例
             </Button>
           </div>
         </div>

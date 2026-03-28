@@ -309,30 +309,30 @@ const RunConfigurationPanel = ({ collection, selectedItems, setSelectedItems }) 
     <StyledWrapper>
       <div className="header">
         <div className="counter">
-          {selectedItems.length} of {flattenedRequests.length} selected
+          已选择 {selectedItems.length} / {flattenedRequests.length}
         </div>
         <div className="actions">
           <Button
             variant="ghost"
             onClick={handleSelectAll}
           >
-            {selectedItems.length === flattenedRequests.length ? 'Deselect All' : 'Select All'}
+            {selectedItems.length === flattenedRequests.length ? '取消全选' : '全选'}
           </Button>
           <Button
             variant="ghost"
             onClick={handleReset}
-            title="Reset selection and order"
+            title="重置选择和顺序"
           >
-            Reset
+            重置
           </Button>
         </div>
       </div>
 
       <div className="request-list">
         {isLoading ? (
-          <div className="loading-message">Loading requests...</div>
+          <div className="loading-message">正在加载请求...</div>
         ) : flattenedRequests.length === 0 ? (
-          <div className="empty-message">No requests found in this collection</div>
+          <div className="empty-message">此集合中未找到请求</div>
         ) : (
           <div className="requests-container">
             {flattenedRequests.map((item, idx) => {

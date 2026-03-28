@@ -961,13 +961,13 @@ export const humanizeGrantType = (mode) => {
 
   switch (mode) {
     case 'password':
-      return 'Password Credentials';
+      return '密码凭据';
     case 'authorization_code':
-      return 'Authorization Code';
+      return '授权码';
     case 'client_credentials':
-      return 'Client Credentials';
+      return '客户端凭据';
     case 'implicit':
-      return 'Implicit';
+      return '隐式';
     default:
       return mode;
   }

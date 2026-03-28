@@ -115,8 +115,8 @@ const openAPIDiffSections = [
 const EndpointVisualDiff = ({
   oldData,
   newData,
-  leftLabel = 'Current (in collection)',
-  rightLabel = 'Expected (from spec)',
+  leftLabel = '当前版本（集合中）',
+  rightLabel = '期望版本（来自规范）',
   swapSides = false
 }) => {
   const sections = openAPIDiffSections;

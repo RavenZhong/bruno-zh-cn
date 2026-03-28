@@ -42,7 +42,7 @@ const WSBody = ({ item, collection, handleRun }) => {
     return (
       <StyledWrapper>
         <div className="empty-state">
-          <p>No WebSocket messages available</p>
+          <p>没有可用的 WebSocket 消息</p>
           <Button
             onClick={addNewMessage}
             variant="filled"
@@ -50,7 +50,7 @@ const WSBody = ({ item, collection, handleRun }) => {
             size="sm"
             icon={<IconPlus size={14} strokeWidth={1.5} />}
           >
-            Add Message
+            添加消息
           </Button>
         </div>
       </StyledWrapper>
@@ -90,7 +90,7 @@ const WSBody = ({ item, collection, handleRun }) => {
             fullWidth
             icon={<IconPlus size={14} strokeWidth={1.5} />}
           >
-            Add Message
+            添加消息
           </Button>
         </div>
       )}

@@ -6,10 +6,10 @@ import { isOpenApiSpec } from 'utils/importers/openapi-collection';
 import { parseFileAsJsonOrYaml } from 'utils/importers/file-reader';
 
 const FEATURES = [
-  'Detect new, modified, and removed endpoints',
-  'Track local changes against the spec',
-  'Sync collection with a single click',
-  'Your tests, assertions, and scripts are preserved during sync'
+  '识别新增、修改和删除的端点',
+  '跟踪本地集合相对规范的变更',
+  '一键同步集合',
+  '同步过程中会保留你的测试、断言和脚本'
 ];
 
 const ConnectSpecForm = ({ sourceUrl, setSourceUrl, isLoading, error, setError, onConnect }) => {
@@ -19,9 +19,9 @@ const ConnectSpecForm = ({ sourceUrl, setSourceUrl, isLoading, error, setError, 
   return (
     <div className="setup-section">
       <div className="setup-header">
-        <h2 className="setup-title">Connect to OpenAPI Spec</h2>
+        <h2 className="setup-title">连接 OpenAPI 规范</h2>
         <p className="setup-description">
-          Keep your collection synchronized with an OpenAPI specification. Changes in the spec will be detected automatically.
+          让你的集合与 OpenAPI 规范保持同步。规范中的变更会被自动检测出来。
         </p>
       </div>
 
@@ -31,7 +31,7 @@ const ConnectSpecForm = ({ sourceUrl, setSourceUrl, isLoading, error, setError, 
           e.preventDefault(); onConnect();
         }}
       >
-        <label className="url-label">OpenAPI Specification</label>
+        <label className="url-label">OpenAPI 规范</label>
         <div className="url-row">
           <div className="setup-mode-toggle">
             <button
@@ -50,7 +50,7 @@ const ConnectSpecForm = ({ sourceUrl, setSourceUrl, isLoading, error, setError, 
                 setMode('file'); setSourceUrl('');
               }}
             >
-              File
+              文件
             </button>
           </div>
 
@@ -77,13 +77,13 @@ const ConnectSpecForm = ({ sourceUrl, setSourceUrl, isLoading, error, setError, 
                   try {
                     const data = await parseFileAsJsonOrYaml(file);
                     if (!isOpenApiSpec(data)) {
-                      setError('The selected file is not a valid OpenAPI 3.x specification');
+                      setError('所选文件不是有效的 OpenAPI 3.x 规范');
                       return;
                     }
                     const filePath = window.ipcRenderer.getFilePath(file);
                     if (filePath) setSourceUrl(filePath);
                   } catch (err) {
-                    setError(err.message || 'Failed to read the selected file');
+                    setError(err.message || '读取所选文件失败');
                   }
                 }}
               />
@@ -92,7 +92,7 @@ const ConnectSpecForm = ({ sourceUrl, setSourceUrl, isLoading, error, setError, 
                 className="url-input file-pick-btn"
                 onClick={() => fileInputRef.current?.click()}
               >
-                {sourceUrl ? sourceUrl.split(/[\\/]/).pop() : 'Choose file...'}
+                {sourceUrl ? sourceUrl.split(/[\\/]/).pop() : '选择文件...'}
               </button>
             </>
           )}
@@ -103,13 +103,13 @@ const ConnectSpecForm = ({ sourceUrl, setSourceUrl, isLoading, error, setError, 
             disabled={mode === 'url' ? !isHttpUrl(sourceUrl.trim()) : !sourceUrl.trim()}
             loading={isLoading}
           >
-            Connect
+            连接
           </Button>
         </div>
         <p className="setup-hint">
           {mode === 'url'
-            ? 'Supports OpenAPI 3.x specifications in JSON or YAML format'
-            : 'Select a local OpenAPI/Swagger JSON or YAML file'}
+            ? '支持 JSON 或 YAML 格式的 OpenAPI 3.x 规范'
+            : '选择本地的 OpenAPI/Swagger JSON 或 YAML 文件'}
         </p>
         {error && (
           <p className="setup-error">{error}</p>
@@ -126,13 +126,13 @@ const ConnectSpecForm = ({ sourceUrl, setSourceUrl, isLoading, error, setError, 
       </div>
 
       <p className="beta-feedback-inline">
-        OpenAPI Sync is in Beta — we'd love to hear your feedback and suggestions.{' '}
+        OpenAPI 同步功能目前为测试版，我们希望听到你的反馈与建议。{' '}
         <button
           type="button"
           className="beta-feedback-link"
           onClick={() => window?.ipcRenderer?.openExternal('https://github.com/usebruno/bruno/discussions/7401')}
         >
-          Share feedback
+          提交反馈
         </button>
       </p>
     </div>

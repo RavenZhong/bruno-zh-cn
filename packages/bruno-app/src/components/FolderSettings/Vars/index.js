@@ -15,16 +15,16 @@ const Vars = ({ collection, folder }) => {
   return (
     <StyledWrapper className="w-full flex flex-col">
       <div>
-        <div className="mb-3 title text-xs">Pre Request</div>
+        <div className="mb-3 title text-xs">请求前</div>
         <VarsTable folder={folder} collection={collection} vars={requestVars} varType="request" />
       </div>
       <div>
-        <div className="mt-3 mb-3 title text-xs">Post Response</div>
+        <div className="mt-3 mb-3 title text-xs">响应后</div>
         <VarsTable folder={folder} collection={collection} vars={responseVars} varType="response" />
       </div>
       <div className="mt-6">
         <Button type="submit" size="sm" onClick={handleSave}>
-          Save
+          保存
         </Button>
       </div>
     </StyledWrapper>

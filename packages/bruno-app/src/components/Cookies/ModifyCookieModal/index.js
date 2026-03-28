@@ -36,9 +36,9 @@ const ModifyCookieModal = ({ onClose, domain, cookie }) => {
       httpOnly: cookie?.httpOnly || false
     },
     validationSchema: Yup.object({
-      key: Yup.string().required('Key is required'),
-      value: Yup.string().required('Value is required'),
-      domain: Yup.string().required('Domain is required'),
+      key: Yup.string().required('键名不能为空'),
+      value: Yup.string().required('值不能为空'),
+      domain: Yup.string().required('域名不能为空'),
       secure: Yup.boolean(),
       httpOnly: Yup.boolean(),
       expires: Yup.mixed()
@@ -47,7 +47,7 @@ const ModifyCookieModal = ({ onClose, domain, cookie }) => {
           if (!value || value === '') return null;
           return moment(value).isValid() ? moment(value).toDate() : null;
         })
-        .test('future-date', 'Expiration date must be in the future', (value) => {
+        .test('future-date', '过期时间必须晚于当前时间', (value) => {
           if (!value) return true;
           return moment(value).isAfter(moment());
         })
@@ -67,27 +67,27 @@ const ModifyCookieModal = ({ onClose, domain, cookie }) => {
     }
   });
 
-  const title = cookie ? 'Modify Cookie' : 'Add Cookie';
+  const title = cookie ? '编辑 Cookie' : '添加 Cookie';
 
   const handleCookieDispatch = (cookie, domain, modValues, onClose) => {
     if (cookie) {
       dispatch(modifyCookie(domain, cookie, modValues))
         .then(() => {
-          toast.success('Cookie modified successfully');
+          toast.success('Cookie 已更新');
           onClose();
         })
         .catch((err) => {
-          toast.error('An error occurred while modifying cookie');
+          toast.error('更新 Cookie 时发生错误');
           console.error(err);
         });
     } else {
       dispatch(addCookie(domain, modValues))
         .then(() => {
-          toast.success('Cookie added successfully');
+          toast.success('Cookie 已添加');
           onClose();
         })
         .catch((err) => {
-          toast.error('An error occurred while adding cookie');
+          toast.error('添加 Cookie 时发生错误');
           console.error(err);
         });
     }
@@ -109,7 +109,7 @@ const ModifyCookieModal = ({ onClose, domain, cookie }) => {
         });
 
         if (!cookieObj) {
-          toast.error('Please enter a valid cookie string');
+          toast.error('请输入有效的 Cookie 字符串');
           return;
         }
 
@@ -135,7 +135,7 @@ const ModifyCookieModal = ({ onClose, domain, cookie }) => {
         formik.handleSubmit();
       }
     } catch (error) {
-      const errMsg = error.message || 'An error occurred while parsing cookie string';
+      const errMsg = error.message || '解析 Cookie 字符串时发生错误';
       toast.error(errMsg);
     }
   };
@@ -193,7 +193,7 @@ const ModifyCookieModal = ({ onClose, domain, cookie }) => {
             true
           );
         } catch (error) {
-          const errMsg = error.message || 'An error occurred while parsing cookie string';
+          const errMsg = error.message || '解析 Cookie 字符串时发生错误';
           toast.error(errMsg);
         }
       }
@@ -221,7 +221,7 @@ const ModifyCookieModal = ({ onClose, domain, cookie }) => {
                 setIsRawMode(e.target.checked);
               }}
             />
-            <label className="font-normal mr-4 normal-case">Edit Raw</label>
+            <label className="font-normal mr-4 normal-case">编辑原始内容</label>
           </div>
         </div>
       )}
@@ -231,12 +231,12 @@ const ModifyCookieModal = ({ onClose, domain, cookie }) => {
           {isRawMode ? (
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <label className="block">Set-Cookie String</label>
+                <label className="block">Set-Cookie 字符串</label>
                 <IconInfoCircle id="cookie-raw-info" size={16} strokeWidth={1.5} className="info-icon" />
                 <Tooltip
                   anchorId="cookie-raw-info"
                   className="tooltip-mod"
-                  html="Key, Path, and Domain are immutable properties and cannot be modified for existing cookies"
+                  html="对于已有 Cookie，Key、Path 和 Domain 为不可变属性，不能修改"
                 />
               </div>
               <textarea
@@ -251,7 +251,7 @@ const ModifyCookieModal = ({ onClose, domain, cookie }) => {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block mb-1">
-                    Domain<span className="required-asterisk">*</span>{' '}
+                    域名<span className="required-asterisk">*</span>{' '}
                   </label>
                   <input
                     type="text"
@@ -268,7 +268,7 @@ const ModifyCookieModal = ({ onClose, domain, cookie }) => {
                   )}
                 </div>
                 <div>
-                  <label className="block mb-1">Path</label>
+                  <label className="block mb-1">路径</label>
                   <input
                     type="text"
                     name="path"
@@ -283,7 +283,7 @@ const ModifyCookieModal = ({ onClose, domain, cookie }) => {
                 </div>
                 <div>
                   <label className="block mb-1">
-                    Key<span className="required-asterisk">*</span>{' '}
+                    键名<span className="required-asterisk">*</span>{' '}
                   </label>
                   <input
                     type="text"
@@ -302,7 +302,7 @@ const ModifyCookieModal = ({ onClose, domain, cookie }) => {
 
                 <div>
                   <label className="block mb-1">
-                    Value<span className="required-asterisk">*</span>{' '}
+                    值<span className="required-asterisk">*</span>{' '}
                   </label>
                   <input
                     type="text"
@@ -322,7 +322,7 @@ const ModifyCookieModal = ({ onClose, domain, cookie }) => {
               {/* Date Picker */}
               <div className="w-full flex items-end">
                 <div>
-                  <label className="block mb-1">Expiration ({moment.tz.guess()})</label>
+                  <label className="block mb-1">过期时间 ({moment.tz.guess()})</label>
                   <input
                     type="datetime-local"
                     name="expires"
@@ -348,7 +348,7 @@ const ModifyCookieModal = ({ onClose, domain, cookie }) => {
                       onChange={formik.handleChange}
                       className="mr-2"
                     />
-                    <span>Secure</span>
+                    <span>安全</span>
                   </label>
 
                   <label className="flex items-center">
@@ -359,7 +359,7 @@ const ModifyCookieModal = ({ onClose, domain, cookie }) => {
                       onChange={formik.handleChange}
                       className="mr-2"
                     />
-                    <span>HTTP Only</span>
+                    <span>仅 HTTP</span>
                   </label>
                 </div>
               </div>

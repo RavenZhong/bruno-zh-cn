@@ -20,7 +20,7 @@ const RequestTab = ({ request, response }) => {
   };
 
   const formatBody = (body) => {
-    if (!body) return 'No body';
+    if (!body) return '无请求体';
     if (typeof body === 'string') return body;
     return JSON.stringify(body, null, 2);
   };
@@ -28,28 +28,28 @@ const RequestTab = ({ request, response }) => {
   return (
     <div className="tab-content">
       <div className="section">
-        <h4>General</h4>
+        <h4>常规</h4>
         <div className="info-grid">
           <div className="info-item">
-            <span className="label">Request URL:</span>
+            <span className="label">请求 URL：</span>
             <span className="value">{request?.url || 'N/A'}</span>
           </div>
           <div className="info-item">
-            <span className="label">Request Method:</span>
+            <span className="label">请求方法：</span>
             <span className="value">{request?.method || 'GET'}</span>
           </div>
         </div>
       </div>
 
       <div className="section">
-        <h4>Request Headers</h4>
+        <h4>请求头</h4>
         {formatHeaders(request?.headers).length > 0 ? (
           <div className="headers-table">
             <table>
               <thead>
                 <tr>
-                  <td>Name</td>
-                  <td>Value</td>
+                  <td>名称</td>
+                  <td>值</td>
                 </tr>
               </thead>
               <tbody>
@@ -63,13 +63,13 @@ const RequestTab = ({ request, response }) => {
             </table>
           </div>
         ) : (
-          <div className="empty-state">No headers</div>
+          <div className="empty-state">没有请求头</div>
         )}
       </div>
 
       {request?.data && (
         <div className="section">
-          <h4>Request Body</h4>
+          <h4>请求体</h4>
           <pre className="code-block">{formatBody(request.data)}</pre>
         </div>
       )}
@@ -87,14 +87,14 @@ const ResponseTab = ({ response, request, collection }) => {
   return (
     <div className="tab-content">
       <div className="section">
-        <h4>Response Headers</h4>
+        <h4>响应头</h4>
         {formatHeaders(response?.headers).length > 0 ? (
           <div className="headers-table">
             <table>
               <thead>
                 <tr>
-                  <td>Name</td>
-                  <td>Value</td>
+                  <td>名称</td>
+                  <td>值</td>
                 </tr>
               </thead>
               <tbody>
@@ -108,12 +108,12 @@ const ResponseTab = ({ response, request, collection }) => {
             </table>
           </div>
         ) : (
-          <div className="empty-state">No headers</div>
+          <div className="empty-state">没有响应头</div>
         )}
       </div>
 
       <div className="section">
-        <h4>Response Body</h4>
+        <h4>响应体</h4>
         <div className="response-body-container">
           {response?.data || response?.dataBuffer ? (
             <QueryResponse
@@ -126,7 +126,7 @@ const ResponseTab = ({ response, request, collection }) => {
               disableRunEventListener={true}
             />
           ) : (
-            <div className="empty-state">No response data</div>
+            <div className="empty-state">没有响应数据</div>
           )}
         </div>
       </div>
@@ -140,12 +140,12 @@ const NetworkTab = ({ response }) => {
   return (
     <div className="tab-content">
       <div className="section">
-        <h4>Network Logs</h4>
+        <h4>网络日志</h4>
         <div className="network-logs-wrapper">
           {timeline.length > 0 ? (
             <Network logs={timeline} />
           ) : (
-            <div className="empty-state">No network logs available</div>
+            <div className="empty-state">没有可用的网络日志</div>
           )}
         </div>
       </div>
@@ -193,14 +193,14 @@ const RequestDetailsPanel = () => {
       <div className="panel-header">
         <div className="panel-title">
           <IconFileText size={16} strokeWidth={1.5} />
-          <span>Request Details</span>
+          <span>请求详情</span>
           <span className="request-time">({formatTime(selectedRequest.timestamp)})</span>
         </div>
 
         <button
           className="close-button"
           onClick={handleClose}
-          title="Close details panel"
+          title="关闭详情面板"
         >
           <IconX size={16} strokeWidth={1.5} />
         </button>
@@ -212,7 +212,7 @@ const RequestDetailsPanel = () => {
           onClick={() => setActiveTab('request')}
         >
           <IconArrowRight size={14} strokeWidth={1.5} />
-          Request
+          请求
         </button>
 
         <button
@@ -220,7 +220,7 @@ const RequestDetailsPanel = () => {
           onClick={() => setActiveTab('response')}
         >
           <IconFileText size={14} strokeWidth={1.5} />
-          Response
+          响应
         </button>
 
         <button
@@ -228,7 +228,7 @@ const RequestDetailsPanel = () => {
           onClick={() => setActiveTab('network')}
         >
           <IconNetwork size={14} strokeWidth={1.5} />
-          Network
+          网络
         </button>
       </div>
 

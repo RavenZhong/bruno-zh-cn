@@ -23,7 +23,7 @@ const ApiSpecPanel = () => {
   let apiSpec = find(apiSpecs, (c) => c.uid === activeApiSpecUid);
   const { filename, pathname, raw, uid } = apiSpec || {};
   if (!uid) {
-    return <div className="p-4 opacity-50">API Spec not found!</div>;
+    return <div className="p-4 opacity-50">未找到 API 规范！</div>;
   }
 
   const MenuIcon = forwardRef((props, ref) => {
@@ -36,7 +36,7 @@ const ApiSpecPanel = () => {
 
   const handleOpenApiSpec = () => {
     dispatch(openApiSpec()).catch(
-      (err) => console.log(err) && toast.error('An error occurred while opening the API spec')
+      (err) => console.log(err) && toast.error('打开 API 规范时发生错误')
     );
   };
 
@@ -47,7 +47,7 @@ const ApiSpecPanel = () => {
         <div className="flex flex-row justify-start gap-x-4 col-span-1">
           <div className="flex w-fit items-center cursor-pointer">
             <IconFileCode size={18} strokeWidth={1.5} />
-            <span className="ml-2 mr-4 font-semibold">API Designer</span>
+            <span className="ml-2 mr-4 font-semibold">API 设计器</span>
           </div>
         </div>
         <div className="w-full col-span-1 flex justify-center" title={pathname}>
@@ -62,7 +62,7 @@ const ApiSpecPanel = () => {
                 setCreateApiSpecModalOpen(true);
               }}
             >
-              Create API Spec
+              新建 API 规范
             </div>
             <div
               className="dropdown-item"
@@ -71,7 +71,7 @@ const ApiSpecPanel = () => {
                 handleOpenApiSpec();
               }}
             >
-              Open API Spec
+              打开 API 规范
             </div>
           </Dropdown>
         </div>

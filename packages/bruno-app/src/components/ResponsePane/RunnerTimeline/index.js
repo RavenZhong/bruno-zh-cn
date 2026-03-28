@@ -39,7 +39,7 @@ const RunnerTimeline = ({ request = {}, response = {}, item, collection }) => {
           <div key={`oauth2-${index}`} className="timeline-event mt-4">
             <div className="timeline-event-header cursor-pointer flex items-center">
               <div className="flex items-center">
-                <span className="font-bold">OAuth2.0 Calls</span>
+                <span className="font-bold">OAuth2.0 调用</span>
               </div>
             </div>
             <div className="mt-2">
@@ -57,7 +57,7 @@ const RunnerTimeline = ({ request = {}, response = {}, item, collection }) => {
                   </div>
                 ))
               ) : (
-                <div>No debug information available.</div>
+                <div>没有可用的调试信息。</div>
               )}
             </div>
           </div>
