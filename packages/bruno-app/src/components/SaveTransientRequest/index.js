@@ -190,7 +190,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
 
       const trimmedName = requestName.trim();
       if (!trimmedName || trimmedName.length === 0) {
-        toast.error('Request name is required');
+        toast.error('请求名称不能为空');
         return;
       }
 
@@ -242,10 +242,10 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
         }
       });
 
-      toast.success('Request saved successfully');
+      toast.success('请求已保存');
       handleClose();
     } catch (err) {
-      toast.error(formatIpcError(err) || 'Failed to save request');
+      toast.error(formatIpcError(err) || '保存请求失败');
       console.error('Error saving request:', err);
     }
   };
@@ -277,7 +277,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
     const trimmedFolderName = newFolderName.trim();
 
     if (!trimmedFolderName) {
-      toast.error('Folder name is required');
+      toast.error('文件夹名称不能为空');
       return;
     }
 
@@ -292,12 +292,12 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
 
     try {
       await dispatch(newFolder(trimmedFolderName, directoryName, targetCollectionUid, parentFolder?.uid));
-      toast.success('New folder created!');
+      toast.success('新文件夹已创建');
 
       setPendingFolderNavigation(directoryName);
       handleCancelNewFolder();
     } catch (err) {
-      const errorMessage = err?.message || 'An error occurred while adding the folder';
+      const errorMessage = err?.message || '创建文件夹时发生错误';
       toast.error(errorMessage);
     }
   };
@@ -324,7 +324,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
   const handleCreateNewCollection = async () => {
     const trimmedName = newCollection.name.trim();
     if (!trimmedName) {
-      toast.error('Collection name is required');
+      toast.error('集合名称不能为空');
       return;
     }
     if (!validateName(trimmedName)) {
@@ -332,15 +332,15 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
       return;
     }
     if (!newCollection.location) {
-      toast.error('Location is required');
+      toast.error('必须选择位置');
       return;
     }
     try {
       await dispatch(createCollection(trimmedName, sanitizeName(trimmedName), newCollection.location, { format: newCollection.format }));
-      toast.success('Collection created!');
+      toast.success('集合已创建');
       handleCancelNewCollection();
     } catch (err) {
-      toast.error(err?.message || 'An error occurred while creating the collection');
+      toast.error(err?.message || '创建集合时发生错误');
     }
   };
 
@@ -362,17 +362,17 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
     <StyledWrapper>
       <Modal
         size="md"
-        title={isSelectingCollection ? 'Select Collection' : 'Save Request'}
+        title={isSelectingCollection ? '选择集合' : '保存请求'}
         handleCancel={handleCancel}
         handleConfirm={handleConfirm}
-        confirmText="Save"
-        cancelText="Cancel"
+        confirmText="保存"
+        cancelText="取消"
         hideFooter={true}
       >
         <div className="save-request-form">
           <div className="form-section">
             <label htmlFor="request-name" className="form-label">
-              Request name
+              请求名称
             </label>
             <input
               id="request-name"
@@ -391,7 +391,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
 
           <div className="collections-section">
             <div className="collections-label">
-              {isSelectingCollection ? 'Select a collection to save to' : 'Save to Collections'}
+              {isSelectingCollection ? '选择要保存到的集合' : '保存到集合'}
             </div>
 
             {isScratchCollection && (
@@ -404,7 +404,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                     reset();
                   } : undefined}
                 >
-                  Collections
+                  集合
                 </span>
                 {!isSelectingCollection && (
                   <>
@@ -442,13 +442,13 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                       <li className="new-collection-item">
                         <div className="new-collection-field">
                           <label className="new-collection-label">
-                            Collection name
+                            集合名称
                           </label>
                           <input
                             ref={(node) => node?.focus()}
                             type="text"
                             className="new-collection-input"
-                            placeholder="Enter collection name"
+                            placeholder="输入集合名称"
                             value={newCollection.name}
                             onChange={(e) => setNewCollection((prev) => ({ ...prev, name: e.target.value }))}
                             onKeyDown={(e) => {
@@ -466,13 +466,13 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
 
                         <div className="new-collection-field">
                           <label className="new-collection-label flex items-center">
-                            Location
+                            位置
                             <Help width={250} placement="top">
                               <p>
-                                Bruno stores your collections on your computer's filesystem.
+                                Bruno 会把集合保存在你电脑的文件系统中。
                               </p>
                               <p className="mt-2">
-                                Choose the location where you want to store this collection.
+                                选择你希望保存此集合的位置。
                               </p>
                             </Help>
                           </label>
@@ -480,7 +480,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                             <input
                               type="text"
                               className="new-collection-input cursor-pointer"
-                              placeholder="Select location"
+                              placeholder="选择位置"
                               value={newCollection.location}
                               readOnly
                               onClick={handleBrowseCollectionLocation}
@@ -493,23 +493,23 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                               rounded="sm"
                               onClick={handleBrowseCollectionLocation}
                             >
-                              Browse
+                              浏览
                             </Button>
                           </div>
                         </div>
 
                         <div className="new-collection-field">
                           <label className="new-collection-label flex items-center">
-                            File Format
+                            文件格式
                             <Help width={300} placement="top">
                               <p>
-                                Choose the file format for storing requests in this collection.
+                                选择此集合中请求的存储文件格式。
                               </p>
                               <p className="mt-2">
-                                <strong>OpenCollection (YAML):</strong> Industry-standard YAML format (.yml files)
+                                <strong>OpenCollection 格式（YAML）：</strong> 行业通用的 YAML 格式（.yml 文件）
                               </p>
                               <p className="mt-1">
-                                <strong>BRU:</strong> Bruno's native file format (.bru files)
+                                <strong>BRU:</strong> Bruno 原生文件格式（.bru 文件）
                               </p>
                             </Help>
                           </label>
@@ -518,8 +518,8 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                             value={newCollection.format}
                             onChange={(e) => setNewCollection((prev) => ({ ...prev, format: e.target.value }))}
                           >
-                            <option value="yml">OpenCollection (YAML)</option>
-                            <option value="bru">BRU Format (.bru)</option>
+                            <option value="yml">OpenCollection 格式（YAML）</option>
+                            <option value="bru">BRU 格式（.bru）</option>
                           </select>
                         </div>
 
@@ -531,7 +531,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                             size="sm"
                             onClick={handleCancelNewCollection}
                           >
-                            Cancel
+                            取消
                           </Button>
                           <Button
                             type="button"
@@ -539,7 +539,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                             size="sm"
                             onClick={handleCreateNewCollection}
                           >
-                            Save
+                            保存
                           </Button>
                         </div>
                       </li>
@@ -547,8 +547,8 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                   </ul>
                 ) : (
                   <div className="collection-empty-state">
-                    <p>No collections Yet</p>
-                    <p className="collection-empty-state-subtitle">Collections help you organize your requests. Create your first one to save this request.</p>
+                    <p>还没有集合</p>
+                    <p className="collection-empty-state-subtitle">集合可帮助你组织请求。先创建一个集合来保存此请求。</p>
                   </div>
                 )}
               </div>
@@ -570,7 +570,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                   <SearchInput
                     searchText={searchText}
                     setSearchText={setSearchText}
-                    placeholder="Search for folder"
+                    placeholder="搜索文件夹"
                     autoFocus={false}
                   />
                 </div>
@@ -596,7 +596,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                           <div className="new-folder-header">
                             <IconFolder size={16} strokeWidth={1.5} />
                             <label className="new-folder-header-label">
-                              {showFilesystemName ? 'New Folder name (in bruno)' : 'New Folder name'}
+                              {showFilesystemName ? '新文件夹名称（在 Bruno 中）' : '新文件夹名称'}
                             </label>
                           </div>
                           <div className="new-folder-input-row">
@@ -604,7 +604,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                               ref={(node) => node?.focus()}
                               type="text"
                               className="new-folder-input"
-                              placeholder="Untitled new folder"
+                              placeholder="未命名新文件夹"
                               value={newFolderName}
                               onChange={(e) => handleNewFolderNameChange(e.target.value)}
                               onKeyDown={(e) => {
@@ -623,7 +623,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                                 type="button"
                                 className="new-folder-action-btn"
                                 onClick={handleCancelNewFolder}
-                                title="Cancel"
+                                title="取消"
                               >
                                 <IconX size={16} strokeWidth={1.5} />
                               </button>
@@ -631,7 +631,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                                 type="button"
                                 className="new-folder-action-btn"
                                 onClick={handleCreateNewFolder}
-                                title="Create folder"
+                                title="创建文件夹"
                               >
                                 <IconCheck size={16} strokeWidth={1.5} />
                               </button>
@@ -642,10 +642,10 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                             <div className="new-folder-filesystem-wrapper">
                               <div className="flex items-center justify-between">
                                 <label className="new-folder-filesystem-label flex items-center font-medium">
-                                  Folder Name <small className="font-normal text-muted ml-1">(on filesystem)</small>
+                                  文件夹名称 <small className="font-normal text-muted ml-1">（文件系统中）</small>
                                   <Help width={300} placement="top">
                                     <p>
-                                      You can choose to save the folder as a different name on your file system versus what is displayed in the app.
+                                      你可以选择让文件夹在文件系统中的名称与应用中显示的名称不同。
                                     </p>
                                   </Help>
                                 </label>
@@ -670,7 +670,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                                   <input
                                     type="text"
                                     className="block textbox mt-2 w-full"
-                                    placeholder="Folder Name"
+                                    placeholder="文件夹名称"
                                     value={newFolderDirectoryName}
                                     autoComplete="off"
                                     autoCorrect="off"
@@ -712,12 +712,12 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                             {showFilesystemName ? (
                               <>
                                 <IconEyeOff size={16} strokeWidth={1.5} />
-                                <span>Hide filesystem name</span>
+                                <span>隐藏文件系统名称</span>
                               </>
                             ) : (
                               <>
                                 <IconEye size={16} strokeWidth={1.5} />
-                                <span>Show filesystem name</span>
+                                <span>显示文件系统名称</span>
                               </>
                             )}
                           </button>
@@ -726,7 +726,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                     </ul>
                   ) : (
                     <div className="folder-empty-state">
-                      {searchText.trim() ? 'No folders found' : 'No folders available'}
+                      {searchText.trim() ? '未找到文件夹' : '没有可用文件夹'}
                     </div>
                   )}
                 </div>
@@ -745,7 +745,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                 icon={<IconFolder size={16} strokeWidth={1.5} />}
                 onClick={handleShowNewFolder}
               >
-                New Folder
+                新建文件夹
               </Button>
             )}
             {isSelectingCollection && !newCollection.show && (
@@ -756,17 +756,17 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                 icon={<IconFolder size={16} strokeWidth={1.5} />}
                 onClick={handleShowNewCollection}
               >
-                New collection
+                新建集合
               </Button>
             )}
           </div>
           <div className="footer-right">
             <Button type="button" color="secondary" variant="ghost" onClick={handleCancel}>
-              Cancel
+              取消
             </Button>
             {!isSelectingCollection && (
               <Button type="button" color="primary" onClick={handleConfirm}>
-                Save
+                保存
               </Button>
             )}
           </div>

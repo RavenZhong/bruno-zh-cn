@@ -80,7 +80,7 @@ const ResponseLayoutToggle = forwardRef(({ children }, ref) => {
     isDisabled: false
   }), []);
 
-  const title = !children ? (orientation === 'horizontal' ? 'Switch to vertical layout' : 'Switch to horizontal layout') : null;
+  const title = !children ? (orientation === 'horizontal' ? '切换为垂直布局' : '切换为水平布局') : null;
 
   return (
     <div

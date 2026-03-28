@@ -35,7 +35,7 @@ const ProxySettings = ({ collection }) => {
 
   const validateHostnameOnChange = (hostname) => {
     if (hostname && hostname.length > 1024) {
-      toast.error('Hostname must be less than 1024 characters');
+      toast.error('主机名长度不能超过 1024 个字符');
       return false;
     }
     return true;
@@ -47,11 +47,11 @@ const ProxySettings = ({ collection }) => {
     }
     const portNum = Number(port);
     if (isNaN(portNum)) {
-      toast.error('Port must be a valid number');
+      toast.error('端口必须是有效数字');
       return false;
     }
     if (portNum < 1 || portNum > 65535) {
-      toast.error('Port must be between 1 and 65535');
+      toast.error('端口必须介于 1 到 65535 之间');
       return false;
     }
     return true;
@@ -59,7 +59,7 @@ const ProxySettings = ({ collection }) => {
 
   const validateAuthUsernameOnChange = (username) => {
     if (username && username.length > 1024) {
-      toast.error('Username must be less than 1024 characters');
+      toast.error('用户名长度不能超过 1024 个字符');
       return false;
     }
     return true;
@@ -67,7 +67,7 @@ const ProxySettings = ({ collection }) => {
 
   const validateAuthPasswordOnChange = (password) => {
     if (password && password.length > 1024) {
-      toast.error('Password must be less than 1024 characters');
+      toast.error('密码长度不能超过 1024 个字符');
       return false;
     }
     return true;
@@ -75,7 +75,7 @@ const ProxySettings = ({ collection }) => {
 
   const validateBypassProxyOnChange = (bypassProxy) => {
     if (bypassProxy && bypassProxy.length > 1024) {
-      toast.error('Bypass proxy must be less than 1024 characters');
+      toast.error('代理绕过列表长度不能超过 1024 个字符');
       return false;
     }
     return true;
@@ -198,17 +198,17 @@ const ProxySettings = ({ collection }) => {
 
   return (
     <StyledWrapper className="h-full w-full">
-      <div className="text-xs mb-4 text-muted">Configure proxy settings for this collection.</div>
+      <div className="text-xs mb-4 text-muted">为此集合配置代理设置。</div>
       <div className="bruno-form">
         <div className="mb-3 flex items-center">
           <label className="settings-label flex items-center" htmlFor="enabled">
-            Config
+            配置
             <InfoTip infotipId="request-var">
               <div>
                 <ul>
-                  <li><span style={{ width: '50px', display: 'inline-block' }}>inherit</span> - inherit from global preferences</li>
-                  <li><span style={{ width: '50px', display: 'inline-block' }}>enabled</span> - use collection-specific proxy config</li>
-                  <li><span style={{ width: '50px', display: 'inline-block' }}>disabled</span> - disable proxy for this collection</li>
+                  <li><span style={{ width: '50px', display: 'inline-block' }}>inherit</span> - 继承全局偏好设置</li>
+                  <li><span style={{ width: '50px', display: 'inline-block' }}>enabled</span> - 使用集合专属代理配置</li>
+                  <li><span style={{ width: '50px', display: 'inline-block' }}>disabled</span> - 禁用此集合的代理</li>
                 </ul>
               </div>
             </InfoTip>
@@ -253,7 +253,7 @@ const ProxySettings = ({ collection }) => {
           <>
             <div className="mb-3 flex items-center">
               <label className="settings-label" htmlFor="protocol">
-                Protocol
+                协议
               </label>
               <div className="flex items-center">
                 <label className="flex items-center">
@@ -304,7 +304,7 @@ const ProxySettings = ({ collection }) => {
             </div>
             <div className="mb-3 flex items-center">
               <label className="settings-label" htmlFor="hostname">
-                Hostname
+                主机名
               </label>
               <input
                 id="hostname"
@@ -321,7 +321,7 @@ const ProxySettings = ({ collection }) => {
             </div>
             <div className="mb-3 flex items-center">
               <label className="settings-label" htmlFor="port">
-                Port
+                端口
               </label>
               <input
                 id="port"
@@ -338,7 +338,7 @@ const ProxySettings = ({ collection }) => {
             </div>
             <div className="mb-3 flex items-center">
               <label className="settings-label" htmlFor="auth.disabled">
-                Auth
+                认证
               </label>
               <input
                 type="checkbox"
@@ -350,7 +350,7 @@ const ProxySettings = ({ collection }) => {
             <div>
               <div className="mb-3 flex items-center">
                 <label className="settings-label" htmlFor="auth.username">
-                  Username
+                  用户名
                 </label>
                 <input
                   id="auth.username"
@@ -367,7 +367,7 @@ const ProxySettings = ({ collection }) => {
               </div>
               <div className="mb-3 flex items-center">
                 <label className="settings-label" htmlFor="auth.password">
-                  Password
+                  密码
                 </label>
                 <div className="textbox flex flex-row items-center w-[13.2rem] h-[1.70rem] relative">
                   <input
@@ -394,7 +394,7 @@ const ProxySettings = ({ collection }) => {
             </div>
             <div className="mb-3 flex items-center">
               <label className="settings-label" htmlFor="bypassProxy">
-                Proxy Bypass
+                代理绕过
               </label>
               <input
                 id="bypassProxy"
@@ -413,7 +413,7 @@ const ProxySettings = ({ collection }) => {
         )}
         <div className="mt-6">
           <Button type="submit" size="sm" onClick={handleSave}>
-            Save
+            保存
           </Button>
         </div>
       </div>

@@ -40,10 +40,10 @@ const SpecStatusSection = ({
 
   const bannerState = useMemo(() => {
     if (fileNotFound) {
-      return { variant: 'danger', message: `Source file not found at ${sourceUrl}`, actions: ['open-settings'] };
+      return { variant: 'danger', message: `在 ${sourceUrl} 未找到源文件`, actions: ['open-settings'] };
     }
     if (error || specDrift?.isValid === false) {
-      return { variant: 'danger', message: error || specDrift?.error || 'Invalid OpenAPI specification', actions: ['open-settings'] };
+      return { variant: 'danger', message: error || specDrift?.error || '无效的 OpenAPI 规范', actions: ['open-settings'] };
     }
     if (!specDrift) {
       return null;
@@ -59,7 +59,7 @@ const SpecStatusSection = ({
         ? ` (v${specDrift.storedVersion} → v${specDrift.newVersion})`
         : '';
       return {
-        variant: 'warning', message: `OpenAPI spec has been updated${versionInfo}`, actions: [],
+        variant: 'warning', message: `OpenAPI 规范已更新${versionInfo}`, actions: [],
         changes: { added: specDrift.added?.length || 0, modified: specDrift.modified?.length || 0, removed: specDrift.removed?.length || 0 }
       };
     }
@@ -81,21 +81,21 @@ const SpecStatusSection = ({
                   <> &middot; <code style={{ fontStyle: 'normal' }} className="checked-text">v{bannerState.version}</code></>
                 )}
                 {bannerState.lastChecked && (
-                  <span className="checked-text"> &middot; Checked {bannerState.lastChecked}</span>
+                  <span className="checked-text"> &middot; 已检查 {bannerState.lastChecked}</span>
                 )}
               </span>
               {bannerState.changes && (
                 <span className="banner-details">
-                  {bannerState.changes.modified > 0 && <StatusBadge key="modified" status="warning" radius="full">{bannerState.changes.modified} {bannerState.changes.modified > 1 ? 'endpoints' : 'endpoint'} updated</StatusBadge>}
-                  {bannerState.changes.added > 0 && <StatusBadge key="added" status="success" radius="full">{bannerState.changes.added} {bannerState.changes.added > 1 ? 'endpoints' : 'endpoint'} added</StatusBadge>}
-                  {bannerState.changes.removed > 0 && <StatusBadge key="removed" status="danger" radius="full">{bannerState.changes.removed} {bannerState.changes.removed > 1 ? 'endpoints' : 'endpoint'} removed</StatusBadge>}
+                  {bannerState.changes.modified > 0 && <StatusBadge key="modified" status="warning" radius="full">{bannerState.changes.modified} 个端点已更新</StatusBadge>}
+                  {bannerState.changes.added > 0 && <StatusBadge key="added" status="success" radius="full">{bannerState.changes.added} 个端点已新增</StatusBadge>}
+                  {bannerState.changes.removed > 0 && <StatusBadge key="removed" status="danger" radius="full">{bannerState.changes.removed} 个端点已移除</StatusBadge>}
                 </span>
               )}
             </div>
             <div className="banner-actions">
               {bannerState.actions.includes('open-settings') && (
                 <Button variant="ghost" size="sm" onClick={onOpenSettings}>
-                  Update connection settings
+                  更新连接设置
                 </Button>
               )}
             </div>
@@ -106,16 +106,16 @@ const SpecStatusSection = ({
       {(error || fileNotFound || specDrift?.isValid === false) ? (
         <div className="sync-review-empty-state mt-5">
           <IconAlertTriangle size={40} className="empty-state-icon" />
-          <h4>Unable to check for updates</h4>
-          <p>Fix the connection issue above and check again.</p>
+          <h4>无法检查更新</h4>
+          <p>请先修复上方的连接问题，然后重试。</p>
         </div>
       ) : specDrift?.storedSpecMissing && openApiSyncConfig?.lastSyncDate && !hasRemoteUpdates ? (
         <div className="sync-review-empty-state mt-5">
           <IconCheck size={40} className="empty-state-icon" />
-          <h4>No updates from the spec</h4>
-          <p>The spec endpoints have not been updated since the last sync. You can restore the spec file to track local collection changes.</p>
+          <h4>规范暂无更新</h4>
+          <p>自上次同步以来，规范中的端点没有变化。你可以恢复规范文件，以便跟踪本地集合变更。</p>
           <Button className="mt-4" color="warning" onClick={handleRestoreSpec} loading={isSyncing}>
-            Restore Spec File
+            恢复规范文件
           </Button>
         </div>
       ) : (

@@ -26,13 +26,13 @@ const RunnerTags = ({ collectionUid, className = '' }) => {
   const handleValidation = (tag) => {
     const trimmedTag = tag.trim();
     if (!availableTags.includes(trimmedTag)) {
-      return 'tag does not exist!';
+      return '标签不存在！';
     }
     if (tags.include.includes(trimmedTag)) {
-      return 'tag already present in the include list!';
+      return '标签已存在于包含列表中！';
     }
     if (tags.exclude.includes(trimmedTag)) {
-      return 'tag is present in the exclude list!';
+      return '标签已存在于排除列表中！';
     }
   };
 
@@ -97,12 +97,12 @@ const RunnerTags = ({ collectionUid, className = '' }) => {
           checked={tagsEnabled}
           onChange={() => setTagsEnabled(!tagsEnabled)}
         />
-        <label htmlFor="filter-tags" className="block font-medium">Filter requests with tags</label>
+        <label htmlFor="filter-tags" className="block font-medium">使用标签筛选请求</label>
       </div>
       {tagsEnabled && (
         <div className="flex flex-row mt-4 gap-4 w-full">
           <div className="w-1/2 flex flex-col gap-2 max-w-[400px]">
-            <span>Included tags:</span>
+            <span>包含标签：</span>
             <TagList
               tags={tags.include}
               handleAddTag={(tag) => handleAddTag({ tag, to: 'include' })}
@@ -112,7 +112,7 @@ const RunnerTags = ({ collectionUid, className = '' }) => {
             />
           </div>
           <div className="w-1/2 flex flex-col gap-2 max-w-[400px]">
-            <span>Excluded tags:</span>
+            <span>排除标签：</span>
             <TagList
               tags={tags.exclude}
               handleAddTag={(tag) => handleAddTag({ tag, to: 'exclude' })}

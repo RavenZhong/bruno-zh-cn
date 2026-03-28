@@ -434,7 +434,7 @@ const TerminalTab = () => {
         {/* Left Sidebar */}
         <div className="terminal-sessions-sidebar">
           <div className="terminal-sessions-header">
-            <span>Sessions</span>
+            <span>会话</span>
             <IconPlus
               size={16}
               style={{ cursor: 'pointer', color: '#888' }}
@@ -442,14 +442,14 @@ const TerminalTab = () => {
                 e.stopPropagation();
                 createNewSession();
               }}
-              title="New Terminal Session"
+              title="新建终端会话"
             />
           </div>
           <div className="terminal-sessions-list">
             {isLoading ? (
-              <div style={{ padding: '12px', color: '#888', fontSize: '13px' }}>Loading sessions...</div>
+              <div style={{ padding: '12px', color: '#888', fontSize: '13px' }}>正在加载会话...</div>
             ) : sessions.length === 0 ? (
-              <div style={{ padding: '12px', color: '#888', fontSize: '13px' }}>No active sessions</div>
+              <div style={{ padding: '12px', color: '#888', fontSize: '13px' }}>没有活动会话</div>
             ) : (
               <SessionList
                 sessions={sessions}
@@ -466,7 +466,7 @@ const TerminalTab = () => {
           {!activeSessionId && window.ipcRenderer && (
             <div className="terminal-loading">
               <IconTerminal2 size={24} strokeWidth={1.5} />
-              <span>No terminal session selected</span>
+              <span>尚未选择终端会话</span>
             </div>
           )}
           <div

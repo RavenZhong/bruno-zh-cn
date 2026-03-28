@@ -13,7 +13,7 @@ const IpcErrorModal = ({ error }) => {
           <Portal>
             <Modal
               size="sm"
-              title="Error"
+              title="错误"
               hideFooter={true}
               hideCancel={true}
               handleCancel={() => {

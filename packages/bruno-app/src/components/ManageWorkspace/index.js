@@ -38,13 +38,13 @@ const ManageWorkspace = () => {
   const handleOpenWorkspace = (workspace) => {
     dispatch(switchWorkspace(workspace.uid));
     dispatch(showHomePage());
-    toast.success(`Switched to ${workspace.name}`);
+    toast.success(`已切换到 ${workspace.name}`);
   };
 
   const handleShowInFolder = (workspace) => {
     if (workspace.pathname) {
       dispatch(showInFolder(workspace.pathname)).catch(() => {
-        toast.error('Error opening the folder');
+        toast.error('打开文件夹时出错');
       });
     }
   };
@@ -55,7 +55,7 @@ const ManageWorkspace = () => {
 
   const handleCloseClick = (workspace) => {
     if (workspace.type === 'default') {
-      toast.error('Cannot remove the default workspace');
+      toast.error('无法移除默认工作区');
       return;
     }
     setDeleteWorkspaceModal({ open: true, workspace });
@@ -71,7 +71,7 @@ const ManageWorkspace = () => {
     try {
       await dispatch(createWorkspaceWithUniqueName(defaultLocation));
     } catch (error) {
-      toast.error(error?.message || 'Failed to create workspace');
+      toast.error(error?.message || '创建工作区失败');
     }
   };
 
@@ -100,17 +100,17 @@ const ManageWorkspace = () => {
           <div className="back-button" onClick={handleBack}>
             <IconArrowLeft size={18} strokeWidth={1.5} />
           </div>
-          <span className="header-title">Manage Workspace</span>
+          <span className="header-title">管理工作区</span>
         </div>
         <Button size="sm" onClick={handleCreateWorkspace} icon={<IconPlus size={14} strokeWidth={2} />}>
-          Create Workspace
+          创建工作区
         </Button>
       </div>
 
       <div className="workspace-list">
         {sortedWorkspaces.length === 0 ? (
           <div className="empty-state">
-            <span>No workspaces found</span>
+            <span>未找到工作区</span>
           </div>
         ) : (
           sortedWorkspaces.map((workspace) => {
@@ -129,7 +129,7 @@ const ManageWorkspace = () => {
                       )}
                     </span>
                     <span className="workspace-name">{workspace.name}</span>
-                    {isDefault && <span className="default-badge">Default</span>}
+                    {isDefault && <span className="default-badge">默认</span>}
                   </div>
                   {workspace.pathname && (
                     <div className="workspace-path">{workspace.pathname}</div>
@@ -142,7 +142,7 @@ const ManageWorkspace = () => {
                     onClick={() => handleOpenWorkspace(workspace)}
                   >
                     <IconLogin size={14} strokeWidth={1.5} />
-                    <span>Open</span>
+                    <span>打开</span>
                   </button>
                   {workspace.pathname && workspace.type !== 'default' && (
                     <button
@@ -157,8 +157,8 @@ const ManageWorkspace = () => {
                     <MenuDropdown
                       placement="bottom-end"
                       items={[
-                        { id: 'rename', label: 'Rename', onClick: () => handleRenameClick(workspace) },
-                        { id: 'remove', label: 'Remove', onClick: () => handleCloseClick(workspace) }
+                        { id: 'rename', label: '重命名', onClick: () => handleRenameClick(workspace) },
+                        { id: 'remove', label: '移除', onClick: () => handleCloseClick(workspace) }
                       ]}
                     >
                       <button className="more-actions-btn">

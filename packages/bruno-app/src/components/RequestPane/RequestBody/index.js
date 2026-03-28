@@ -77,6 +77,6 @@ const RequestBody = ({ item, collection }) => {
     return <MultipartFormParams item={item} collection={collection} />;
   }
 
-  return <StyledWrapper className="w-full">No Body</StyledWrapper>;
+  return <StyledWrapper className="w-full">无请求体</StyledWrapper>;
 };
 export default RequestBody;

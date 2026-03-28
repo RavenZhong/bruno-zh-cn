@@ -6,7 +6,7 @@ const NetworkError = ({ onClose }) => {
       <div className="flex-1 w-0 p-4">
         <div className="flex items-start">
           <div className="ml-3 flex-1">
-            <p className="font-medium text-red-800">Network Error</p>
+            <p className="font-medium text-red-800">网络错误</p>
           </div>
         </div>
       </div>
@@ -15,7 +15,7 @@ const NetworkError = ({ onClose }) => {
           onClick={onClose}
           className="w-full border border-transparent rounded-none rounded-r-lg p-4 flex items-center justify-center font-medium focus:outline-none"
         >
-          Close
+          关闭
         </button>
       </div>
     </div>

@@ -8,7 +8,7 @@ const TestResultsLabel = ({ results, assertionResults, preRequestTestResults, po
   postResponseTestResults = postResponseTestResults || [];
 
   if (!results.length && !assertionResults.length && !preRequestTestResults.length && !postResponseTestResults.length) {
-    return 'Tests';
+    return '测试';
   }
 
   const numberOfTests = results.length;
@@ -28,7 +28,7 @@ const TestResultsLabel = ({ results, assertionResults, preRequestTestResults, po
 
   return (
     <div className="flex items-center">
-      <div>Tests</div>
+      <div>测试</div>
       {totalNumberOfFailedTests ? (
         <sup className="sups some-tests-failed ml-1 font-medium">{totalNumberOfFailedTests}</sup>
       ) : (

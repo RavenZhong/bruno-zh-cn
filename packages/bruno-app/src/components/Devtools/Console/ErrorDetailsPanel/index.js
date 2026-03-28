@@ -78,45 +78,45 @@ ${error.args ? error.args.map((arg, index) => {
   return (
     <div className="tab-content">
       <div className="section">
-        <h4>Error Information</h4>
+        <h4>错误信息</h4>
         <div className="info-grid">
           <div className="info-item">
-            <label>Message:</label>
-            <span className="error-message-full">{error.message || 'No message available'}</span>
+            <label>消息：</label>
+            <span className="error-message-full">{error.message || '无可用消息'}</span>
           </div>
 
           {error.filename && (
             <div className="info-item">
-              <label>File:</label>
+              <label>文件：</label>
               <span className="file-path">{error.filename}</span>
             </div>
           )}
 
           {error.lineno && (
             <div className="info-item">
-              <label>Line:</label>
+              <label>行号：</label>
               <span>{error.lineno}{error.colno ? `:${error.colno}` : ''}</span>
             </div>
           )}
 
           <div className="info-item">
-            <label>Timestamp:</label>
+            <label>时间戳：</label>
             <span>{formatTimestamp(error.timestamp)}</span>
           </div>
         </div>
       </div>
 
       <div className="section">
-        <h4>Report Issue</h4>
+        <h4>报告问题</h4>
         <div className="report-section">
-          <p>Found a bug? Help us improve Bruno by reporting this error on GitHub.</p>
+          <p>发现 Bug 了吗？在 GitHub 上报告这个错误，帮助我们改进 Bruno。</p>
           <button
             className="report-button"
             onClick={handleReportIssue}
-            title="Report this error on GitHub"
+            title="在 GitHub 上报告此错误"
           >
             <IconBrandGithub size={16} strokeWidth={1.5} />
-            <span>Report Issue on GitHub</span>
+            <span>在 GitHub 上报告问题</span>
           </button>
         </div>
       </div>
@@ -126,7 +126,7 @@ ${error.args ? error.args.map((arg, index) => {
 
 const StackTraceTab = ({ error }) => {
   const formatStackTrace = (stack) => {
-    if (!stack) return 'Stack trace not available';
+    if (!stack) return '没有可用的堆栈信息';
 
     return stack
       .split('\n')
@@ -138,7 +138,7 @@ const StackTraceTab = ({ error }) => {
   return (
     <div className="tab-content">
       <div className="section">
-        <h4>Stack Trace</h4>
+        <h4>堆栈跟踪</h4>
         <div className="stack-trace-container">
           <pre className="stack-trace">
             {formatStackTrace(error.stack)}
@@ -151,13 +151,13 @@ const StackTraceTab = ({ error }) => {
 
 const ArgumentsTab = ({ error }) => {
   const formatArguments = (args) => {
-    if (!args || args.length === 0) return 'No arguments available';
+    if (!args || args.length === 0) return '没有可用参数';
 
     try {
       return args.map((arg, index) => {
         // Handle special Error object format
         if (arg && typeof arg === 'object' && arg.__type === 'Error') {
-          return `[${index}]: Error: ${arg.message}\n  Name: ${arg.name}\n  Stack: ${arg.stack || 'No stack trace'}`;
+          return `[${index}]: Error: ${arg.message}\n  Name: ${arg.name}\n  Stack: ${arg.stack || '无堆栈信息'}`;
         }
 
         if (typeof arg === 'object' && arg !== null) {
@@ -167,14 +167,14 @@ const ArgumentsTab = ({ error }) => {
         return `[${index}]: ${String(arg)}`;
       }).join('\n\n');
     } catch (e) {
-      return 'Arguments could not be formatted';
+      return '参数无法格式化';
     }
   };
 
   return (
     <div className="tab-content">
       <div className="section">
-        <h4>Arguments</h4>
+        <h4>参数</h4>
         <div className="arguments-container">
           <pre className="arguments">
             {formatArguments(error.args)}
@@ -219,14 +219,14 @@ const ErrorDetailsPanel = () => {
       <div className="panel-header">
         <div className="panel-title">
           <IconBug size={16} strokeWidth={1.5} />
-          <span>Error Details</span>
+          <span>错误详情</span>
           <span className="error-time">({formatTime(selectedError.timestamp)})</span>
         </div>
 
         <button
           className="close-button"
           onClick={handleClose}
-          title="Close details panel"
+          title="关闭详情面板"
         >
           <IconX size={16} strokeWidth={1.5} />
         </button>
@@ -238,7 +238,7 @@ const ErrorDetailsPanel = () => {
           onClick={() => setActiveTab('info')}
         >
           <IconFileText size={14} strokeWidth={1.5} />
-          Info
+          信息
         </button>
 
         <button
@@ -246,7 +246,7 @@ const ErrorDetailsPanel = () => {
           onClick={() => setActiveTab('stack')}
         >
           <IconStack size={14} strokeWidth={1.5} />
-          Stack
+          堆栈
         </button>
 
         <button
@@ -254,7 +254,7 @@ const ErrorDetailsPanel = () => {
           onClick={() => setActiveTab('args')}
         >
           <IconCode size={14} strokeWidth={1.5} />
-          Args
+          参数
         </button>
       </div>
 

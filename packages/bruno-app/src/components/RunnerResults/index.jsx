@@ -43,22 +43,22 @@ const anyTestFailed = (item) => {
 // === Centralized filters definition ===
 const FILTERS = {
   all: {
-    label: 'All',
+    label: '全部',
     predicate: () => true,
     resultFilter: (results) => results
   },
   passed: {
-    label: 'Passed',
+    label: '通过',
     predicate: (item) => allTestsPassed(item),
     resultFilter: (results) => results?.filter((r) => r.status === 'pass')
   },
   failed: {
-    label: 'Failed',
+    label: '失败',
     predicate: (item) => anyTestFailed(item),
     resultFilter: (results) => results?.filter((r) => ['fail', 'error'].includes(r.status))
   },
   skipped: {
-    label: 'Skipped',
+    label: '已跳过',
     predicate: (item) => item.status === 'skipped',
     resultFilter: (results) => results
   }
@@ -263,20 +263,20 @@ export default function RunnerResults({ collection }) {
         <div className="flex overflow-hidden max-h-full h-full">
           <div className={`${configureMode ? 'w-1/2 pr-4' : 'w-full'}`}>
             <div className="font-medium mt-6 title flex items-center">
-              Runner
+              运行器
               <IconRun size={20} strokeWidth={1.5} className="ml-2" />
             </div>
             <div className="mt-6">
-              You have <span className="font-medium">{totalRequestsInCollection}</span> requests in this collection.
+              此集合中共有 <span className="font-medium">{totalRequestsInCollection}</span> 个请求。
               {isCollectionLoading && (
                 <span className="ml-2 text-muted">
-                  (Loading...)
+                  （加载中...）
                 </span>
               )}
             </div>
-            {isCollectionLoading ? <div className="my-1 danger">Requests in this collection are still loading.</div> : null}
+            {isCollectionLoading ? <div className="my-1 danger">此集合中的请求仍在加载中。</div> : null}
             <div className="mt-6">
-              <label>Delay (in ms)</label>
+              <label>请求间隔（毫秒）</label>
               <input
                 type="number"
                 className="block textbox mt-2 py-5"
@@ -303,7 +303,7 @@ export default function RunnerResults({ collection }) {
                   checked={configureMode}
                   onChange={toggleConfigureMode}
                 />
-                <label htmlFor="filter-config" className="block font-medium">Configure requests to run</label>
+                <label htmlFor="filter-config" className="block font-medium">配置要运行的请求</label>
               </div>
             </div>
 
@@ -314,12 +314,12 @@ export default function RunnerResults({ collection }) {
                 onClick={runCollection}
               >
                 {configureMode && selectedRequestItems.length > 0
-                  ? `Run ${selectedRequestItems.length} Selected Request${selectedRequestItems.length > 1 ? 's' : ''}`
-                  : 'Run Collection'}
+                  ? `运行 ${selectedRequestItems.length} 个已选请求`
+                  : '运行集合'}
               </Button>
 
               <Button type="button" variant="ghost" onClick={resetRunner}>
-                Reset
+                重置
               </Button>
             </div>
           </div>
@@ -344,7 +344,7 @@ export default function RunnerResults({ collection }) {
       <div className="flex items-center justify-between mb-4 pt-[14px] gap-4">
         <div className="filter-bar">
           <div className="filter-label">
-            <span>Filter by:</span>
+            <span>筛选条件：</span>
           </div>
           <div className="filter-buttons">
             {Object.entries(FILTERS).map(([key, { label }]) => (
@@ -368,7 +368,7 @@ export default function RunnerResults({ collection }) {
               variant="filled"
               color="danger"
             >
-              Cancel Execution
+              取消执行
             </Button>
           </div>
         ) : runnerInfo.status === 'ended' ? (
@@ -380,7 +380,7 @@ export default function RunnerResults({ collection }) {
               variant="filled"
               color="secondary"
             >
-              Run Again
+              再次运行
             </Button>
             <Button
               type="button"
@@ -389,7 +389,7 @@ export default function RunnerResults({ collection }) {
               variant="filled"
               color="secondary"
             >
-              Reset
+              重置
             </Button>
           </div>
         ) : null}
@@ -401,7 +401,7 @@ export default function RunnerResults({ collection }) {
         >
           {tagsEnabled && areTagsAdded && (
             <div className="pb-2 text-xs flex flex-row gap-1">
-              Tags:
+              标签：
               <div className="flex flex-row items-center gap-x-2">
                 <div className="text-green">
                   {tags.include.join(', ')}
@@ -453,13 +453,13 @@ export default function RunnerResults({ collection }) {
                         </span>
                       ) : (
                         <span className="danger text-xs cursor-pointer" onClick={() => setSelectedItem(item)}>
-                          (request failed)
+                          （请求失败）
                         </span>
                       )}
                     </div>
                     {tagsEnabled && areTagsAdded && item?.tags?.length > 0 && (
                       <div className="pl-7 text-xs text-muted">
-                        Tags: {item.tags.filter((t) => tags.include.includes(t)).join(', ')}
+                        标签：{item.tags.filter((t) => tags.include.includes(t)).join(', ')}
                       </div>
                     )}
                     {item.status == 'error' ? <div className="error-message pl-8 pt-2 text-xs">{item.error}</div> : null}
@@ -572,8 +572,8 @@ export default function RunnerResults({ collection }) {
                 <button
                   onClick={() => setSelectedItem(null)}
                   className="p-1 rounded hover-bg-surface transition-colors cursor-pointer flex items-center justify-center"
-                  title="Close"
-                  aria-label="Close response view"
+                  title="关闭"
+                  aria-label="关闭响应视图"
                 >
                   <IconX size={16} strokeWidth={1.5} />
                 </button>
@@ -588,7 +588,7 @@ export default function RunnerResults({ collection }) {
                 <IconExternalLink size={64} strokeWidth={1.5} />
               </div>
               <p className="text-subtext1">
-                Click on the status code to view the response
+                点击状态码查看响应
               </p>
             </div>
           </div>

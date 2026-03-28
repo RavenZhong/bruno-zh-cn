@@ -60,7 +60,7 @@ const OpenAPISpecTab = ({ collection }) => {
         setSpecContent(prettyPrintSpec(result.content));
       }
     } catch (err) {
-      setError(err.message || 'Failed to read spec file');
+      setError(err.message || '读取规范文件失败');
     } finally {
       setIsLoading(false);
     }
@@ -76,7 +76,7 @@ const OpenAPISpecTab = ({ collection }) => {
     return (
       <div className="flex items-center justify-center h-full gap-2 opacity-50">
         <IconLoader2 size={20} className="animate-spin" />
-        <span>Loading spec...</span>
+        <span>正在加载规范...</span>
       </div>
     );
   }
@@ -84,7 +84,7 @@ const OpenAPISpecTab = ({ collection }) => {
   if (error || !specContent) {
     return (
       <div className="flex items-center justify-center h-full opacity-50">
-        <span>{error || 'No spec file found. Sync your collection first.'}</span>
+        <span>{error || '未找到规范文件。请先同步你的集合。'}</span>
       </div>
     );
   }
@@ -94,7 +94,7 @@ const OpenAPISpecTab = ({ collection }) => {
       {isRemote && (
         <div className="flex items-center gap-1.5 px-3 py-1.5 text-xs opacity-60" style={{ borderBottom: '1px solid var(--color-border)' }}>
           <IconCloud size={14} />
-          <span>Showing spec file from {sourceUrl}.</span>
+          <span>正在显示来自 {sourceUrl} 的规范文件。</span>
         </div>
       )}
       <SpecViewer content={specContent} readOnly />

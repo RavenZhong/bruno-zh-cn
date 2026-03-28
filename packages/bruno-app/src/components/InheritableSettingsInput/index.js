@@ -41,16 +41,16 @@ const InheritableSettingsInput = ({
                   color: theme.text
                 }}
               >
-                <span>Inherit</span>
+                <span>继承</span>
                 <IconChevronDown size={12} />
               </button>
             )}
           >
             <div className="dropdown-item" onClick={() => onDropdownSelect('inherit')}>
-              Inherit
+              继承
             </div>
             <div className="dropdown-item" onClick={() => onDropdownSelect('custom')}>
-              Custom
+              自定义
             </div>
           </Dropdown>
         ) : (
@@ -76,7 +76,7 @@ const InheritableSettingsInput = ({
               type="button"
               onClick={onCustomValueReset}
               className="absolute right-1 top-1/2 transform -translate-y-1/2 p-1 text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 transition-colors"
-              title="Reset to inherit"
+              title="重置为继承"
             >
               <IconX size={14} />
             </button>

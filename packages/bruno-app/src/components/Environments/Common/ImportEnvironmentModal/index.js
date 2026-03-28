@@ -22,7 +22,7 @@ const ImportEnvironmentModal = ({ type = 'collection', collection, onClose, onEn
     console.error('ImportEnvironmentModal: collection prop is required when type is "collection"');
     return null;
   }
-  const modalTitle = isGlobal ? 'Import Global Environment' : 'Import Environment';
+  const modalTitle = isGlobal ? '导入全局环境' : '导入环境';
   const modalTestId = isGlobal ? 'import-global-environment-modal' : 'import-environment-modal';
   const importTestId = isGlobal ? 'import-global-environment' : 'import-environment';
 
@@ -31,13 +31,13 @@ const ImportEnvironmentModal = ({ type = 'collection', collection, onClose, onEn
       if (env.name && env.name !== 'undefined') {
         return true;
       } else {
-        toast.error('Failed to import environment: env has no name');
+        toast.error('导入环境失败：环境缺少名称');
         return false;
       }
     });
 
     if (validEnvironments.length === 0) {
-      toast.error('No valid environments found to import');
+      toast.error('没有找到可导入的有效环境');
       return;
     }
 
@@ -52,10 +52,9 @@ const ImportEnvironmentModal = ({ type = 'collection', collection, onClose, onEn
         await dispatch(action);
         importedCount++;
       }
-
-      toast.success(`${importedCount > 1 ? `${importedCount} environments` : 'Environment'} imported successfully`);
+      toast.success(importedCount > 1 ? `已成功导入 ${importedCount} 个环境` : '环境导入成功');
     } catch (error) {
-      toast.error('An error occurred while importing the environment(s)');
+      toast.error('导入环境时发生错误');
       console.error(error);
       throw error;
     }
@@ -96,7 +95,7 @@ const ImportEnvironmentModal = ({ type = 'collection', collection, onClose, onEn
         onEnvironmentCreated();
       }
     } catch (err) {
-      toastError(err, 'Import environment failed');
+      toastError(err, '导入环境失败');
     }
   };
 
@@ -151,10 +150,10 @@ const ImportEnvironmentModal = ({ type = 'collection', collection, onClose, onEn
           >
             <IconFileImport size={64} />
             <span className="mt-2 block font-medium">
-              {isDragOver ? 'Drop your environment files here' : 'Import your environments'}
+              {isDragOver ? '将环境文件拖到这里' : '导入环境'}
             </span>
             <span className="mt-1 block text-xs text-muted">
-              Drag & drop JSON files/folders or click to browse. Supports both Bruno and Postman formats.
+              拖放 JSON 文件或文件夹到这里，或点击浏览。支持 Bruno 和 Postman 格式。
             </span>
           </div>
         </div>

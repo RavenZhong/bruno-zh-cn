@@ -35,7 +35,7 @@ const CloseWorkspace = ({ workspaceUid, onClose }) => {
   return (
     <Modal
       size="sm"
-      title="Close Workspace"
+      title="关闭工作区"
       confirmText="Close"
       handleConfirm={onConfirm}
       handleCancel={onClose}
@@ -48,7 +48,7 @@ const CloseWorkspace = ({ workspaceUid, onClose }) => {
         <div className="break-words text-xs mt-1">{workspace.pathname}</div>
       )}
       <div className="mt-4">
-        Are you sure you want to close workspace <span className="font-semibold">{workspace?.name}</span>?
+      确定要关闭工作区 <span className="font-semibold">{workspace?.name}</span> 吗？
       </div>
       <div className="mt-4">
         It will still be available in the file system at the above location and can be re-opened later.

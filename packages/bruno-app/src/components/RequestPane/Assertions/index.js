@@ -78,14 +78,14 @@ const Assertions = ({ item, collection }) => {
   const columns = [
     {
       key: 'name',
-      name: 'Expr',
+      name: '表达式',
       isKeyField: true,
-      placeholder: 'Expr',
+      placeholder: '表达式',
       width: '30%'
     },
     {
       key: 'operator',
-      name: 'Operator',
+      name: '运算符',
       width: '120px',
       getValue: (row) => parseAssertionOperator(row.value).operator,
       render: ({ row, rowIndex, isLastEmptyRow }) => {
@@ -123,7 +123,7 @@ const Assertions = ({ item, collection }) => {
     },
     {
       key: 'value',
-      name: 'Value',
+      name: '值',
       width: '30%',
       render: ({ row, value, onChange }) => {
         const { operator, value: assertionValue } = parseAssertionOperator(value);
@@ -141,7 +141,7 @@ const Assertions = ({ item, collection }) => {
             onRun={handleRun}
             collection={collection}
             item={item}
-            placeholder={!value ? 'Value' : ''}
+            placeholder={!value ? '值' : ''}
           />
         );
       }

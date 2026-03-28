@@ -8,7 +8,7 @@ import toast from 'react-hot-toast';
 
 const createRequest = async ({ dispatch, collection, itemUid, requestType }) => {
   try {
-    const uniqueName = await generateUniqueRequestName(collection, 'Untitled', itemUid);
+    const uniqueName = await generateUniqueRequestName(collection, '未命名请求', itemUid);
     const filename = sanitizeName(uniqueName);
 
     const baseParams = {
@@ -41,7 +41,7 @@ const createRequest = async ({ dispatch, collection, itemUid, requestType }) => 
         break;
     }
   } catch (err) {
-    toast.error(formatIpcError(err) || 'An error occurred while adding the request');
+    toast.error(formatIpcError(err) || '添加请求时发生错误');
   }
 };
 

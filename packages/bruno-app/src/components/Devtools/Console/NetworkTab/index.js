@@ -57,7 +57,7 @@ const RequestRow = ({ request, isSelected, onClick }) => {
   };
 
   const getUrl = () => {
-    return req?.url || 'Unknown URL';
+    return req?.url || '未知 URL';
   };
 
   const getDomain = () => {
@@ -156,19 +156,19 @@ const NetworkTab = () => {
         {filteredRequests.length === 0 ? (
           <div className="network-empty">
             <IconNetwork size={48} strokeWidth={1} />
-            <p>No network requests</p>
-            <span>Requests will appear here as you make API calls</span>
+            <p>暂无网络请求</p>
+            <span>发起 API 调用后，请求会显示在这里</span>
           </div>
         ) : (
           <div className="requests-container">
             <div className="requests-header">
-              <div>Method</div>
-              <div>Status</div>
-              <div>Domain</div>
-              <div>Path</div>
-              <div>Time</div>
-              <div className="text-right">Duration</div>
-              <div className="text-right">Size</div>
+              <div>方法</div>
+              <div>状态</div>
+              <div>域名</div>
+              <div>路径</div>
+              <div>时间</div>
+              <div className="text-right">耗时</div>
+              <div className="text-right">大小</div>
             </div>
 
             <div className="requests-list">

@@ -92,14 +92,14 @@ const ExportEnvironmentModal = ({ onClose, environments = [], environmentType })
 
     if (isMultiple) {
       return [
-        { value: 'single-file', label: 'Single JSON file', description: 'All environments in one JSON array' },
-        { value: 'folder', label: 'Separate files in folder', description: 'Each environment as a separate JSON file', disabled: false }
+        { value: 'single-file', label: '单个 JSON 文件', description: '所有环境导出到同一个 JSON 数组中' },
+        { value: 'folder', label: '文件夹中的独立文件', description: '每个环境导出为单独的 JSON 文件', disabled: false }
       ];
     }
 
     return [
-      { value: 'single-object', label: 'Single JSON file', description: 'Export as a single environment JSON object' },
-      { value: 'folder', label: 'Separate files in folder', description: 'Each environment as a separate JSON file', disabled: true }
+      { value: 'single-object', label: '单个 JSON 文件', description: '导出为单个环境 JSON 对象' },
+      { value: 'folder', label: '文件夹中的独立文件', description: '每个环境导出为单独的 JSON 文件', disabled: true }
     ];
   }, [selectedCount, exportFormat]);
 
@@ -108,25 +108,25 @@ const ExportEnvironmentModal = ({ onClose, environments = [], environmentType })
       setIsExporting(true);
 
       if (!filePath) {
-        toast.error('Please select a location to save the files');
+        toast.error('请选择文件保存位置');
         return;
       }
 
       if (selectedCount === 0) {
-        toast.error('Please select at least one environment to export');
+        toast.error('请至少选择一个要导出的环境');
         return;
       }
 
       await exportBrunoEnvironment({ environments: selectedEnvs, environmentType, filePath, exportFormat });
 
       const successMessage = exportFormat === 'folder'
-        ? `Environments exported successfully to bruno-${environmentType}-environments folder`
-        : 'Environment(s) exported successfully';
+        ? `环境已成功导出到 bruno-${environmentType}-environments 文件夹`
+        : '环境导出成功';
       toast.success(successMessage);
       onClose();
     } catch (error) {
       console.error('Export error:', error);
-      toast.error(error.message || 'Failed to export environments');
+      toast.error(error.message || '导出环境失败');
     } finally {
       setIsExporting(false);
     }
@@ -137,7 +137,7 @@ const ExportEnvironmentModal = ({ onClose, environments = [], environmentType })
       <StyledWrapper>
         <Modal
           size="md"
-          title="Export Environments"
+          title="导出环境"
           hideFooter={true}
           handleCancel={onClose}
         >
@@ -148,14 +148,14 @@ const ExportEnvironmentModal = ({ onClose, environments = [], environmentType })
                 <div className="flex flex-col h-full">
                   <div className="flex justify-between items-center mb-2 pb-1">
                     <h3 className="font-medium text-theme">
-                      {environmentType === 'global' ? 'Global Environments' : 'Collection Environments'}
+                      {environmentType === 'global' ? '全局环境' : '集合环境'}
                     </h3>
                     <button
                       type="button"
                       onClick={handleSelectAll}
                       className="text-xs text-link px-1 py-0.5 rounded transition-colors"
                     >
-                      {environments.every((env) => selectedEnvironments[env.uid]) ? 'Deselect All' : 'Select All'}
+                      {environments.every((env) => selectedEnvironments[env.uid]) ? '取消全选' : '全选'}
                     </button>
                   </div>
                   <div className="flex flex-col gap-1 flex-1 overflow-y-auto">
@@ -177,12 +177,12 @@ const ExportEnvironmentModal = ({ onClose, environments = [], environmentType })
                 <div className="flex flex-col h-full">
                   <div className="flex justify-between items-center mb-2 pb-1">
                     <h3 className="font-medium text-theme">
-                      {environmentType === 'global' ? 'Global Environments' : 'Collection Environments'}
+                      {environmentType === 'global' ? '全局环境' : '集合环境'}
                     </h3>
                   </div>
                   <div className="flex items-center justify-center flex-1 p-4 text-center">
                     <span className="text-xs text-muted">
-                      No {environmentType === 'global' ? 'global' : 'collection'} environments
+                      没有{environmentType === 'global' ? '全局' : '集合'}环境
                     </span>
                   </div>
                 </div>
@@ -193,7 +193,7 @@ const ExportEnvironmentModal = ({ onClose, environments = [], environmentType })
             {selectedCount > 0 && (
               <div className="mb-4">
                 <label className="block font-medium mb-2 text-theme">
-                  Export Format
+                  导出格式
                 </label>
                 <div className="space-y-2">
                   {exportFormatOptions.map((option) => (
@@ -220,7 +220,7 @@ const ExportEnvironmentModal = ({ onClose, environments = [], environmentType })
             {/* Location Input Section */}
             <div className="mb-4">
               <label htmlFor="export-location" className="block font-medium mb-2 text-theme">
-                Location
+                位置
               </label>
               <div className="flex flex-col relative items-center">
                 <input
@@ -232,7 +232,7 @@ const ExportEnvironmentModal = ({ onClose, environments = [], environmentType })
                   onClick={browse}
                   onChange={(e) => setFilePath(e.target.value)}
                   disabled={isExporting || selectedCount <= 0}
-                  placeholder="Select a target location"
+                  placeholder="选择目标位置"
                   autoComplete="off"
                   autoCorrect="off"
                   autoCapitalize="off"
@@ -252,7 +252,7 @@ const ExportEnvironmentModal = ({ onClose, environments = [], environmentType })
                 disabled={isExporting}
                 className="mt-2 mr-2"
               >
-                Cancel
+                取消
               </Button>
               <Button
                 type="button"
@@ -261,7 +261,7 @@ const ExportEnvironmentModal = ({ onClose, environments = [], environmentType })
                 disabled={isExporting || selectedCount === 0}
                 className="mt-2"
               >
-                {isExporting ? 'Exporting...' : `Export ${selectedCount || ''} Environment${selectedCount !== 1 ? 's' : ''}`}
+                {isExporting ? '导出中...' : `导出 ${selectedCount || ''} 个环境`}
               </Button>
             </div>
           </div>

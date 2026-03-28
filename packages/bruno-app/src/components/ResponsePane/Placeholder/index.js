@@ -21,9 +21,9 @@ const Placeholder = () => {
       </div>
       <div className={`flex ${isVerticalLayout ? 'mt-2' : 'mt-4'}`}>
         <div className="flex flex-1 flex-col items-end px-1">
-          <div className="px-1 py-2">Send Request</div>
-          <div className="px-1 py-2">New Request</div>
-          <div className="px-1 py-2">Edit Environments</div>
+          <div className="px-1 py-2">发送请求</div>
+          <div className="px-1 py-2">新建请求</div>
+          <div className="px-1 py-2">编辑环境</div>
         </div>
         <div className="flex flex-1 flex-col px-1">
           <div className="px-1 py-2">{sendRequestShortcut}</div>

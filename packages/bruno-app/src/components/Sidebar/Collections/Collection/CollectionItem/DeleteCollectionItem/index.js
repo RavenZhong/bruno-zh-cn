@@ -40,13 +40,13 @@ const DeleteCollectionItem = ({ onClose, item, collectionUid }) => {
     <StyledWrapper>
       <Modal
         size="md"
-        title={`Delete ${isFolder ? 'Folder' : 'Request'}`}
-        confirmText="Delete"
+        title={`删除${isFolder ? '文件夹' : '请求'}`}
+        confirmText="删除"
         confirmButtonColor="danger"
         handleConfirm={onConfirm}
         handleCancel={onClose}
       >
-        Are you sure you want to delete <span className="font-medium">{item.name}</span> ?
+        确定要删除<span className="font-medium">{item.name}</span>吗？
       </Modal>
     </StyledWrapper>
   );

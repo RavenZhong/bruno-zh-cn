@@ -50,10 +50,10 @@ const ShareCollection = ({ onClose, collectionUid }) => {
       const { ipcRenderer } = window;
       const result = await ipcRenderer.invoke('renderer:export-collection-zip', collection.pathname, collection.name);
       if (result.success) {
-        toast.success('Collection exported successfully');
+        toast.success('集合导出成功');
       }
     } catch (error) {
-      toast.error('Failed to export collection: ' + error.message);
+      toast.error('导出集合失败：' + error.message);
     }
   };
 
@@ -94,7 +94,7 @@ const ShareCollection = ({ onClose, collectionUid }) => {
   const isDisabled = isCollectionLoading || isExporting;
 
   return (
-    <Modal size="lg" title="Share Collection" handleCancel={onClose} hideFooter>
+    <Modal size="lg" title="分享集合" handleCancel={onClose} hideFooter>
       <StyledWrapper className="flex flex-col">
         <p className="text-sm mb-4">
           Bruno uses{' '}
@@ -106,11 +106,10 @@ const ShareCollection = ({ onClose, collectionUid }) => {
           >
             OpenCollection
           </a>
-          {' '}- An open format for API collections
+          {' '}- 面向 API 集合的开放格式
         </p>
 
-        {/* Bruno Format Section */}
-        <div className="section-title">Bruno Format</div>
+        <div className="section-title">Bruno 格式</div>
         <div className="bruno-format-grid mb-6">
           {/* ZIP Option */}
           <div
@@ -118,25 +117,25 @@ const ShareCollection = ({ onClose, collectionUid }) => {
             onClick={() => !isDisabled && setSelectedFormat(EXPORT_FORMATS.ZIP)}
           >
             <div className="card-header">
-              <span className="card-title">Bruno Collection (ZIP)</span>
-              <span className="recommended-badge">Recommended</span>
+              <span className="card-title">Bruno 集合（ZIP）</span>
+              <span className="recommended-badge">推荐</span>
             </div>
-            <p className="card-description">OpenCollection format organized as folders and files</p>
+            <p className="card-description">按文件夹和文件组织的 OpenCollection 格式</p>
             <div className="feature-list">
               <div className="feature-item">
                 <IconCheck size={14} className="checkmark" />
-                <span>Folder structure with individual .yml files</span>
+                <span>使用独立 .yml 文件的文件夹结构</span>
               </div>
               <div className="feature-item">
                 <IconCheck size={14} className="checkmark" />
-                <span>Collaborate with your team via pull requests</span>
+                <span>通过 Pull Request 与团队协作</span>
               </div>
               <div className="feature-item">
                 <IconCheck size={14} className="checkmark" />
-                <span>Extract and open directly in Bruno</span>
+                <span>解压后可直接在 Bruno 中打开</span>
               </div>
             </div>
-            <p className="best-for">Best for: Team collaboration, version control, publishing</p>
+            <p className="best-for">适合：团队协作、版本控制、发布分享</p>
           </div>
 
           {/* Single File YAML Option */}
@@ -145,24 +144,24 @@ const ShareCollection = ({ onClose, collectionUid }) => {
             onClick={() => !isDisabled && setSelectedFormat(EXPORT_FORMATS.YAML)}
           >
             <div className="card-header">
-              <span className="card-title">Single File (YAML)</span>
+              <span className="card-title">单文件（YAML）</span>
             </div>
-            <p className="card-description">OpenCollection format bundled into one .yml file</p>
+            <p className="card-description">打包为单个 .yml 文件的 OpenCollection 格式</p>
             <div className="feature-list">
               <div className="feature-item">
                 <IconCheck size={14} className="checkmark" />
-                <span>Everything in a single YAML file</span>
+                <span>所有内容集中在一个 YAML 文件中</span>
               </div>
               <div className="feature-item">
                 <IconCheck size={14} className="checkmark" />
-                <span>Paste in a gist or attach to an issue</span>
+                <span>可粘贴到 gist 或附加到 issue</span>
               </div>
             </div>
-            <p className="best-for">Best for: Quick sharing as a single file</p>
+            <p className="best-for">适合：以单文件快速分享</p>
           </div>
         </div>
 
-        <div className="section-title">Other Format</div>
+        <div className="section-title">其他格式</div>
         <div className="other-format-grid">
           <div
             className={`other-format-card ${selectedFormat === EXPORT_FORMATS.POSTMAN ? 'selected' : ''} ${isDisabled ? 'opacity-50 cursor-not-allowed' : ''}`}
@@ -173,7 +172,7 @@ const ShareCollection = ({ onClose, collectionUid }) => {
             </div>
             <div className="format-info">
               <div className="format-name">Postman</div>
-              <div className="format-description">Export for Postman</div>
+              <div className="format-description">导出为 Postman 格式</div>
             </div>
           </div>
         </div>
@@ -182,7 +181,7 @@ const ShareCollection = ({ onClose, collectionUid }) => {
           <div className="flex items-center mt-4 p-3 rounded" style={{ backgroundColor: 'rgba(251, 191, 36, 0.1)' }}>
             <IconAlertTriangle size={16} className="mr-2 flex-shrink-0" style={{ color: '#f59e0b' }} />
             <span className="text-sm" style={{ color: '#f59e0b' }}>
-              Note: {hasNonExportableRequestTypes.types.join(', ')} requests in this collection will not be exported
+              注意：此集合中的 {hasNonExportableRequestTypes.types.join(', ')} 请求不会被导出
             </span>
           </div>
         )}
@@ -193,7 +192,7 @@ const ShareCollection = ({ onClose, collectionUid }) => {
             disabled={isDisabled}
             loading={isExporting}
           >
-            {isExporting ? 'Exporting...' : 'Proceed'}
+            {isExporting ? '导出中...' : '继续'}
           </Button>
         </div>
       </StyledWrapper>

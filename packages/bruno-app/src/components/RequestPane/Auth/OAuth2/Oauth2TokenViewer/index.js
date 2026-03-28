@@ -55,7 +55,7 @@ const TokenSection = ({ title, token }) => {
               <button
                 onClick={() => handleCopy(token)}
                 className="p-1 oauth2-copy-button rounded"
-                title="Copy token"
+                title="复制令牌"
               >
                 {copied
                   ? <IconCheck size={16} className="text-green-700" />
@@ -68,7 +68,7 @@ const TokenSection = ({ title, token }) => {
           </div>
           {decodedToken && (
             <div className="mt-3">
-              <div className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-2">Decoded Payload</div>
+              <div className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-2">解码后的载荷</div>
               <div className="grid grid-cols-2 gap-x-4 gap-y-1">
                 {Object.entries(decodedToken).map(([key, value]) => (
                   <div key={key} className="overflow-hidden text-ellipsis">
@@ -117,7 +117,7 @@ const ExpiryTimer = ({ expiresIn }) => {
         : 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400'
       }`}
     >
-      {timeLeft > 0 ? `Expires in ${formatExpiryTime(timeLeft)}` : `Expired`}
+      {timeLeft > 0 ? `剩余 ${formatExpiryTime(timeLeft)}` : `已过期`}
     </div>
   );
 };
@@ -137,24 +137,24 @@ const Oauth2TokenViewer = ({ collection, item, url, credentialsId, handleRun }) 
     <StyledWrapper className="relative w-auto h-fit mt-2">
       {Object.keys(creds)?.length ? (
         creds?.error ? (
-          <pre className="text-red-600 dark:text-red-400">Error fetching token. Check network logs for more details.</pre>
+          <pre className="text-red-600 dark:text-red-400">获取令牌失败。请检查网络日志了解详情。</pre>
         ) : (
           <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-4 shadow-sm">
-            <TokenSection title="Access Token" token={creds.access_token} />
-            <TokenSection title="Refresh Token" token={creds.refresh_token} />
-            <TokenSection title="ID Token" token={creds.id_token} />
+            <TokenSection title="访问令牌" token={creds.access_token} />
+            <TokenSection title="刷新令牌" token={creds.refresh_token} />
+            <TokenSection title="ID 令牌" token={creds.id_token} />
             {(creds.token_type || creds.scope) ? (
               <div className="mt-3 p-2 bg-gray-50 dark:bg-gray-800 rounded-lg text-xs">
                 <div className="grid grid-cols-2 gap-2">
                   {creds.token_type ? (
                     <div className="flex items-center space-x-1">
-                      <span className="font-medium">Token Type:</span>
+                      <span className="font-medium">令牌类型：</span>
                       <span className="text-gray-600 dark:text-gray-300">{creds.token_type}</span>
                     </div>
                   ) : null}
                   {creds?.scope ? (
                     <div className="flex items-center space-x-1 min-w-0">
-                      <span className="font-medium flex-shrink-0">Scope:</span>
+                      <span className="font-medium flex-shrink-0">作用域：</span>
                       <span className="text-gray-600 dark:text-gray-300 truncate" title={creds.scope}>
                         {creds.scope}
                       </span>
@@ -166,7 +166,7 @@ const Oauth2TokenViewer = ({ collection, item, url, credentialsId, handleRun }) 
           </div>
         )
       ) : (
-        <div className="text-gray-500 dark:text-gray-400">No token found</div>
+        <div className="text-gray-500 dark:text-gray-400">未找到令牌</div>
       )}
     </StyledWrapper>
   );

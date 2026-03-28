@@ -68,12 +68,12 @@ const WsQueryUrl = ({ item, collection, handleRun }) => {
     e && e.stopPropagation();
     closeWsConnection(item.uid)
       .then(() => {
-        notify && toast.success('WebSocket connection closed');
+        notify && toast.success('WebSocket 连接已关闭');
         setConnectionStatus('disconnected');
       })
       .catch((err) => {
-        console.error('Failed to close WebSocket connection:', err);
-        notify && toast.error('Failed to close WebSocket connection');
+        console.error('关闭 WebSocket 连接失败:', err);
+        notify && toast.error('关闭 WebSocket 连接失败');
       });
   };
 
@@ -85,14 +85,14 @@ const WsQueryUrl = ({ item, collection, handleRun }) => {
         handleConnect(e, false);
       }, 2000);
     } catch (err) {
-      console.error('Failed to re-connect WebSocket connection', err);
+      console.error('重新连接 WebSocket 失败', err);
     }
   };
 
   const handleRunClick = async (e) => {
     e.stopPropagation();
     if (!url) {
-      toast.error('Please enter a valid WebSocket URL');
+      toast.error('请输入有效的 WebSocket URL');
       return;
     }
     handleRun(e);
@@ -154,7 +154,7 @@ const WsQueryUrl = ({ item, collection, handleRun }) => {
                 className={`${hasChanges ? 'cursor-pointer' : 'cursor-default'}`}
               />
               <span className="infotip-text text-xs">
-                Save <span className="shortcut">({saveShortcut})</span>
+                保存 <span className="shortcut">({saveShortcut})</span>
               </span>
             </div>
 
@@ -167,7 +167,7 @@ const WsQueryUrl = ({ item, collection, handleRun }) => {
                     size={20}
                     className="cursor-pointer"
                   />
-                  <span className="infotip-text text-xs">Close Connection</span>
+                  <span className="infotip-text text-xs">关闭连接</span>
                 </div>
               </div>
             )}
@@ -183,7 +183,7 @@ const WsQueryUrl = ({ item, collection, handleRun }) => {
                     strokeWidth={1.5}
                     size={20}
                   />
-                  <span className="infotip-text text-xs">Connect</span>
+                  <span className="infotip-text text-xs">连接</span>
                 </div>
               </div>
             )}

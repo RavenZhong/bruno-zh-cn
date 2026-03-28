@@ -31,7 +31,7 @@ const ModalFooter = ({
   confirmButtonColor = 'primary'
 }) => {
   confirmText = confirmText || 'Save';
-  cancelText = cancelText || 'Cancel';
+  cancelText = cancelText || '取消';
 
   if (hideFooter) {
     return null;

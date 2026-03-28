@@ -53,8 +53,8 @@ const CollectionStatusSection = ({
       collectionPath={collection.pathname}
       newSpec={spec}
       showDecisions={false}
-      diffLeftLabel="Last Synced Spec"
-      diffRightLabel="Current (in collection)"
+      diffLeftLabel="上次同步的规范"
+      diffRightLabel="当前版本（集合中）"
       swapDiffSides
       collectionUid={collection.uid}
       actions={actions}
@@ -70,7 +70,7 @@ const CollectionStatusSection = ({
     if (hasDrift) {
       return {
         variant: 'muted',
-        message: 'Collection has changes since last sync',
+        message: '集合自上次同步以来已有变更',
         badges: { modifiedCount, missingCount, localOnlyCount },
         actions: ['revert-all']
       };
@@ -92,15 +92,16 @@ const CollectionStatusSection = ({
             {bannerState.badges && (
               <span className="banner-details">
                 {bannerState.badges.modifiedCount > 0 && <StatusBadge status="warning" radius="full">{bannerState.badges.modifiedCount} modified</StatusBadge>}
-                {bannerState.badges.missingCount > 0 && <StatusBadge status="danger" radius="full">{bannerState.badges.missingCount} deleted</StatusBadge>}
-                {bannerState.badges.localOnlyCount > 0 && <StatusBadge status="muted" radius="full">{bannerState.badges.localOnlyCount} added</StatusBadge>}
+                {bannerState.badges.modifiedCount > 0 && <StatusBadge status="warning" radius="full">{bannerState.badges.modifiedCount} 个已修改</StatusBadge>}
+                {bannerState.badges.missingCount > 0 && <StatusBadge status="danger" radius="full">{bannerState.badges.missingCount} 个已删除</StatusBadge>}
+                {bannerState.badges.localOnlyCount > 0 && <StatusBadge status="muted" radius="full">{bannerState.badges.localOnlyCount} 个已新增</StatusBadge>}
               </span>
             )}
           </div>
           {bannerState.actions.includes('revert-all') && (
             <div className="banner-actions">
               <Button size="sm" variant="ghost" color="danger" onClick={handleRevertAllChanges}>
-                Revert All to Spec
+                全部恢复为规范版本
               </Button>
             </div>
           )}
@@ -110,7 +111,7 @@ const CollectionStatusSection = ({
       {hasDrift && (
         <div className="sync-info-notice mt-4">
           <IconInfoCircle size={14} className="sync-info-icon" />
-          <span><span className="whats-updated-title">What's tracked:</span> Changes to parameters, headers, body and auth compared to the synced spec. Your variables, scripts, tests, assertions, settings etc. are not tracked here.</span>
+          <span><span className="whats-updated-title">跟踪范围：</span>这里只跟踪参数、请求头、请求体和认证相对已同步规范的变化。变量、脚本、测试、断言、设置等内容不会在这里显示。</span>
         </div>
       )}
 
@@ -118,7 +119,7 @@ const CollectionStatusSection = ({
         <div className="mt-5">
           {/* Modified in Collection */}
           <EndpointChangeSection
-            title="Modified in Collection"
+            title="集合中已修改"
             type="modified"
             endpoints={collectionDrift.modified || []}
             expandableLayout
@@ -127,11 +128,11 @@ const CollectionStatusSection = ({
             renderItem={(endpoint, idx) =>
               renderDriftRow(endpoint, idx, (
                 <>
-                  <Button size="xs" variant="ghost" onClick={() => onOpenEndpoint(endpoint.id)} title="Open in tab" icon={<IconExternalLink size={14} />}>
-                    Open
+                  <Button size="xs" variant="ghost" onClick={() => onOpenEndpoint(endpoint.id)} title="在标签页中打开" icon={<IconExternalLink size={14} />}>
+                    打开
                   </Button>
-                  <Button size="xs" variant="ghost" onClick={() => handleResetEndpoint(endpoint)} title="Reset to spec" icon={<IconArrowBackUp size={14} />}>
-                    Reset
+                  <Button size="xs" variant="ghost" onClick={() => handleResetEndpoint(endpoint)} title="重置为规范版本" icon={<IconArrowBackUp size={14} />}>
+                    重置
                   </Button>
                 </>
               ))}
@@ -140,17 +141,17 @@ const CollectionStatusSection = ({
                 size="xs"
                 variant="outline"
                 onClick={handleResetAllModified}
-                title="Reset all modified endpoints to match the spec"
+                title="将所有已修改端点重置为与规范一致"
                 icon={<IconArrowBackUp size={14} />}
               >
-                Reset All
+                全部重置
               </Button>
             )}
           />
 
           {/* Deleted from Collection */}
           <EndpointChangeSection
-            title="Deleted from Collection"
+            title="集合中已删除"
             type="missing"
             endpoints={collectionDrift.missing || []}
             expandableLayout
@@ -158,8 +159,8 @@ const CollectionStatusSection = ({
             sectionKey="drift-missing"
             renderItem={(endpoint, idx) =>
               renderDriftRow(endpoint, idx, (
-                <Button size="xs" variant="ghost" onClick={() => handleAddMissingEndpoint(endpoint)} title="Restore to collection" icon={<IconPlus size={14} />}>
-                  Restore
+                <Button size="xs" variant="ghost" onClick={() => handleAddMissingEndpoint(endpoint)} title="恢复到集合" icon={<IconPlus size={14} />}>
+                  恢复
                 </Button>
               ))}
             actions={(
@@ -167,17 +168,17 @@ const CollectionStatusSection = ({
                 size="xs"
                 variant="outline"
                 onClick={handleAddAllMissing}
-                title="Add all deleted endpoints back to collection"
+                title="将所有已删除端点恢复到集合中"
                 icon={<IconPlus size={14} />}
               >
-                Restore All
+                全部恢复
               </Button>
             )}
           />
 
           {/* Added to Collection */}
           <EndpointChangeSection
-            title="Added to Collection"
+            title="集合中已新增"
             type="local-only"
             endpoints={collectionDrift.localOnly || []}
             expandableLayout
@@ -186,11 +187,11 @@ const CollectionStatusSection = ({
             renderItem={(endpoint, idx) =>
               renderDriftRow(endpoint, idx, (
                 <>
-                  <Button size="xs" variant="ghost" onClick={() => onOpenEndpoint(endpoint.id)} title="Open in tab" icon={<IconExternalLink size={14} />}>
-                    Open
+                  <Button size="xs" variant="ghost" onClick={() => onOpenEndpoint(endpoint.id)} title="在标签页中打开" icon={<IconExternalLink size={14} />}>
+                    打开
                   </Button>
-                  <Button size="xs" variant="ghost" color="danger" onClick={() => handleDeleteEndpoint(endpoint)} title="Delete endpoint" icon={<IconTrash size={14} />}>
-                    Delete
+                  <Button size="xs" variant="ghost" color="danger" onClick={() => handleDeleteEndpoint(endpoint)} title="删除端点" icon={<IconTrash size={14} />}>
+                    删除
                   </Button>
                 </>
               ))}
@@ -200,10 +201,10 @@ const CollectionStatusSection = ({
                 variant="outline"
                 color="danger"
                 onClick={handleDeleteAllLocalOnly}
-                title="Delete all locally added endpoints"
+                title="删除所有本地新增端点"
                 icon={<IconTrash size={14} />}
               >
-                Delete All
+                全部删除
               </Button>
             )}
           />
@@ -211,24 +212,24 @@ const CollectionStatusSection = ({
       ) : isLoading ? (
         <div className="sync-review-empty-state mt-5">
           <IconLoader2 size={40} className="empty-state-icon animate-spin" />
-          <h4>Checking for updates</h4>
-          <p>Comparing your collection with the last synced spec...</p>
+          <h4>正在检查更新</h4>
+          <p>正在将你的集合与上次同步的规范进行比较...</p>
         </div>
       ) : !hasStoredSpec ? (
         <div className="sync-review-empty-state mt-5">
           <IconAlertTriangle size={40} className="empty-state-icon" />
-          <h4>{lastSyncDate ? 'Cannot track collection changes' : 'Waiting for initial sync'}</h4>
+          <h4>{lastSyncDate ? '无法跟踪集合变更' : '等待首次同步'}</h4>
           <p>{lastSyncDate
-            ? 'The last synced spec is missing. Go to the \'Spec Updates\' tab to restore it, or sync the collection if updates are available to track future changes.'
-            : 'Once you sync your collection with the spec, local changes will appear here.'}
+            ? '缺少上次同步的规范。请前往“规范更新”页签恢复它，或在有更新时同步集合，以便后续跟踪变更。'
+            : '当你将集合与规范完成同步后，本地变更就会显示在这里。'}
           </p>
-          <Button variant="outline" size="sm" className="mt-4" onClick={() => onTabSelect('spec-updates')}>Go to Spec Updates</Button>
+          <Button variant="outline" size="sm" className="mt-4" onClick={() => onTabSelect('spec-updates')}>前往规范更新</Button>
         </div>
       ) : (
         <div className="sync-review-empty-state mt-5">
           <IconCheck size={40} className="empty-state-icon" />
-          <h4>No changes in collection</h4>
-          <p>The collection endpoints match the last synced spec. Nothing to review.</p>
+          <h4>集合没有变化</h4>
+          <p>集合中的端点与上次同步的规范一致，无需检查。</p>
         </div>
       )}
       {/* Action confirmation modal */}
@@ -238,13 +239,13 @@ const CollectionStatusSection = ({
             <p className="confirm-message">{pendingAction.message}</p>
             <div className="confirm-actions">
               <Button variant="ghost" onClick={() => setPendingAction(null)}>
-                Cancel
+                取消
               </Button>
               <Button
                 color={pendingAction.type.includes('delete') ? 'danger' : 'primary'}
                 onClick={confirmPendingAction}
               >
-                Confirm
+                确认
               </Button>
             </div>
           </div>

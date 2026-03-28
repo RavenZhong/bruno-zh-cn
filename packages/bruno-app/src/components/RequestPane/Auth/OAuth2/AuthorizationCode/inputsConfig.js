@@ -1,28 +1,28 @@
 const inputsConfig = [
   {
     key: 'authorizationUrl',
-    label: 'Authorization URL'
+    label: '授权 URL'
   },
   {
     key: 'accessTokenUrl',
-    label: 'Access Token URL'
+    label: '访问令牌 URL'
   },
   {
     key: 'clientId',
-    label: 'Client ID'
+    label: '客户端 ID'
   },
   {
     key: 'clientSecret',
-    label: 'Client Secret',
+    label: '客户端密钥',
     isSecret: true
   },
   {
     key: 'scope',
-    label: 'Scope'
+    label: '作用域'
   },
   {
     key: 'state',
-    label: 'State'
+    label: '状态'
   }
 ];
 

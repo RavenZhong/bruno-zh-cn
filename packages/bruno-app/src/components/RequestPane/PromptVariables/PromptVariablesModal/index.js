@@ -4,7 +4,7 @@ import Modal from 'components/Modal';
 import StyledWrapper from './StyledWrapper';
 import { IconAlertTriangle } from '@tabler/icons';
 
-export default function PromptVariablesModal({ title = 'Input Required', prompts, onSubmit, onCancel }) {
+export default function PromptVariablesModal({ title = '需要输入内容', prompts, onSubmit, onCancel }) {
   const [values, setValues] = useState({});
 
   const handleChange = (prompt, value) => {
@@ -20,8 +20,8 @@ export default function PromptVariablesModal({ title = 'Input Required', prompts
       <Modal
         size="lg"
         title={title}
-        confirmText="Continue"
-        cancelText="Cancel"
+        confirmText="继续"
+        cancelText="取消"
         handleConfirm={() => onSubmit(values)}
         handleCancel={onCancel}
       >
@@ -37,7 +37,7 @@ export default function PromptVariablesModal({ title = 'Input Required', prompts
                   type="text"
                   data-testid={`prompt-variable-input-${index}`}
                   className="textbox mt-2 w-full"
-                  placeholder="Enter value"
+                  placeholder="输入值"
                   value={values[prompt] || ''}
                   onChange={(e) => handleChange(prompt, e.target.value)}
                   autoFocus={index === 0}

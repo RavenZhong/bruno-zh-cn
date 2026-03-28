@@ -136,10 +136,10 @@ const EnvironmentVariablesTable = ({
           then: (schema) => schema.optional(),
           otherwise: (schema) =>
             schema
-              .required('Name cannot be empty')
+              .required('名称不能为空')
               .matches(
                 variableNameRegex,
-                'Name contains invalid characters. Must only contain alphanumeric characters, "-", "_", "." and cannot start with a digit.'
+                '名称包含无效字符。只能包含字母数字、"-"、"_"、"."，且不能以数字开头。'
               )
               .trim()
         }),
@@ -161,11 +161,11 @@ const EnvironmentVariablesTable = ({
 
         if (!variable.name || variable.name.trim() === '') {
           if (!errors[index]) errors[index] = {};
-          errors[index].name = 'Name cannot be empty';
+          errors[index].name = '名称不能为空';
         } else if (!variableNameRegex.test(variable.name)) {
           if (!errors[index]) errors[index] = {};
           errors[index].name
-            = 'Name contains invalid characters. Must only contain alphanumeric characters, "-", "_", "." and cannot start with a digit.';
+            = '名称包含无效字符。只能包含字母数字、"-"、"_"、"."，且不能以数字开头。';
         }
       });
       return Object.keys(errors).length > 0 ? errors : {};
@@ -337,7 +337,7 @@ const EnvironmentVariablesTable = ({
     // Compare without UIDs since they can be different but the actual data is the same
     const hasChanges = JSON.stringify(variablesToSave.map(stripEnvVarUid)) !== JSON.stringify(savedValues.map(stripEnvVarUid));
     if (!hasChanges) {
-      toast.error('No changes to save');
+      toast.error('没有可保存的更改');
       return;
     }
 
@@ -352,13 +352,13 @@ const EnvironmentVariablesTable = ({
     });
 
     if (hasValidationErrors) {
-      toast.error('Please fix validation errors before saving');
+      toast.error('请先修复校验错误后再保存');
       return;
     }
 
     onSave(cloneDeep(variablesToSave))
       .then(() => {
-        toast.success('Changes saved successfully');
+        toast.success('更改已保存');
         onDraftClear();
         const newValues = [
           ...variablesToSave,
@@ -376,7 +376,7 @@ const EnvironmentVariablesTable = ({
       })
       .catch((error) => {
         console.error(error);
-        toast.error('An error occurred while saving the changes');
+        toast.error('保存更改时发生错误');
       });
   }, [formik.values, environment.variables, onSave, onDraftClear, setIsModified]);
 
@@ -440,7 +440,7 @@ const EnvironmentVariablesTable = ({
   return (
     <StyledWrapper className={resizing ? 'is-resizing' : ''}>
       {isSearchActive && filteredVariables.length === 0 ? (
-        <div className="no-results">No results found for &ldquo;{searchQuery.trim()}&rdquo;</div>
+        <div className="no-results">未找到与 &ldquo;{searchQuery.trim()}&rdquo; 匹配的结果</div>
       ) : (
         <TableVirtuoso
           className="table-container"
@@ -452,15 +452,15 @@ const EnvironmentVariablesTable = ({
             <tr>
               <td className="text-center"></td>
               <td style={{ width: columnWidths.name }}>
-                Name
+                名称
                 <div
                   className={`resize-handle ${resizing === 'name' ? 'resizing' : ''}`}
                   style={{ height: tableHeight > 0 ? `${tableHeight}px` : undefined }}
                   onMouseDown={(e) => handleResizeStart(e, 'name')}
                 />
               </td>
-              <td style={{ width: columnWidths.value }}>Value</td>
-              <td className="text-center">Secret</td>
+              <td style={{ width: columnWidths.value }}>值</td>
+              <td className="text-center">保密</td>
               <td></td>
             </tr>
           )}
@@ -497,7 +497,7 @@ const EnvironmentVariablesTable = ({
                         id={`${actualIndex}.name`}
                         name={`${actualIndex}.name`}
                         value={variable.name}
-                        placeholder={!variable.value || (typeof variable.value === 'string' && variable.value.trim() === '') ? 'Name' : ''}
+                        placeholder={!variable.value || (typeof variable.value === 'string' && variable.value.trim() === '') ? '名称' : ''}
                         onChange={(e) => handleNameChange(actualIndex, e)}
                         onFocus={() => handleRowFocus(variable.uid)}
                         onBlur={() => {
@@ -522,7 +522,7 @@ const EnvironmentVariablesTable = ({
                       collection={_collection}
                       name={`${actualIndex}.value`}
                       value={variable.value}
-                      placeholder={isLastEmptyRow ? 'Value' : ''}
+                      placeholder={isLastEmptyRow ? '值' : ''}
                       isSecret={variable.secret}
                       readOnly={typeof variable.value !== 'string'}
                       onChange={(newValue) => {
@@ -541,7 +541,7 @@ const EnvironmentVariablesTable = ({
                       <IconInfoCircle id={`${variable.uid}-disabled-info-icon`} className="text-muted" size={16} />
                       <Tooltip
                         anchorId={`${variable.uid}-disabled-info-icon`}
-                        content="Non-string values set via scripts are read-only and can only be updated through scripts."
+                        content="通过脚本设置的非字符串值为只读，只能通过脚本更新。"
                         place="top"
                       />
                     </span>
@@ -575,10 +575,10 @@ const EnvironmentVariablesTable = ({
       <div className="button-container">
         <div className="flex items-center">
           <button type="button" className="submit" onClick={handleSave} data-testid="save-env">
-            Save
+            保存
           </button>
           <button type="button" className="submit reset ml-2" onClick={handleReset} data-testid="reset-env">
-            Reset
+            重置
           </button>
         </div>
       </div>

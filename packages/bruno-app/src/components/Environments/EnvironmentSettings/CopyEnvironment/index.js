@@ -13,21 +13,21 @@ const CopyEnvironment = ({ collection, environment, onClose }) => {
   const formik = useFormik({
     enableReinitialize: true,
     initialValues: {
-      name: environment.name + ' - Copy'
+      name: environment.name + ' - 副本'
     },
     validationSchema: Yup.object({
       name: Yup.string()
-        .min(1, 'must be at least 1 character')
-        .max(50, 'must be 50 characters or less')
-        .required('name is required')
+        .min(1, '至少需要 1 个字符')
+        .max(50, '不能超过 50 个字符')
+        .required('名称不能为空')
     }),
     onSubmit: (values) => {
       dispatch(copyEnvironment(values.name, environment.uid, collection.uid))
         .then(() => {
-          toast.success('Environment created in collection');
+          toast.success('环境已复制到集合中');
           onClose();
         })
-        .catch(() => toast.error('An error occurred while created the environment'));
+        .catch(() => toast.error('复制环境时发生错误'));
     }
   });
 
@@ -43,11 +43,11 @@ const CopyEnvironment = ({ collection, environment, onClose }) => {
 
   return (
     <Portal>
-      <Modal size="sm" title="Copy Environment" confirmText="Copy" handleConfirm={onSubmit} handleCancel={onClose}>
+      <Modal size="sm" title="复制环境" confirmText="复制" handleConfirm={onSubmit} handleCancel={onClose}>
         <form className="bruno-form" onSubmit={(e) => e.preventDefault()}>
           <div>
             <label htmlFor="name" className="block font-medium">
-              New Environment Name
+              新环境名称
             </label>
             <input
               id="environment-name"
