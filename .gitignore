@@ -51,8 +51,12 @@ bruno.iml
 .cursor
 .claude
 .codex
+.codex-user-data/
+.codex-*
+.worktrees/
 .agents
 .agent
+docs/superpowers
 skills-lock.json
 
 # Playwright
