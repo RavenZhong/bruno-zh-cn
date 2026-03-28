@@ -150,8 +150,8 @@ const CollectionHeader = ({ collection, isScratchCollection }) => {
 
   // Display name and icon based on context
   const displayName = isScratchCollection
-    ? (currentWorkspace?.name || 'Untitled Workspace')
-    : (collection.name || 'Untitled Collection');
+        ? (currentWorkspace?.name || '未命名工作区')
+        : (collection.name || '未命名集合');
 
   const DisplayIcon = isScratchCollection ? IconCategory : IconBox;
 
@@ -222,11 +222,11 @@ const CollectionHeader = ({ collection, isScratchCollection }) => {
 
   // Build overflow menu items for the "..." dropdown
   const overflowMenuItems = [
-    { id: 'variables', label: 'Variables', leftSection: IconEye, onClick: viewVariables },
+    { id: 'variables', label: '变量', leftSection: IconEye, onClick: viewVariables },
     ...(isOpenAPISyncEnabled && !hasOpenApiSyncConfigured
-      ? [{ id: 'openapi-sync', label: 'OpenAPI', leftSection: OpenAPISyncIcon, rightSection: <StatusBadge status="info" size="xs">Beta</StatusBadge>, onClick: viewOpenApiSync }]
+      ? [{ id: 'openapi-sync', label: 'OpenAPI', leftSection: OpenAPISyncIcon, rightSection: <StatusBadge status="info" size="xs">测试版</StatusBadge>, onClick: viewOpenApiSync }]
       : []),
-    { id: 'collection-settings', label: 'Collection Settings', leftSection: IconSettings, onClick: viewCollectionSettings }
+    { id: 'collection-settings', label: '集合设置', leftSection: IconSettings, onClick: viewCollectionSettings }
   ];
 
   // Workspace action handlers (only used when isScratchCollection is true)
@@ -430,7 +430,7 @@ const CollectionHeader = ({ collection, isScratchCollection }) => {
                     className="cog-btn"
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={handleOpenAdvancedCreate}
-                    title="Advanced options"
+                    title="高级选项"
                   >
                     <IconSettings size={13} strokeWidth={1.5} />
                   </button>
@@ -441,7 +441,7 @@ const CollectionHeader = ({ collection, isScratchCollection }) => {
                   className="inline-action-btn save"
                   onClick={handleSaveWorkspaceRename}
                   onMouseDown={(e) => e.preventDefault()}
-                  title={currentWorkspace?.isCreating ? 'Create' : 'Save'}
+                  title={currentWorkspace?.isCreating ? '创建' : '保存'}
                 >
                   <IconCheck size={14} strokeWidth={2} />
                 </button>
@@ -449,7 +449,7 @@ const CollectionHeader = ({ collection, isScratchCollection }) => {
                   className="inline-action-btn cancel"
                   onClick={handleCancelWorkspaceRename}
                   onMouseDown={(e) => e.preventDefault()}
-                  title="Cancel"
+                  title="取消"
                 >
                   <IconX size={14} strokeWidth={2} />
                 </button>
@@ -474,7 +474,7 @@ const CollectionHeader = ({ collection, isScratchCollection }) => {
               {/* Workspace section */}
               {currentWorkspace && (
                 <>
-                  <div className="label-item">Workspace</div>
+                  <div className="label-item">工作区</div>
                   <div
                     className={classNames('dropdown-item', {
                       'dropdown-item-active': isScratchCollection
@@ -485,7 +485,7 @@ const CollectionHeader = ({ collection, isScratchCollection }) => {
                       <IconCategory size={16} strokeWidth={1.5} />
                     </div>
                     <span className="dropdown-label">
-                      {currentWorkspace.name || 'Untitled Workspace'}
+                          {currentWorkspace.name || '未命名工作区'}
                     </span>
                     {workspaceTabCount > 0 && (
                       <span className="dropdown-tab-count">{workspaceTabCount}</span>
@@ -498,7 +498,7 @@ const CollectionHeader = ({ collection, isScratchCollection }) => {
               {mountedCollections.length > 0 && (
                 <>
                   <div className="dropdown-separator" />
-                  <div className="label-item">Collections</div>
+                  <div className="label-item">集合</div>
                   {mountedCollections.map((col) => {
                     const colTabCount = getTabCount(col.uid);
                     return (
@@ -512,7 +512,7 @@ const CollectionHeader = ({ collection, isScratchCollection }) => {
                         <div className="dropdown-icon">
                           <IconBox size={16} strokeWidth={1.5} />
                         </div>
-                        <span className="dropdown-label">{col.name || 'Untitled Collection'}</span>
+                          <span className="dropdown-label">{col.name || '未命名集合'}</span>
                         {colTabCount > 0 && (
                           <span className="dropdown-tab-count">{colTabCount}</span>
                         )}
@@ -536,7 +536,7 @@ const CollectionHeader = ({ collection, isScratchCollection }) => {
                 <div className="dropdown-icon">
                   <IconEdit size={16} strokeWidth={1.5} />
                 </div>
-                <span>Rename</span>
+                <span>重命名</span>
               </div>
               <div className="dropdown-item" onClick={handleShowInFolder}>
                 <div className="dropdown-icon">
@@ -548,13 +548,13 @@ const CollectionHeader = ({ collection, isScratchCollection }) => {
                 <div className="dropdown-icon">
                   <IconUpload size={16} strokeWidth={1.5} />
                 </div>
-                <span>Export</span>
+                <span>导出</span>
               </div>
               <div className="dropdown-item" onClick={handleCloseWorkspaceClick}>
                 <div className="dropdown-icon">
                   <IconX size={16} strokeWidth={1.5} />
                 </div>
-                <span>Close</span>
+                <span>关闭</span>
               </div>
             </Dropdown>
           )}
@@ -566,7 +566,7 @@ const CollectionHeader = ({ collection, isScratchCollection }) => {
             {/* OpenAPI Sync - standalone only when configured and beta enabled */}
             {isOpenAPISyncEnabled && hasOpenApiSyncConfigured && (
               <ToolHint
-                text={hasOpenApiError ? 'OpenAPI Error' : hasOpenApiUpdates ? 'OpenAPI Updates Available' : 'OpenAPI'}
+                text={hasOpenApiError ? 'OpenAPI 错误' : hasOpenApiUpdates ? 'OpenAPI 有可用更新' : 'OpenAPI'}
                 toolhintId="OpenApiSyncToolhintId"
                 place="bottom"
               >
@@ -579,8 +579,8 @@ const CollectionHeader = ({ collection, isScratchCollection }) => {
               </ToolHint>
             )}
             {/* Runner - always visible */}
-            <ToolHint text="Runner" toolhintId="RunnerToolhintId" place="bottom">
-              <ActionIcon onClick={handleRun} aria-label="Runner" size="sm">
+            <ToolHint text="运行器" toolhintId="RunnerToolhintId" place="bottom">
+              <ActionIcon onClick={handleRun} aria-label="运行器" size="sm">
                 <IconRun size={16} strokeWidth={1.5} />
               </ActionIcon>
             </ToolHint>
@@ -588,7 +588,7 @@ const CollectionHeader = ({ collection, isScratchCollection }) => {
             <JsSandboxMode collection={collection} />
             {/* Overflow menu */}
             <MenuDropdown items={overflowMenuItems} placement="bottom-end">
-              <ActionIcon label="More actions" size="sm" style={{ border: `1px solid ${theme.border.border1}`, borderRadius: theme.border.radius.base, width: 24, marginRight: 4, marginLeft: 4 }}>
+              <ActionIcon label="更多操作" size="sm" style={{ border: `1px solid ${theme.border.border1}`, borderRadius: theme.border.radius.base, width: 24, marginRight: 4, marginLeft: 4 }}>
                 <IconDots size={16} strokeWidth={1.5} />
               </ActionIcon>
             </MenuDropdown>

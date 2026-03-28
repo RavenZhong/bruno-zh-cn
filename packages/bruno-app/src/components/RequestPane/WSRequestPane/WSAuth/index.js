@@ -43,7 +43,7 @@ const WSAuth = ({ item, collection }) => {
     const collectionAuth = get(collectionRoot, 'request.auth');
     let effectiveSource = {
       type: 'collection',
-      name: 'Collection',
+      name: '集合',
       auth: collectionAuth
     };
 
@@ -68,7 +68,7 @@ const WSAuth = ({ item, collection }) => {
   const getAuthView = () => {
     switch (authMode) {
       case 'none': {
-        return <div>No Auth</div>;
+        return <div>无认证</div>;
       }
       case 'basic': {
         return <BasicAuth collection={collection} item={item} updateAuth={updateAuth} request={request} save={save} />;
@@ -84,7 +84,7 @@ const WSAuth = ({ item, collection }) => {
           <>
             <div className="flex flex-row w-full gap-2">
               <div>
-                OAuth 2 not <strong>yet</strong> supported by WebSockets. Using no auth instead.
+                WebSocket 暂不支持 OAuth 2，已改为无认证。
               </div>
             </div>
           </>
@@ -98,7 +98,7 @@ const WSAuth = ({ item, collection }) => {
           return (
             <>
               <div className="flex flex-row w-full mt-2 gap-2">
-                {source.auth.mode === 'oauth1' ? 'OAuth 1.0' : 'OAuth 2'} not <strong>yet</strong> supported by WebSockets. Using no auth instead.
+                WebSocket 暂不支持 {source.auth.mode === 'oauth1' ? 'OAuth 1.0' : 'OAuth 2'}，已改为无认证。
               </div>
             </>
           );
@@ -109,7 +109,7 @@ const WSAuth = ({ item, collection }) => {
           return (
             <>
               <div className="flex flex-row w-full gap-2">
-                <div> Auth inherited from {source.name}: </div>
+                <div>认证继承自 {source.name}：</div>
                 <div className="inherit-mode-text">{humanizeRequestAuthMode(source.auth?.mode)}</div>
               </div>
             </>
@@ -118,7 +118,7 @@ const WSAuth = ({ item, collection }) => {
           return (
             <>
               <div className="flex flex-row w-full gap-2">
-                <div>Inherited auth not supported by WebSockets. Using no auth instead.</div>
+                <div>WebSocket 不支持继承的认证方式，已改为无认证。</div>
               </div>
             </>
           );

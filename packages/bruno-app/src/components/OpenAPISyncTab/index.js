@@ -69,15 +69,15 @@ const OpenAPISyncTab = ({ collection }) => {
   })();
 
   const syncTabs = useMemo(() => [
-    { key: 'overview', label: 'Overview' },
+    { key: 'overview', label: '概览' },
     {
       key: 'collection-changes',
-      label: 'Collection Changes',
+      label: '集合变更',
       indicator: collectionChangesCount > 0 ? <span className="tab-count">{collectionChangesCount}</span> : null
     },
     {
       key: 'spec-updates',
-      label: 'Spec Updates',
+      label: '规范更新',
       indicator: specUpdatesCount > 0 ? <span className="tab-count">{specUpdatesCount}</span> : null
     }
   ], [collectionChangesCount, specUpdatesCount]);
@@ -132,13 +132,13 @@ const OpenAPISyncTab = ({ collection }) => {
                   onOpenSettings={() => setShowSettingsModal(true)}
                 />
                 <p className="beta-feedback-inline">
-                  OpenAPI Sync is in Beta — we'd love to hear your feedback and suggestions.{' '}
+                  OpenAPI 同步功能目前为测试版，我们希望听到你的反馈与建议。{' '}
                   <button
                     type="button"
                     className="beta-feedback-link"
                     onClick={() => window?.ipcRenderer?.openExternal('https://github.com/usebruno/bruno/discussions/7401')}
                   >
-                    Share feedback
+                    提交反馈
                   </button>
                 </p>
               </div>

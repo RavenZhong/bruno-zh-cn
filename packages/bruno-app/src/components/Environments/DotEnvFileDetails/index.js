@@ -30,14 +30,14 @@ const DotEnvFileDetails = ({
         <div className="actions">
           {dotEnvExists && (
             <>
-              <div className="view-toggle" role="group" aria-label="View mode">
+              <div className="view-toggle" role="group" aria-label="视图模式">
                 <button
                   type="button"
                   className={`toggle-btn ${viewMode === 'table' ? 'active' : ''}`}
                   onClick={() => onViewModeChange?.('table')}
                   aria-pressed={viewMode === 'table'}
                 >
-                  Table
+                  表格
                 </button>
                 <button
                   type="button"
@@ -45,10 +45,10 @@ const DotEnvFileDetails = ({
                   onClick={() => onViewModeChange?.('raw')}
                   aria-pressed={viewMode === 'raw'}
                 >
-                  Raw
+                  原始文本
                 </button>
               </div>
-              <button type="button" onClick={handleDeleteClick} title="Delete .env file" className="action-btn delete-btn">
+              <button type="button" onClick={handleDeleteClick} title="删除 .env 文件" className="action-btn delete-btn">
                 <IconTrash size={15} strokeWidth={1.5} />
               </button>
             </>

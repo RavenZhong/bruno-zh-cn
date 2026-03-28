@@ -324,7 +324,7 @@ const Collection = ({ collection, searchText }) => {
     {
       id: 'new-request',
       leftSection: IconFilePlus,
-      label: 'New Request',
+      label: '新建请求',
       onClick: () => {
         ensureCollectionIsMounted();
         setShowNewRequestModal(true);
@@ -333,7 +333,7 @@ const Collection = ({ collection, searchText }) => {
     {
       id: 'new-folder',
       leftSection: IconFolderPlus,
-      label: 'New Folder',
+      label: '新建文件夹',
       onClick: () => {
         ensureCollectionIsMounted();
         setShowNewFolderModal(true);
@@ -342,7 +342,7 @@ const Collection = ({ collection, searchText }) => {
     {
       id: 'run',
       leftSection: IconPlayerPlay,
-      label: 'Run',
+      label: '运行',
       onClick: () => {
         ensureCollectionIsMounted();
         handleRun();
@@ -351,7 +351,7 @@ const Collection = ({ collection, searchText }) => {
     {
       id: 'clone',
       leftSection: IconCopy,
-      label: 'Clone',
+      label: '克隆',
       testId: 'clone-collection',
       onClick: () => {
         setShowCloneCollectionModalOpen(true);
@@ -361,7 +361,7 @@ const Collection = ({ collection, searchText }) => {
       id: 'sync-openapi',
       leftSection: OpenAPISyncIcon,
       label: 'OpenAPI',
-      rightSection: <StatusBadge status="info" size="xs">Beta</StatusBadge>,
+      rightSection: <StatusBadge status="info" size="xs">测试版</StatusBadge>,
       onClick: openOpenAPISyncTab
     }] : []),
     ...(hasCopiedItems
@@ -369,7 +369,7 @@ const Collection = ({ collection, searchText }) => {
           {
             id: 'paste',
             leftSection: IconClipboard,
-            label: 'Paste',
+            label: '粘贴',
             onClick: handlePasteItem
           }
         ]
@@ -377,7 +377,7 @@ const Collection = ({ collection, searchText }) => {
     {
       id: 'rename',
       leftSection: IconEdit,
-      label: 'Rename',
+      label: '重命名',
       onClick: () => {
         setShowRenameCollectionModal(true);
       }
@@ -385,7 +385,7 @@ const Collection = ({ collection, searchText }) => {
     {
       id: 'share',
       leftSection: IconShare,
-      label: 'Share',
+      label: '分享',
       onClick: () => {
         ensureCollectionIsMounted();
         setShowShareCollectionModal(true);
@@ -394,7 +394,7 @@ const Collection = ({ collection, searchText }) => {
     {
       id: 'generate-docs',
       leftSection: IconBook,
-      label: 'Generate Docs',
+      label: '生成文档',
       onClick: () => {
         ensureCollectionIsMounted();
         setShowGenerateDocumentationModal(true);
@@ -403,7 +403,7 @@ const Collection = ({ collection, searchText }) => {
     {
       id: 'collapse',
       leftSection: IconFoldDown,
-      label: 'Collapse',
+      label: '全部折叠',
       onClick: handleCollapseFullCollection
     },
     {
@@ -419,13 +419,13 @@ const Collection = ({ collection, searchText }) => {
     {
       id: 'settings',
       leftSection: IconSettings,
-      label: 'Settings',
+      label: '设置',
       onClick: viewCollectionSettings
     },
     {
       id: 'terminal',
       leftSection: IconTerminal2,
-      label: 'Open in Terminal',
+      label: '在终端中打开',
       onClick: async () => {
         const collectionCwd = collection.pathname;
         await openDevtoolsAndSwitchToTerminal(dispatch, collectionCwd);
@@ -434,7 +434,7 @@ const Collection = ({ collection, searchText }) => {
     {
       id: 'remove',
       leftSection: IconX,
-      label: 'Remove',
+      label: '移除',
       onClick: () => {
         setShowRemoveCollectionModal(true);
       }
@@ -532,7 +532,7 @@ const Collection = ({ collection, searchText }) => {
                     appendTo={dropdownContainerRef?.current || document.body}
                     popperOptions={{ strategy: 'fixed' }}
                   >
-                    <button className="ml-1 add-request-link">+ Add request</button>
+                    <button className="ml-1 add-request-link">+ 添加请求</button>
                   </MenuDropdown>
                 </div>
               </div>

@@ -23,15 +23,15 @@ const EnvironmentDetails = ({ environment, setIsModified, collection, searchQuer
 
   const validateEnvironmentName = (name) => {
     if (!name || name.trim() === '') {
-      return 'Name is required';
+      return '环境名称不能为空';
     }
 
     if (name.length < 1) {
-      return 'Must be at least 1 character';
+      return '至少需要 1 个字符';
     }
 
     if (name.length > 255) {
-      return 'Must be 255 characters or less';
+      return '不能超过 255 个字符';
     }
 
     if (!validateName(name)) {
@@ -42,7 +42,7 @@ const EnvironmentDetails = ({ environment, setIsModified, collection, searchQuer
     const isDuplicate = (globalEnvs || []).some((env) =>
       env?.uid !== environment.uid && env?.name?.toLowerCase().trim() === trimmedName);
     if (isDuplicate) {
-      return 'Environment already exists';
+      return '环境已存在';
     }
 
     return null;
@@ -67,13 +67,13 @@ const EnvironmentDetails = ({ environment, setIsModified, collection, searchQuer
 
     dispatch(renameGlobalEnvironment({ name: newName, environmentUid: environment.uid }))
       .then(() => {
-        toast.success('Environment renamed!');
+        toast.success('环境已重命名');
         setIsRenaming(false);
         setNewName('');
         setNameError('');
       })
       .catch(() => {
-        toast.error('An error occurred while renaming the environment');
+        toast.error('重命名环境时发生错误');
       });
   };
 
@@ -166,7 +166,7 @@ const EnvironmentDetails = ({ environment, setIsModified, collection, searchQuer
                   className="inline-action-btn save"
                   onClick={handleSaveRename}
                   onMouseDown={(e) => e.preventDefault()}
-                  title="Save"
+                  title="保存"
                 >
                   <IconCheck size={14} strokeWidth={2} />
                 </button>
@@ -174,7 +174,7 @@ const EnvironmentDetails = ({ environment, setIsModified, collection, searchQuer
                   className="inline-action-btn cancel"
                   onClick={handleCancelRename}
                   onMouseDown={(e) => e.preventDefault()}
-                  title="Cancel"
+                  title="取消"
                 >
                   <IconX size={14} strokeWidth={2} />
                 </button>
@@ -195,7 +195,7 @@ const EnvironmentDetails = ({ environment, setIsModified, collection, searchQuer
               <input
                 ref={searchInputRef}
                 type="text"
-                placeholder="Search variables..."
+                placeholder="搜索变量..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onBlur={handleSearchBlur}
@@ -210,24 +210,24 @@ const EnvironmentDetails = ({ environment, setIsModified, collection, searchQuer
                   className="clear-search"
                   onClick={handleClearSearch}
                   onMouseDown={(e) => e.preventDefault()}
-                  title="Clear search"
+                  title="清除搜索"
                 >
                   <IconX size={14} strokeWidth={1.5} />
                 </button>
               )}
             </div>
           ) : (
-            <button onClick={handleSearchIconClick} title="Search variables">
+            <button onClick={handleSearchIconClick} title="搜索变量">
               <IconSearch size={15} strokeWidth={1.5} />
             </button>
           )}
-          <button onClick={handleRenameClick} title="Rename">
+          <button onClick={handleRenameClick} title="重命名">
             <IconEdit size={15} strokeWidth={1.5} />
           </button>
-          <button onClick={() => setOpenCopyModal(true)} title="Copy">
+          <button onClick={() => setOpenCopyModal(true)} title="复制">
             <IconCopy size={15} strokeWidth={1.5} />
           </button>
-          <button onClick={() => setOpenDeleteModal(true)} title="Delete">
+          <button onClick={() => setOpenDeleteModal(true)} title="删除">
             <IconTrash size={15} strokeWidth={1.5} />
           </button>
         </div>

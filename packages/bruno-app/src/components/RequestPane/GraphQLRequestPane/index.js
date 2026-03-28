@@ -30,15 +30,15 @@ import ResponsiveTabs from 'ui/ResponsiveTabs';
 import AuthMode from '../Auth/AuthMode/index';
 
 const TAB_CONFIG = [
-  { key: 'query', label: 'Query' },
-  { key: 'headers', label: 'Headers' },
-  { key: 'auth', label: 'Auth' },
-  { key: 'vars', label: 'Vars' },
-  { key: 'script', label: 'Script' },
-  { key: 'assert', label: 'Assert' },
-  { key: 'tests', label: 'Tests' },
-  { key: 'docs', label: 'Docs' },
-  { key: 'settings', label: 'Settings' }
+  { key: 'query', label: '查询' },
+  { key: 'headers', label: '请求头' },
+  { key: 'auth', label: '认证' },
+  { key: 'vars', label: '变量' },
+  { key: 'script', label: '脚本' },
+  { key: 'assert', label: '断言' },
+  { key: 'tests', label: '测试' },
+  { key: 'docs', label: '文档' },
+  { key: 'settings', label: '设置' }
 ];
 
 const GraphQLRequestPane = ({ item, collection, onSchemaLoad, toggleDocs, handleGqlClickReference }) => {
@@ -235,7 +235,7 @@ const GraphQLRequestPane = ({ item, collection, onSchemaLoad, toggleDocs, handle
                     <IconChevronRight size={14} strokeWidth={2} />
                   )}
                 </span>
-                <span>Variables</span>
+                <span>变量</span>
               </button>
               {variablesOpen && (
                 <div className="flex-1 min-h-0 relative">
@@ -262,27 +262,27 @@ const GraphQLRequestPane = ({ item, collection, onSchemaLoad, toggleDocs, handle
       case 'settings':
         return <Settings item={item} collection={collection} />;
       default:
-        return <div className="mt-4">404 | Not found</div>;
+        return <div className="mt-4">404 | 未找到内容</div>;
     }
   }, [requestPaneTab, item, collection, displayedTheme, schema, onSave, query, onRun, onQueryChange, handleGqlClickReference, handlePrettify, preferences, variables, variablesOpen, variablesHeight, dispatch]);
 
   const queryMenuItems = useMemo(() => [
     {
       id: 'docs',
-      label: 'Docs',
+      label: '文档',
       leftSection: IconBook,
       onClick: toggleDocs
     },
     {
       id: 'schema-introspection',
-      label: schema && schemaSource === 'introspection' ? 'Refresh from Introspection' : 'Load from Introspection',
+      label: schema && schemaSource === 'introspection' ? '从内省刷新' : '从内省加载',
       leftSection: schema && schemaSource === 'introspection' ? IconRefresh : IconDownload,
       onClick: () => loadSchema('introspection'),
       disabled: isSchemaLoading
     },
     {
       id: 'schema-file',
-      label: 'Load from File',
+      label: '从文件加载',
       leftSection: IconFile,
       onClick: () => loadSchema('file'),
       disabled: isSchemaLoading
@@ -290,7 +290,7 @@ const GraphQLRequestPane = ({ item, collection, onSchemaLoad, toggleDocs, handle
   ], [toggleDocs, schema, schemaSource, loadSchema, isSchemaLoading]);
 
   if (!activeTabUid || !focusedTab?.uid || !requestPaneTab) {
-    return <div className="pb-4 px-4">An error occurred!</div>;
+    return <div className="pb-4 px-4">发生错误！</div>;
   }
 
   const rightContent = requestPaneTab === 'auth' ? (
@@ -300,19 +300,19 @@ const GraphQLRequestPane = ({ item, collection, onSchemaLoad, toggleDocs, handle
   ) : requestPaneTab === 'query' ? (
     <div ref={schemaActionsRef} className="flex items-center gap-2">
       <ActionIcon
-        label="Prettify"
+        label="美化"
         onClick={handlePrettify}
       >
         <IconWand size={14} strokeWidth={1.5} />
       </ActionIcon>
       <ActionIcon
-        label={showQueryBuilder ? 'Hide Query Builder' : 'Show Query Builder'}
+        label={showQueryBuilder ? '隐藏查询构建器' : '显示查询构建器'}
         onClick={toggleQueryBuilder}
       >
         <IconSidebarToggle collapsed={!showQueryBuilder} size={16} strokeWidth={1.5} />
       </ActionIcon>
       <MenuDropdown items={queryMenuItems} placement="bottom-end">
-        <ActionIcon label="More actions">
+        <ActionIcon label="更多操作">
           <IconDots size={16} strokeWidth={1.5} />
         </ActionIcon>
       </MenuDropdown>

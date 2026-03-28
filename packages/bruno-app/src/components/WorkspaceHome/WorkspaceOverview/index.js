@@ -34,7 +34,7 @@ const WorkspaceOverview = ({ workspace }) => {
     }
 
     if (!workspace?.pathname) {
-      toast.error('Workspace path not found');
+      toast.error('未找到工作区路径');
       return;
     }
 
@@ -47,14 +47,14 @@ const WorkspaceOverview = ({ workspace }) => {
       dispatch(setIsCreatingCollection(true));
     } catch (error) {
       console.error('Error ensuring collections folder exists:', error);
-      toast.error('Error preparing workspace for collection creation');
+      toast.error('为创建集合准备工作区时出错');
     }
   };
 
   const handleOpenCollection = () => {
     dispatch(openCollection()).catch((err) => {
       console.error(err);
-      toast.error('An error occurred while opening the collection');
+      toast.error('打开集合时发生错误');
     });
   };
 
@@ -132,16 +132,16 @@ const WorkspaceOverview = ({ workspace }) => {
           <div className="stats-row">
             <div className="stat-item">
               <span className="stat-value">{workspaceCollectionsCount}</span>
-              <span className="stat-label">Collections</span>
+              <span className="stat-label">集合</span>
             </div>
             <div className="stat-item">
               <span className="stat-value">{workspaceEnvironmentsCount}</span>
-              <span className="stat-label">Environments</span>
+              <span className="stat-label">环境</span>
             </div>
           </div>
 
           <div className="quick-actions-section">
-            <div className="section-title">Quick Actions</div>
+            <div className="section-title">快捷操作</div>
             <div className="quick-actions-buttons">
               <Button
                 color="light"
@@ -150,7 +150,7 @@ const WorkspaceOverview = ({ workspace }) => {
                 onClick={handleCreateCollection}
                 disabled={isCreatingCollection}
               >
-                Create Collection
+                创建集合
               </Button>
               <Button
                 color="light"
@@ -158,7 +158,7 @@ const WorkspaceOverview = ({ workspace }) => {
                 icon={<IconFolder size={14} strokeWidth={1.5} />}
                 onClick={handleOpenCollection}
               >
-                Open Collection
+                打开集合
               </Button>
               <Button
                 color="light"
@@ -166,13 +166,13 @@ const WorkspaceOverview = ({ workspace }) => {
                 icon={<IconDownload size={14} strokeWidth={1.5} />}
                 onClick={handleImportCollection}
               >
-                Import Collection
+                导入集合
               </Button>
             </div>
           </div>
 
           <div className="collections-section">
-            <div className="section-title">Collections</div>
+            <div className="section-title">集合</div>
             <CollectionsList workspace={workspace} />
           </div>
         </div>

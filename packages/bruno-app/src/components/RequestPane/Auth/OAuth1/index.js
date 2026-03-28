@@ -24,9 +24,9 @@ const signatureMethodLabels = {
 };
 
 const placementLabels = {
-  header: 'Header',
-  query: 'Query Params',
-  body: 'Body'
+  header: '请求头',
+  query: '查询参数',
+  body: '请求体'
 };
 
 const OAuth1 = ({ item = {}, collection, request, save, updateAuth }) => {
@@ -59,7 +59,7 @@ const OAuth1 = ({ item = {}, collection, request, save, updateAuth }) => {
 
   const handlePrivateKeyChange = (val) => {
     if (val && /^@file\(/.test(val.trim())) {
-      toast.error('File references should be added using the "Upload File" button below');
+      toast.error('文件引用请通过下方“上传文件”按钮添加');
       return;
     }
     handleChange('privateKey', val);
@@ -116,7 +116,7 @@ const OAuth1 = ({ item = {}, collection, request, save, updateAuth }) => {
           <IconSettings size={14} className="oauth1-icon" />
         </div>
         <span className="oauth1-section-label">
-          Configuration
+          配置
         </span>
       </div>
 
@@ -157,7 +157,7 @@ const OAuth1 = ({ item = {}, collection, request, save, updateAuth }) => {
       )}
 
       <div className="flex items-center gap-4 w-full">
-        <label className="block min-w-[140px]">Token</label>
+        <label className="block min-w-[140px]">访问令牌</label>
         <div className="single-line-editor-wrapper flex-1">
           <SingleLineEditor
             value={oauth1.accessToken || ''}
@@ -173,7 +173,7 @@ const OAuth1 = ({ item = {}, collection, request, save, updateAuth }) => {
       </div>
 
       <div className="flex items-center gap-4 w-full">
-        <label className="block min-w-[140px]">Token Secret</label>
+        <label className="block min-w-[140px]">令牌密钥</label>
         <div className="single-line-editor-wrapper flex-1 flex items-center">
           <SingleLineEditor
             value={oauth1.accessTokenSecret || ''}
@@ -196,12 +196,12 @@ const OAuth1 = ({ item = {}, collection, request, save, updateAuth }) => {
           <IconShieldLock size={14} className="oauth1-icon" />
         </div>
         <span className="oauth1-section-label">
-          Signature
+          签名
         </span>
       </div>
 
       <div className="flex items-center gap-4 w-full">
-        <label className="block min-w-[140px]">Signature Method</label>
+        <label className="block min-w-[140px]">签名方法</label>
         <div className="inline-flex items-center cursor-pointer oauth1-dropdown-selector">
           <MenuDropdown
             items={Object.entries(signatureMethodLabels).map(([value, label]) => ({
@@ -222,7 +222,7 @@ const OAuth1 = ({ item = {}, collection, request, save, updateAuth }) => {
 
       {oauth1.signatureMethod?.startsWith('RSA-') && (
         <div className="flex items-start gap-4 w-full">
-          <label className="block min-w-[140px] mt-1">Private Key</label>
+          <label className="block min-w-[140px] mt-1">私钥</label>
           {isFileRef ? (
             <div className="private-key-editor-wrapper flex-1 flex items-center gap-2">
               <IconFile size={16} className="oauth1-icon flex-shrink-0" />
@@ -230,7 +230,7 @@ const OAuth1 = ({ item = {}, collection, request, save, updateAuth }) => {
               <button
                 className="flex-shrink-0 oauth1-icon cursor-pointer"
                 onClick={handleClearFile}
-                title="Clear file"
+                title="清除文件"
                 type="button"
               >
                 <IconX size={14} />
@@ -256,11 +256,11 @@ const OAuth1 = ({ item = {}, collection, request, save, updateAuth }) => {
                 <button
                   className="flex items-center gap-1 oauth1-icon cursor-pointer text-link"
                   onClick={handleBrowse}
-                  title="Select file"
+                  title="选择文件"
                   type="button"
                 >
                   <IconUpload size={14} />
-                  <span className="text-xs">Upload File</span>
+                  <span className="text-xs">上传文件</span>
                 </button>
               </div>
             </div>
@@ -269,7 +269,7 @@ const OAuth1 = ({ item = {}, collection, request, save, updateAuth }) => {
       )}
 
       <div className="flex items-center gap-4 w-full">
-        <label className="block min-w-[140px]">Add Params To</label>
+        <label className="block min-w-[140px]">参数添加到</label>
         <div className="inline-flex items-center cursor-pointer oauth1-dropdown-selector">
           <MenuDropdown
             items={Object.entries(placementLabels).map(([value, label]) => ({
@@ -281,7 +281,7 @@ const OAuth1 = ({ item = {}, collection, request, save, updateAuth }) => {
             placement="bottom-end"
           >
             <div className="flex items-center justify-end oauth1-dropdown-label select-none">
-              {placementLabels[oauth1.placement] || 'Header'}
+              {placementLabels[oauth1.placement] || '请求头'}
               <IconCaretDown className="caret ml-1 mr-1" size={14} strokeWidth={2} />
             </div>
           </MenuDropdown>
@@ -292,7 +292,7 @@ const OAuth1 = ({ item = {}, collection, request, save, updateAuth }) => {
         <div className="flex items-center gap-4 w-full">
           <label className="block min-w-[140px]"></label>
           <span className="text-xs opacity-60">
-            Body placement requires a form-urlencoded body. Non-form payloads will be replaced with OAuth parameters.
+            请求体位置要求使用 form-urlencoded 请求体。非表单载荷会被 OAuth 参数替换。
           </span>
         </div>
       )}
@@ -311,7 +311,7 @@ const OAuth1 = ({ item = {}, collection, request, save, updateAuth }) => {
               e.preventDefault(); handleChange('includeBodyHash', !oauth1.includeBodyHash);
             }}
           >
-            Include Body Hash
+            包含请求体哈希
           </label>
         </div>
       </div>
@@ -325,7 +325,7 @@ const OAuth1 = ({ item = {}, collection, request, save, updateAuth }) => {
           <IconAdjustmentsHorizontal size={14} className="oauth1-icon" />
         </div>
         <span className="oauth1-section-label">
-          Advanced
+          高级
         </span>
         <IconChevronRight
           size={14}
@@ -336,7 +336,7 @@ const OAuth1 = ({ item = {}, collection, request, save, updateAuth }) => {
       {advancedOpen && (
         <>
           <div className="flex items-center gap-4 w-full">
-            <label className="block min-w-[140px]">Callback URL</label>
+            <label className="block min-w-[140px]">回调 URL</label>
             <div className="single-line-editor-wrapper flex-1">
               <SingleLineEditor
                 value={oauth1.callbackUrl || ''}
@@ -352,7 +352,7 @@ const OAuth1 = ({ item = {}, collection, request, save, updateAuth }) => {
           </div>
 
           <div className="flex items-center gap-4 w-full">
-            <label className="block min-w-[140px]">Verifier</label>
+            <label className="block min-w-[140px]">校验码</label>
             <div className="single-line-editor-wrapper flex-1">
               <SingleLineEditor
                 value={oauth1.verifier || ''}
@@ -368,7 +368,7 @@ const OAuth1 = ({ item = {}, collection, request, save, updateAuth }) => {
           </div>
 
           <div className="flex items-center gap-4 w-full">
-            <label className="block min-w-[140px]">Timestamp</label>
+            <label className="block min-w-[140px]">时间戳</label>
             <div className="single-line-editor-wrapper flex-1">
               <SingleLineEditor
                 value={oauth1.timestamp || ''}
@@ -384,7 +384,7 @@ const OAuth1 = ({ item = {}, collection, request, save, updateAuth }) => {
           </div>
 
           <div className="flex items-center gap-4 w-full">
-            <label className="block min-w-[140px]">Nonce</label>
+            <label className="block min-w-[140px]">随机串</label>
             <div className="single-line-editor-wrapper flex-1">
               <SingleLineEditor
                 value={oauth1.nonce || ''}
@@ -400,7 +400,7 @@ const OAuth1 = ({ item = {}, collection, request, save, updateAuth }) => {
           </div>
 
           <div className="flex items-center gap-4 w-full">
-            <label className="block min-w-[140px]">Version</label>
+            <label className="block min-w-[140px]">版本</label>
             <div className="single-line-editor-wrapper flex-1">
               <SingleLineEditor
                 value={oauth1.version || ''}

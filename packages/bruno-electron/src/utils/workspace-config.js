@@ -226,7 +226,7 @@ const readWorkspaceConfig = (workspacePath) => {
 
 const generateYamlContent = (config) => {
   const yamlLines = [];
-  const workspaceName = config.info?.name || config.name || 'Untitled Workspace';
+  const workspaceName = config.info?.name || config.name || '未命名工作区';
   const workspaceType = config.info?.type || config.type || WORKSPACE_TYPE;
 
   yamlLines.push(`opencollection: ${config.opencollection || OPENCOLLECTION_VERSION}`);

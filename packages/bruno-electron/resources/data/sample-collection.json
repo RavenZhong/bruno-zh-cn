@@ -1,12 +1,12 @@
 {
     "version": "1",
     "uid": "1igyn4u00000000000232",
-    "name": "Sample API Collection",
+    "name": "示例 API 集合",
     "items": [
       {
         "uid": "1igyn4u00000000000001",
         "type": "http-request",
-        "name": "Get Users",
+        "name": "获取用户",
         "seq": 1,
         "request": {
           "url": "https://jsonplaceholder.typicode.com/users",
@@ -29,7 +29,7 @@
           },
           "assertions": [],
           "tests": "",
-          "docs": "This request retrieves a list of users from the JSONPlaceholder API."
+          "docs": "此请求用于从 JSONPlaceholder API 获取用户列表。"
         }
       }
     ],

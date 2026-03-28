@@ -44,27 +44,27 @@ const WSRequestPane = ({ item, collection, handleRun }) => {
     return [
       {
         key: 'body',
-        label: 'Message',
+        label: '消息',
         indicator: null
       },
       {
         key: 'headers',
-        label: 'Headers',
+        label: '请求头',
         indicator: activeHeadersLength > 0 ? <sup className="ml-[.125rem] font-medium">{activeHeadersLength}</sup> : null
       },
       {
         key: 'auth',
-        label: 'Auth',
+        label: '认证',
         indicator: auth.mode !== 'none' ? <StatusDot type="default" /> : null
       },
       {
         key: 'settings',
-        label: 'Settings',
+        label: '设置',
         indicator: null
       },
       {
         key: 'docs',
-        label: 'Docs',
+        label: '文档',
         indicator: docs && docs.length > 0 ? <StatusDot type="default" /> : null
       }
     ];
@@ -84,7 +84,7 @@ const WSRequestPane = ({ item, collection, handleRun }) => {
         );
       }
       case 'headers': {
-        return <RequestHeaders item={item} collection={collection} addHeaderText="Add Headers" />;
+        return <RequestHeaders item={item} collection={collection} addHeaderText="添加请求头" />;
       }
       case 'settings': {
         return <WSSettingsPane item={item} collection={collection} />;
@@ -96,13 +96,13 @@ const WSRequestPane = ({ item, collection, handleRun }) => {
         return <Documentation item={item} collection={collection} />;
       }
       default: {
-        return <div className="mt-4">404 | Not found</div>;
+        return <div className="mt-4">404 | 未找到内容</div>;
       }
     }
   }, [requestPaneTab, item, collection, handleRun]);
 
   if (!activeTabUid || !focusedTab?.uid || !requestPaneTab) {
-    return <div className="pb-4 px-4">An error occurred!</div>;
+    return <div className="pb-4 px-4">发生错误！</div>;
   }
 
   const rightContent = requestPaneTab === 'auth' ? (

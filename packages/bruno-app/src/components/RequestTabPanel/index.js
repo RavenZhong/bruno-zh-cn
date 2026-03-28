@@ -184,7 +184,7 @@ const RequestTabPanel = () => {
   }
 
   if (!activeTabUid || !focusedTab) {
-    return <div className="pb-4 px-4">Loading...</div>;
+    return <div className="pb-4 px-4">加载中...</div>;
   }
 
   if (focusedTab.type === 'global-environment-settings') {
@@ -204,11 +204,11 @@ const RequestTabPanel = () => {
   }
 
   if (!focusedTab.uid || !focusedTab.collectionUid) {
-    return <div className="pb-4 px-4">An error occurred!</div>;
+    return <div className="pb-4 px-4">发生错误！</div>;
   }
 
   if (!collection || !collection.uid) {
-    return <div className="pb-4 px-4">Collection not found!</div>;
+    return <div className="pb-4 px-4">未找到集合！</div>;
   }
 
   if (focusedTab.type === 'response-example') {
@@ -278,17 +278,17 @@ const RequestTabPanel = () => {
     const request = item.draft ? item.draft.request : item.request;
 
     if (isGrpcRequest && !request.url) {
-      toast.error('Please enter a valid gRPC server URL');
+      toast.error('请输入有效的 gRPC 服务器 URL');
       return;
     }
 
     if (isGrpcRequest && !request.method) {
-      toast.error('Please select a gRPC method');
+      toast.error('请选择一个 gRPC 方法');
       return;
     }
 
     if (isWsRequest && !request.url) {
-      toast.error('Please enter a valid WebSocket URL');
+      toast.error('请输入有效的 WebSocket URL');
       return;
     }
 

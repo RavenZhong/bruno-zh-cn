@@ -17,8 +17,8 @@ import { BETA_FEATURES as BETA_FEATURE_IDS } from 'utils/beta-features';
 const BETA_FEATURES = [
   {
     id: BETA_FEATURE_IDS.OPENAPI_SYNC,
-    label: 'OpenAPI Sync',
-    description: 'Synchronize your Bruno collection with an OpenAPI specification. Detect drift, review changes, and sync with a single click.'
+    label: 'OpenAPI 同步',
+    description: '将你的 Bruno 集合与 OpenAPI 规范进行同步。可检测差异、审阅变更，并一键完成同步。'
   }
 ];
 
@@ -70,7 +70,7 @@ const Beta = ({ close }) => {
         }
       })
     )
-      .catch((err) => console.log(err) && toast.error('Failed to update beta preferences'));
+      .catch((err) => console.log(err) && toast.error('更新测试功能偏好设置失败'));
   }, [dispatch, preferences]);
 
   const handleSaveRef = useRef(handleSave);
@@ -102,11 +102,11 @@ const Beta = ({ close }) => {
 
   return (
     <StyledWrapper>
-      <div className="section-header">Beta Features</div>
+      <div className="section-header">测试功能</div>
       <form onSubmit={formik.handleSubmit}>
         <div className="mb-6">
           <p className="text-gray-500 dark:text-gray-400 mb-4 text-wrap">
-            Beta features are experimental previews that may change before full release. Try them and share feedback.
+            测试功能是正式发布前的实验性预览，后续可能会有调整。欢迎试用并反馈意见。
           </p>
         </div>
 
@@ -135,7 +135,7 @@ const Beta = ({ close }) => {
 
         {!hasAnyBetaFeatures && (
           <div className="no-features-message">
-            <p>No beta features are currently available</p>
+            <p>当前暂无可用测试功能</p>
           </div>
         )}
       </form>

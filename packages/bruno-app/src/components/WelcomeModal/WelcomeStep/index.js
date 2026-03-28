@@ -10,23 +10,23 @@ import StyledWrapper from './StyledWrapper';
 const highlights = [
   {
     icon: IconFolderTabler,
-    title: 'Filesystem only',
-    desc: 'Collections are plain files on your disk. No cloud sync, no proprietary lock-in.'
+    title: '仅存储在本地文件系统',
+    desc: '集合以普通文件形式保存在你的磁盘上。没有云同步，也没有平台锁定。'
   },
   {
     icon: IconGitFork,
-    title: 'Git-friendly',
-    desc: 'Every request is a readable file. Commit, branch, review, and collaborate using the tools you already know.'
+    title: 'Git 友好',
+    desc: '每个请求都是可读文件。你可以用熟悉的工具提交、分支、评审和协作。'
   },
   {
     icon: IconLock,
-    title: 'Privacy-focused',
-    desc: 'No account, no login. Bruno works entirely offline, your API keys never leave your machine.'
+    title: '隐私优先',
+    desc: '无需账号，无需登录。Bruno 可完全离线运行，API 密钥不会离开你的设备。'
   },
   {
     icon: IconRocket,
-    title: 'Fast and lightweight',
-    desc: 'Built to be snappy. No bloated runtimes, just a fast, focused tool for exploring and testing APIs.'
+    title: '快速轻量',
+    desc: '启动和使用都很流畅。没有臃肿运行时，专注于 API 探索与测试。'
   }
 ];
 
